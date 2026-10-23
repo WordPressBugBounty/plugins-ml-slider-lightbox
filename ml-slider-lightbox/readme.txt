@@ -1,4 +1,4 @@
-=== MetaSlider Gallery - Image Gallery, Lightbox Galleries, Modal Windows ==
+=== MetaSlider Gallery - Image Gallery, Lightbox Galleries, Video Galleries ==
 Contributors: andergmartins, htmgarcia, publishpress, stevejburge, rochdesigns
 Tags: gallery, image gallery, video gallery, wordpress gallery, YouTube gallery
 Requires at least: 5.0
@@ -8,23 +8,13 @@ Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-MetaSlider Gallery is the ultimate gallery plugin. Build an image gallery, or show your images, videos, and slideshows in a beautiful gallery window.
+MetaSlider Gallery is the ultimate gallery plugin. Build an image or video gallery, or show your images, videos, and slideshows in a beautiful gallery window.
 
 == Description ==
 
-MetaSlider Gallery is the ultimate WordPress gallery plugin. You can build an image gallery. You can also show your images, videos, and slideshows in a beautiful gallery window. Plus, MetaSlider Gallery is deeply integrated with the [MetaSlider Slideshow](https://wordpress.org/plugins/ml-slider/) plugin so you can create stylish sliders.
+MetaSlider Gallery is the ultimate WordPress gallery plugin. You can build an image or video gallery. You can also show your images, videos, and slideshows in a beautiful gallery window. Plus, MetaSlider Gallery is deeply integrated with the [MetaSlider Slideshow](https://wordpress.org/plugins/ml-slider/) plugin so you can create stylish sliders.
 
-The MetaSlider Gallery plugin allows you to create beautiful image galleries that can be placed anywhere on your WordPress site. You can also show a wide variety of media inside a lightbox gallery window, including these:
-
-* Images
-* Image galleries
-* Videos hosted on WordPress sites
-* Vimeo videos
-* YouTube Videos
-* Featured images
-* [MetaSlider slideshows](https://wordpress.org/plugins/ml-slider/)
-
-### Create stylish image galleries
+### Create stylish image and video galleries
 
 MetaSlider Gallery allows you to create stylish image galleries that work with the block editor, the Classic Editor, and any page-builder. To create a new gallery, find the "Galleries" screen.
 
