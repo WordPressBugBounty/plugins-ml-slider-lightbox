@@ -18,7 +18,7 @@
                 ?>
             </div>
             <div class="updraft-advert-dismiss">
-                <a class="underline text-blue-dark ml-notice-dismiss" href="#" data-ad-identifier="<?php echo esc_attr($args['dismiss_time']); ?>">
+                <a class="underline text-blue-dark ml-notice-dismiss" href="#" role="button" data-ad-identifier="<?php echo esc_attr($args['dismiss_time']); ?>">
                 <?php
                     echo esc_html__('Dismiss', 'ml-slider-lightbox');
                     echo ('' !== $args['hide_time']) ? esc_html(sprintf(' (%s Weeks)', $args['hide_time'])) : '';

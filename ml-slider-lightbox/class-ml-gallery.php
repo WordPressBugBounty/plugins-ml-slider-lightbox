@@ -114,7 +114,9 @@ class MetaSliderLightboxGallery {
             $text = __( 'Some of these features are available in MetaSlider Gallery Pro', 'ml-slider-lightbox' );
         }
         return '<a class="dashicons dashicons-lock ml-gallery-pro-lock ml-tipsy" title="' .
-            esc_attr( $text ) . '" href="https://www.metaslider.com/upgrade-gallery/" target="_blank" rel="noopener"></a>';
+            esc_attr( $text ) . '" aria-label="' .
+            esc_attr( wp_strip_all_tags( $text ) . ' ' . __( '(opens in a new tab)', 'ml-slider-lightbox' ) ) .
+            '" href="https://www.metaslider.com/upgrade-gallery/" target="_blank" rel="noopener"></a>';
     }
 
     /**
@@ -134,7 +136,7 @@ class MetaSliderLightboxGallery {
                 sprintf(
                     /* translators: %s: name of the feature, e.g. "YouTube Video". */
                     __( '%s requires MetaSlider Gallery Pro', 'ml-slider-lightbox' ),
-                    $label
+                    esc_html( $label )
                 )
             );
             ?>
@@ -251,6 +253,9 @@ class MetaSliderLightboxGallery {
             'controls'      => $a . '<path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/>' . $z,
             'counter'       => $a . '<circle cx="7" cy="8" r="1.4" fill="currentColor" stroke="none"/><path d="M16 5 8 19"/><circle cx="17" cy="16" r="1.4" fill="currentColor" stroke="none"/>' . $z,
             'thumbnails'    => $a . '<rect x="2.5" y="9" width="4.5" height="6" rx="1"/><rect x="9.75" y="9" width="4.5" height="6" rx="1"/><rect x="17" y="9" width="4.5" height="6" rx="1"/>' . $z,
+            'back_to_start' => $a . '<path d="M6 5v14"/><path d="m18 17-5-5 5-5"/>' . $z,
+            'jump_to_slide' => $a . '<path d="M4 9h16"/><path d="M4 15h16"/><path d="M10 3 8 21"/><path d="m16 3-2 18"/>' . $z,
+            'thumb_numbers' => $a . '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h2v4"/><path d="M7 13h4"/>' . $z,
             'pager'         => $a . '<circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/>' . $z,
             // Video playback.
             'video_autoplay'      => $a . '<circle cx="12" cy="12" r="10"/><path d="M10 8.5 16 12l-6 3.5z"/>' . $z,
@@ -588,7 +593,7 @@ class MetaSliderLightboxGallery {
                 return (string) get_post_field( 'post_content', $image_id );
 
             case 'manual':
-                if ( ! $gallery_id ) {
+                if ( ! $gallery_id || 'ml_gallery' !== get_post_type( $gallery_id ) ) {
                     return '';
                 }
                 $captions = get_post_meta( $gallery_id, '_ml_gallery_captions', true );
@@ -732,6 +737,9 @@ class MetaSliderLightboxGallery {
             'controls'    => 1,
             'counter'     => 1,
             'thumbnails'  => 1,
+            'back_to_start' => 0,
+            'jump_to_slide' => 0,
+            'thumb_numbers' => 0,
             'download'    => 0,
             'expand'      => 1,
             'caption_display' => 'lightbox',
@@ -938,7 +946,8 @@ class MetaSliderLightboxGallery {
     }
 
     private function sanitizeImageSize( $size ) {
-        $allowed = array_merge( get_intermediate_image_sizes(), array( 'full', 'custom' ) );
+        $allowed = array_merge( get_intermediate_image_sizes(), // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.get_intermediate_image_sizes_get_intermediate_image_sizes -- Not running on VIP; this plugin needs the registered sizes.
+array( 'full', 'custom' ) );
         return in_array( $size, $allowed, true ) ? $size : 'full';
     }
 
@@ -1287,7 +1296,7 @@ class MetaSliderLightboxGallery {
             'post__in'       => $ids,
             'post_type'      => 'ml_gallery',
             'post_status'    => 'publish',
-            'posts_per_page' => -1,
+            'posts_per_page' => count( $ids ), // Bounded by the IDs requested.
             'no_found_rows'  => true,
         ) );
 
@@ -1441,6 +1450,7 @@ class MetaSliderLightboxGallery {
             // Gallery" button on every grid gallery, ignoring the per-gallery toggle
             // (data-ml-show-button). Match enqueueFrontendAssets()'s localization.
             $global_lb_options = get_option( 'ml_lightbox_options', array() );
+            $global_lb_options = is_array( $global_lb_options ) ? $global_lb_options : array();
             $metaslider_options['show_lightbox_button'] = isset( $global_lb_options['show_lightbox_button'] )
                 ? (bool) $global_lb_options['show_lightbox_button']
                 : true;
@@ -1451,6 +1461,10 @@ class MetaSliderLightboxGallery {
                 'page_excluded'      => false,
                 'license_key'        => '',
                 'view_image_label'   => __( 'View image', 'ml-slider-lightbox' ),
+                'toolbar_strings'    => array(
+                    'backToStart' => __( 'Back to start', 'ml-slider-lightbox' ),
+                    'jumpToSlide' => __( 'Jump to slide', 'ml-slider-lightbox' ),
+                ),
                 'metaslider_options' => $metaslider_options,
             ), $id );
 
@@ -1505,10 +1519,10 @@ class MetaSliderLightboxGallery {
         $settings = GalleryImageSize::normalizeSettings(
             wp_parse_args( (array) $request->get_param( 'settings' ), $this->defaultSettings() )
         );
-        $settings['columns']         = max( 1, absint( $settings['columns'] ?? 0 ) ) ?: $this->defaultSettings()['columns'];
-        $settings['columns_laptop']  = max( 1, absint( $settings['columns_laptop'] ?? 0 ) ) ?: $this->defaultSettings()['columns_laptop'];
-        $settings['columns_tablet']  = max( 1, absint( $settings['columns_tablet'] ?? 0 ) ) ?: $this->defaultSettings()['columns_tablet'];
-        $settings['columns_mobile']  = max( 1, absint( $settings['columns_mobile'] ?? 0 ) ) ?: $this->defaultSettings()['columns_mobile'];
+        $settings['columns']         = absint( $settings['columns'] ?? 0 ) ?: $this->defaultSettings()['columns'];
+        $settings['columns_laptop']  = absint( $settings['columns_laptop'] ?? 0 ) ?: $this->defaultSettings()['columns_laptop'];
+        $settings['columns_tablet']  = absint( $settings['columns_tablet'] ?? 0 ) ?: $this->defaultSettings()['columns_tablet'];
+        $settings['columns_mobile']  = absint( $settings['columns_mobile'] ?? 0 ) ?: $this->defaultSettings()['columns_mobile'];
         $settings['height']          = min( 800, max( 80, absint( $settings['height'] ?? 0 ) ?: 220 ) );
         $settings['gap']             = absint( $settings['gap'] ?? 0 );
         $settings['load_more']       = empty( $settings['load_more'] ) ? 0 : 1;
@@ -1599,12 +1613,24 @@ class MetaSliderLightboxGallery {
      * @return void
      */
     public function redirectToCustomEditor() {
+        // Only the edit screen is replaced. Every other post.php action (trash,
+        // untrash, delete, preview, and any POSTed action) belongs to core.
+        if ( isset( $_SERVER['REQUEST_METHOD'] ) && 'GET' !== $_SERVER['REQUEST_METHOD'] ) {
+            return;
+        }
+
         $post_id   = isset( $_GET['post'] ) ? absint( $_GET['post'] ) : 0;
         $post_type = isset( $_GET['post_type'] ) ? sanitize_key( $_GET['post_type'] ) : '';
+        $action    = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : '';
+
+        if ( '' !== $action && 'edit' !== $action ) {
+            return;
+        }
 
         if ( $post_id ) {
             $post = get_post( $post_id );
-            if ( $post && 'ml_gallery' === $post->post_type ) {
+            // A trashed gallery falls through to core, which refuses to edit it.
+            if ( $post && 'ml_gallery' === $post->post_type && 'trash' !== $post->post_status ) {
                 wp_safe_redirect( admin_url( 'admin.php?page=ml-gallery-editor&id=' . $post_id ) );
                 exit;
             }
@@ -1632,6 +1658,10 @@ class MetaSliderLightboxGallery {
 
         if ( $gallery_id && $is_new ) {
             wp_die( esc_html__( 'Gallery not found.', 'ml-slider-lightbox' ) );
+        }
+
+        if ( $post && 'trash' === $post->post_status ) {
+            wp_die( esc_html__( 'You cannot edit this gallery because it is in the Trash. Please restore it and try again.', 'ml-slider-lightbox' ) );
         }
 
         $title = $post ? $post->post_title : __( 'New Gallery', 'ml-slider-lightbox' );
@@ -1669,6 +1699,8 @@ class MetaSliderLightboxGallery {
         ?>
         <div class="ml-lightbox-wrap">
 
+            <h1 class="screen-reader-text"><?php echo esc_html( $page_heading ); ?></h1>
+
             <?php do_action( 'metaslider_lightbox_admin_notices' ); ?>
 
             <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
@@ -1682,7 +1714,7 @@ class MetaSliderLightboxGallery {
                            class="ml-gallery-logo-link"
                            title="<?php esc_attr_e( 'Back to Galleries', 'ml-slider-lightbox' ); ?>">
                             <div class="ml-gallery-logo">
-                                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+                                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
                                     <g><path d="M127.9,0C57.3,0,0,57.3,0,127.9c0,70.6,57.3,127.9,127.9,127.9c70.6,0,127.9-57.3,127.9-127.9C255.8,57.3,198.5,0,127.9,0z M16.4,177.1l92.5-117.5L124.2,79l-77.3,98.1H16.4z M170.5,177.1l-38.9-49.4l15.5-19.6l54.4,69H170.5z M208.5,177.1L146.9,99 l-61.6,78.2h-31l92.5-117.5l92.5,117.5H208.5z"/></g>
                                 </svg>
                             </div>
@@ -1693,7 +1725,7 @@ class MetaSliderLightboxGallery {
                             <a href="<?php echo esc_url( admin_url( 'edit.php?post_type=ml_gallery' ) ); ?>"
                                class="ml-gallery-toolbar-btn ml-tipsy-bottom"
                                title="<?php esc_attr_e( 'Back to Galleries', 'ml-slider-lightbox' ); ?>">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                                 </svg>
                                 <span><?php esc_html_e( 'Galleries', 'ml-slider-lightbox' ); ?></span>
@@ -1704,7 +1736,7 @@ class MetaSliderLightboxGallery {
                             <a href="<?php echo esc_url( admin_url( 'post-new.php?post_type=ml_gallery' ) ); ?>"
                                class="ml-gallery-toolbar-btn ml-tipsy-bottom"
                                title="<?php esc_attr_e( 'Create New Gallery', 'ml-slider-lightbox' ); ?>">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
                                 </svg>
                                 <span><?php esc_html_e( 'New', 'ml-slider-lightbox' ); ?></span>
@@ -1715,7 +1747,7 @@ class MetaSliderLightboxGallery {
                             <?php if ( ! $is_new ) : ?>
                                 <a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=ml_duplicate_gallery&gallery_id=' . absint( $gallery_id ) ), 'ml_duplicate_gallery_' . absint( $gallery_id ) ) ); ?>"
                                    class="ml-gallery-toolbar-btn">
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                                     </svg>
                                     <span><?php esc_html_e( 'Duplicate', 'ml-slider-lightbox' ); ?></span>
@@ -1725,7 +1757,7 @@ class MetaSliderLightboxGallery {
                             <?php endif; ?>
 
                             <button type="submit" class="ml-gallery-toolbar-btn ml-gallery-toolbar-btn--save">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
                                 </svg>
                                 <span><?php echo esc_html( $save_label ); ?></span>
@@ -1735,6 +1767,8 @@ class MetaSliderLightboxGallery {
                 </div>
 
                 <div class="ml-lightbox-content">
+
+                <hr class="wp-header-end">
 
                 <?php if ( isset( $_GET['saved'] ) && '1' === sanitize_key( $_GET['saved'] ) ) : ?>
                     <div class="notice notice-success is-dismissible ml-save-notice">
@@ -1774,9 +1808,10 @@ class MetaSliderLightboxGallery {
                                name="ml_gallery_title"
                                value="<?php echo esc_attr( $title ); ?>"
                                placeholder="<?php esc_attr_e( 'Enter gallery title', 'ml-slider-lightbox' ); ?>"
+                               aria-label="<?php esc_attr_e( 'Gallery title', 'ml-slider-lightbox' ); ?>"
                                class="ml-gallery-title-input">
 
-                        <h3 class="ml-gallery-main-heading"><?php esc_html_e( 'Images', 'ml-slider-lightbox' ); ?></h3>
+                        <h3 class="ml-gallery-main-heading"><?php esc_html_e( 'Media', 'ml-slider-lightbox' ); ?></h3>
 
                         <input type="hidden"
                                id="ml_gallery_images"
@@ -1786,7 +1821,7 @@ class MetaSliderLightboxGallery {
                         <?php $preview_default_mode = empty( $image_ids ) ? 'arrange' : 'preview'; ?>
                         <div class="ml-gallery-preview-modes" data-mode="<?php echo esc_attr( $preview_default_mode ); ?>" data-viewport="desktop">
                             <div class="ml-preview-toolbar">
-                                <div class="ml-mode-toggle" role="group" aria-label="<?php esc_attr_e( 'Preview or arrange images', 'ml-slider-lightbox' ); ?>">
+                                <div class="ml-mode-toggle" role="group" aria-label="<?php esc_attr_e( 'Preview or arrange media', 'ml-slider-lightbox' ); ?>">
                                     <button type="button" class="ml-mode-btn" data-mode-target="preview">
                                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
                                         <?php esc_html_e( 'Preview', 'ml-slider-lightbox' ); ?>
@@ -1888,7 +1923,7 @@ class MetaSliderLightboxGallery {
                                         ?>
                                         <button type="button"
                                                 class="ml-gallery-remove"
-                                                aria-label="<?php esc_attr_e( 'Remove image', 'ml-slider-lightbox' ); ?>">
+                                                aria-label="<?php esc_attr_e( 'Remove media item', 'ml-slider-lightbox' ); ?>">
                                             &times;
                                         </button>
                                         <button type="button"
@@ -1969,6 +2004,7 @@ class MetaSliderLightboxGallery {
                                     <?php if ( ! $this->is_pro ) : ?>
                                         <?php $this->renderProMenuItemPromo( __( 'YouTube Video', 'ml-slider-lightbox' ) ); ?>
                                         <?php $this->renderProMenuItemPromo( __( 'Vimeo Video', 'ml-slider-lightbox' ) ); ?>
+                                        <?php $this->renderProMenuItemPromo( __( 'WooCommerce Products', 'ml-slider-lightbox' ) ); ?>
                                     <?php else : ?>
                                         <?php
                                         /**
@@ -1983,8 +2019,8 @@ class MetaSliderLightboxGallery {
                             </div>
 
                             <div class="ml-gallery-add-bar-options">
-                                <div class="ml-add-position" role="group" aria-label="<?php esc_attr_e( 'Where to add new images', 'ml-slider-lightbox' ); ?>">
-                                    <span class="ml-add-position-label"><?php esc_html_e( 'Add new images at:', 'ml-slider-lightbox' ); ?></span>
+                                <div class="ml-add-position" role="group" aria-label="<?php esc_attr_e( 'Where to add new media', 'ml-slider-lightbox' ); ?>">
+                                    <span class="ml-add-position-label"><?php esc_html_e( 'Add new media at:', 'ml-slider-lightbox' ); ?></span>
                                     <label class="ml-add-position-option">
                                         <input type="radio" name="ml_gallery_settings[add_position]" value="start"
                                                <?php checked( $lg_settings['add_position'], 'start' ); ?>>
@@ -2000,7 +2036,7 @@ class MetaSliderLightboxGallery {
                                 <div class="ml-image-order<?php echo $is_addon_layout ? ' is-hidden' : ''; ?>">
                                     <label class="ml-image-order-label ml-tipsy-bottom"
                                            for="ml_gallery_image_order"
-                                           title="<?php esc_attr_e( 'The order images appear in on your site. Random reshuffles for each visitor, which page caching can defeat.', 'ml-slider-lightbox' ); ?>"><?php esc_html_e( 'Image Order:', 'ml-slider-lightbox' ); ?></label>
+                                           title="<?php esc_attr_e( 'The order media appear in on your site. Random reshuffles for each visitor, which page caching can defeat.', 'ml-slider-lightbox' ); ?>"><?php esc_html_e( 'Media Order:', 'ml-slider-lightbox' ); ?></label>
                                     <select id="ml_gallery_image_order" name="ml_gallery_settings[image_order]">
                                         <?php foreach ( $this->imageOrderLabels() as $order_value => $order_label ) : ?>
                                             <option value="<?php echo esc_attr( $order_value ); ?>" <?php selected( $image_order, $order_value ); ?>><?php echo esc_html( $order_label ); ?></option>
@@ -2019,7 +2055,7 @@ class MetaSliderLightboxGallery {
                             <div class="ml-gallery-setting ml-gallery-setting--col">
                                 <div class="ml-layout-picker" role="group" aria-label="<?php esc_attr_e( 'Gallery layout', 'ml-slider-lightbox' ); ?>">
 
-                                    <label class="ml-layout-option ml-tipsy" title="<?php esc_attr_e( 'Evenly sized images arranged in a fixed grid', 'ml-slider-lightbox' ); ?>">
+                                    <label class="ml-layout-option ml-tipsy" title="<?php esc_attr_e( 'Evenly sized media arranged in a fixed grid', 'ml-slider-lightbox' ); ?>">
                                         <input type="radio" name="ml_gallery_settings[layout]" value="grid"
                                                <?php checked( $lg_settings['layout'], 'grid' ); ?>>
                                         <span class="ml-layout-icon">
@@ -2033,7 +2069,7 @@ class MetaSliderLightboxGallery {
                                         </span>
                                     </label>
 
-                                    <label class="ml-layout-option ml-tipsy" title="<?php esc_attr_e( 'Images at their natural heights, fitting together like a brick wall', 'ml-slider-lightbox' ); ?>">
+                                    <label class="ml-layout-option ml-tipsy" title="<?php esc_attr_e( 'Media at their natural heights, fitting together like a brick wall', 'ml-slider-lightbox' ); ?>">
                                         <input type="radio" name="ml_gallery_settings[layout]" value="masonry"
                                                <?php checked( $lg_settings['layout'], 'masonry' ); ?>>
                                         <span class="ml-layout-icon">
@@ -2047,7 +2083,7 @@ class MetaSliderLightboxGallery {
                                         </span>
                                     </label>
 
-                                    <label class="ml-layout-option ml-tipsy" title="<?php esc_attr_e( 'Images scaled to fill each row edge-to-edge with a consistent height', 'ml-slider-lightbox' ); ?>">
+                                    <label class="ml-layout-option ml-tipsy" title="<?php esc_attr_e( 'Media scaled to fill each row edge-to-edge with a consistent height', 'ml-slider-lightbox' ); ?>">
                                         <input type="radio" name="ml_gallery_settings[layout]" value="justified"
                                                <?php checked( $lg_settings['layout'], 'justified' ); ?>>
                                         <span class="ml-layout-icon">
@@ -2063,7 +2099,7 @@ class MetaSliderLightboxGallery {
                                         </span>
                                     </label>
 
-                                    <label class="ml-layout-option ml-tipsy" title="<?php esc_attr_e( 'Images displayed one at a time in a scrollable slideshow', 'ml-slider-lightbox' ); ?>">
+                                    <label class="ml-layout-option ml-tipsy" title="<?php esc_attr_e( 'Media displayed one at a time in a scrollable slideshow', 'ml-slider-lightbox' ); ?>">
                                         <input type="radio" name="ml_gallery_settings[layout]" value="carousel"
                                                <?php checked( $lg_settings['layout'], 'carousel' ); ?>>
                                         <span class="ml-layout-icon">
@@ -2076,7 +2112,7 @@ class MetaSliderLightboxGallery {
                                         </span>
                                     </label>
 
-                                    <label class="ml-layout-option ml-tipsy" title="<?php esc_attr_e( 'Large main image with a scrollable thumbnail strip below', 'ml-slider-lightbox' ); ?>">
+                                    <label class="ml-layout-option ml-tipsy" title="<?php esc_attr_e( 'Large main image or video with a scrollable thumbnail strip below', 'ml-slider-lightbox' ); ?>">
                                         <input type="radio" name="ml_gallery_settings[layout]" value="showcase"
                                                <?php checked( $lg_settings['layout'], 'showcase' ); ?>>
                                         <span class="ml-layout-icon">
@@ -2103,9 +2139,10 @@ class MetaSliderLightboxGallery {
 
                                     <?php if ( ! $this->is_pro ) : ?>
                                     <?php // Mirrors the layout Pro registers in inc/class-before-after.php. ?>
-                                    <label class="ml-layout-option ml-layout-option--pro-locked ml-tipsy" title="<?php esc_attr_e( 'Two images with a divider visitors drag to compare', 'ml-slider-lightbox' ); ?>">
+                                    <?php // The tooltip sits on the icon, not the label, so the Pro lock inside the label shows only its own tooltip. ?>
+                                    <label class="ml-layout-option ml-layout-option--pro-locked">
                                         <input type="radio" disabled>
-                                        <span class="ml-layout-icon">
+                                        <span class="ml-layout-icon ml-tipsy" title="<?php esc_attr_e( 'Compare two images by dragging a divider', 'ml-slider-lightbox' ); ?>">
                                             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
                                                 <rect x="2" y="3" width="9.5" height="18" rx="1"/>
                                                 <rect x="13.25" y="3.75" width="8" height="16.5" rx="0.75" fill="none" stroke="currentColor" stroke-width="1.5"/>
@@ -2171,8 +2208,8 @@ class MetaSliderLightboxGallery {
                             );
                             ?>
                             <div class="ml-gallery-setting ml-gallery-setting--col ml-gallery-columns-row<?php echo $hide_columns ? ' is-hidden' : ''; ?>">
-                                <label class="ml-tipsy" title="<?php esc_attr_e( 'Number of columns to show at each screen size', 'ml-slider-lightbox' ); ?>"><?php echo $this->settingIcon( 'columns' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Columns', 'ml-slider-lightbox' ); ?></label>
-                                <div class="ml-columns-devices">
+                                <label id="ml-gallery-columns-label" class="ml-tipsy" title="<?php esc_attr_e( 'Number of columns to show at each screen size', 'ml-slider-lightbox' ); ?>"><?php echo $this->settingIcon( 'columns' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Columns', 'ml-slider-lightbox' ); ?></label>
+                                <div class="ml-columns-devices" role="group" aria-labelledby="ml-gallery-columns-label">
                                     <?php foreach ( $column_bands as $key => $band ) : ?>
                                         <div class="ml-columns-device">
                                             <label for="ml_gallery_<?php echo esc_attr( $key ); ?>" class="ml-tipsy-bottom" title="<?php echo esc_attr( $band['tooltip'] ); ?>">
@@ -2190,7 +2227,7 @@ class MetaSliderLightboxGallery {
                             </div>
 
                             <div class="ml-gallery-setting ml-gallery-setting--col ml-gallery-height-row<?php echo $hide_height ? ' is-hidden' : ''; ?>">
-                                <label for="ml_gallery_height" class="ml-tipsy" title="<?php esc_attr_e( 'Height of the gallery images, in pixels', 'ml-slider-lightbox' ); ?>">
+                                <label for="ml_gallery_height" class="ml-tipsy" title="<?php esc_attr_e( 'Height of the gallery media, in pixels', 'ml-slider-lightbox' ); ?>">
                                     <?php echo $this->settingIcon( 'height' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Height', 'ml-slider-lightbox' ); ?>
                                     <span class="ml-gallery-range-value"><?php echo absint( $lg_settings['height'] ?? 220 ); ?>px</span>
                                 </label>
@@ -2203,7 +2240,7 @@ class MetaSliderLightboxGallery {
                             </div>
 
                             <div class="ml-gallery-setting ml-gallery-setting--col ml-gallery-gap-row<?php echo ( $is_addon_layout || in_array( $lg_settings['layout'], array( 'carousel', 'showcase' ), true ) ) ? ' is-hidden' : ''; ?>">
-                                <label for="ml_gallery_gap" class="ml-tipsy" title="<?php esc_attr_e( 'Space between images', 'ml-slider-lightbox' ); ?>">
+                                <label for="ml_gallery_gap" class="ml-tipsy" title="<?php esc_attr_e( 'Space between media', 'ml-slider-lightbox' ); ?>">
                                     <?php echo $this->settingIcon( 'gap' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Gap', 'ml-slider-lightbox' ); ?>
                                     <span class="ml-gallery-range-value"><?php echo absint( $lg_settings['gap'] ); ?>px</span>
                                 </label>
@@ -2220,7 +2257,7 @@ class MetaSliderLightboxGallery {
                             $load_more_on   = ! empty( $lg_settings['load_more'] );
                             ?>
                             <div class="ml-gallery-setting ml-gallery-load-more-row<?php echo $hide_load_more ? ' is-hidden' : ''; ?>">
-                                <label for="ml_gallery_load_more" class="ml-tipsy" title="<?php esc_attr_e( 'Show only the first batch of images, with a button that reveals more. Applies to Grid, Masonry, and Justified layouts.', 'ml-slider-lightbox' ); ?>"><?php echo $this->settingIcon( 'load_more' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Load More', 'ml-slider-lightbox' ); ?></label>
+                                <label for="ml_gallery_load_more" class="ml-tipsy" title="<?php esc_attr_e( 'Show only the first batch of media, with a button that reveals more. Applies to Grid, Masonry, and Justified layouts.', 'ml-slider-lightbox' ); ?>"><?php echo $this->settingIcon( 'load_more' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Load More', 'ml-slider-lightbox' ); ?></label>
                                 <input type="hidden" name="ml_gallery_settings[load_more]" value="0">
                                 <label class="ml-toggle-switch">
                                     <input type="checkbox"
@@ -2233,7 +2270,7 @@ class MetaSliderLightboxGallery {
                             </div>
 
                             <div class="ml-gallery-setting ml-gallery-load-more-batch-row<?php echo ( $hide_load_more || ! $load_more_on ) ? ' is-hidden' : ''; ?>">
-                                <label for="ml_gallery_load_more_batch" class="ml-tipsy" title="<?php esc_attr_e( 'How many images to show at first, and how many each press of the button adds', 'ml-slider-lightbox' ); ?>"><?php echo $this->settingIcon( 'load_more_batch' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Images per batch', 'ml-slider-lightbox' ); ?></label>
+                                <label for="ml_gallery_load_more_batch" class="ml-tipsy" title="<?php esc_attr_e( 'How many media items to show at first, and how many each press of the button adds', 'ml-slider-lightbox' ); ?>"><?php echo $this->settingIcon( 'load_more_batch' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Media per batch', 'ml-slider-lightbox' ); ?></label>
                                 <input type="number"
                                        id="ml_gallery_load_more_batch"
                                        name="ml_gallery_settings[load_more_batch]"
@@ -2263,29 +2300,32 @@ class MetaSliderLightboxGallery {
 
                             $descriptions = array(
                                 'controls'    => __( 'Show left and right navigation arrows', 'ml-slider-lightbox' ),
-                                'counter'     => __( 'Display the current image number and total count', 'ml-slider-lightbox' ),
-                                'thumbnails'  => __( 'Show a strip of thumbnail images at the bottom of the gallery', 'ml-slider-lightbox' ),
-                                'pager'       => __( 'Show dot navigation area below each image.', 'ml-slider-lightbox' ),
+                                'counter'     => __( 'Display the current media item number and total count', 'ml-slider-lightbox' ),
+                                'thumbnails'  => __( 'Show a strip of thumbnails at the bottom of the gallery', 'ml-slider-lightbox' ),
+                                'pager'       => __( 'Show dot navigation area below each media item.', 'ml-slider-lightbox' ),
+                                'back_to_start' => __( 'Show a button that returns to the first media item. Handy for large galleries.', 'ml-slider-lightbox' ),
+                                'jump_to_slide' => __( 'Let visitors click the slide counter and type a number to jump straight to that media item.', 'ml-slider-lightbox' ),
+                                'thumb_numbers' => __( 'Show each media item\'s number on its thumbnail.', 'ml-slider-lightbox' ),
                                 'zoom'        => __( 'Pinch or scroll to zoom in and out of gallery images. The Zoom control will appear only if the original size is larger than the gallery size.', 'ml-slider-lightbox' ),
                                 'fullscreen'  => __( 'Expand the gallery window to fill the whole screen.', 'ml-slider-lightbox' ),
                                 'rotate'      => __( 'Users can rotate images left or right, plus flip them vertically or horizontally.', 'ml-slider-lightbox' ),
-                                'autoplay'    => __( 'Automatically advance through the images without the user clicking.', 'ml-slider-lightbox' ),
+                                'autoplay'    => __( 'Automatically advance through the media without the user clicking.', 'ml-slider-lightbox' ),
                                 'share'       => __( 'Enable users to share images on Facebook, X, or Pinterest.', 'ml-slider-lightbox' ),
-                                'hash'        => __( 'Create a unique URL for each image to enable direct linking inside a gallery.', 'ml-slider-lightbox' ),
+                                'hash'        => __( 'Create a unique URL for each media item to enable direct linking inside a gallery.', 'ml-slider-lightbox' ),
                                 'image_protection' => __( 'Discourage casual saving by blocking right-click, drag, and long-press on gallery images.', 'ml-slider-lightbox' ),
                                 'watermark'   => __( 'Overlay your logo on gallery window images. This discourages casual copying; it does not prevent it.', 'ml-slider-lightbox' ),
                                 'photo_meta'  => __( 'Show the camera settings a photo was taken with — camera, lens, aperture, shutter speed and ISO — beneath its caption.', 'ml-slider-lightbox' ),
                                 'likes'       => __( 'Let visitors heart images. The count is shared across every gallery using the image.', 'ml-slider-lightbox' ),
-                                'keyboard'    => __( 'Navigate images using left and right arrow keys', 'ml-slider-lightbox' ),
-                                'mousewheel'  => __( 'Scroll through images using the mouse wheel', 'ml-slider-lightbox' ),
+                                'keyboard'    => __( 'Navigate media using left and right arrow keys', 'ml-slider-lightbox' ),
+                                'mousewheel'  => __( 'Scroll through media using the mouse wheel', 'ml-slider-lightbox' ),
                                 'swipe_close' => __( 'Swipe up or down to close the gallery on touch devices', 'ml-slider-lightbox' ),
-                                'loop'             => __( 'Cycle back to the first image after reaching the last', 'ml-slider-lightbox' ),
+                                'loop'             => __( 'Cycle back to the first media item after reaching the last', 'ml-slider-lightbox' ),
                                 'download'         => __( 'Show a download button for each image', 'ml-slider-lightbox' ),
                                 'expand'           => __( 'Show a button that expands the carousel to fill the browser window.', 'ml-slider-lightbox' ),
-                                'open_in_lightbox' => __( 'Open images in a window overlay when clicked. Turn it off on Carousel or Showcase to keep the gallery on the page without the overlay.', 'ml-slider-lightbox' ),
+                                'open_in_lightbox' => __( 'Open media in a window overlay when clicked. Turn it off on Carousel or Showcase to keep the gallery on the page without the overlay.', 'ml-slider-lightbox' ),
                                 'show_lightbox_button' => __( 'Show a button over the gallery that opens the gallery window when clicked.', 'ml-slider-lightbox' ),
                                 'button_icon'          => __( 'Show an icon on the button instead of text.', 'ml-slider-lightbox' ),
-                                'caption_hover_reveal' => __( 'Hide the caption until the image is hovered. Captions always show on devices without hover support.', 'ml-slider-lightbox' ),
+                                'caption_hover_reveal' => __( 'Hide the caption until the media item is hovered. Captions always show on devices without hover support.', 'ml-slider-lightbox' ),
                                 'video_autoplay'      => __( 'Start playing as soon as the gallery opens on a video.', 'ml-slider-lightbox' ),
                                 'video_autoplay_each' => __( 'Start playing each video as the visitor reaches it, not just the first one.', 'ml-slider-lightbox' ),
                                 'video_chain'         => __( 'Move to the next item and keep playing when a video finishes.', 'ml-slider-lightbox' ),
@@ -2329,7 +2369,7 @@ class MetaSliderLightboxGallery {
 
                             $registered    = wp_get_registered_image_subsizes();
                             $size_options  = array();
-                            foreach ( get_intermediate_image_sizes() as $s ) {
+                            foreach ( get_intermediate_image_sizes() as $s ) { // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.get_intermediate_image_sizes_get_intermediate_image_sizes -- Not running on VIP; this plugin needs the registered sizes.
                                 $dims = isset( $registered[ $s ] )
                                     ? ' (' . $registered[ $s ]['width'] . '×' . $registered[ $s ]['height'] . ')'
                                     : '';
@@ -2397,12 +2437,13 @@ class MetaSliderLightboxGallery {
                             ?>
                             <div class="ml-button-settings-group<?php echo $hide_btn_panel ? ' is-hidden' : ''; ?>">
                                 <div class="ml-gallery-setting ml-trigger-mode-row">
-                                    <label class="ml-tipsy" title="<?php esc_attr_e( 'Choose how visitors open the gallery window: click the image, click an icon, or click a button.', 'ml-slider-lightbox' ); ?>"><?php echo $this->settingIcon( 'show_lightbox_button' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Open with', 'ml-slider-lightbox' ); ?></label>
+                                    <label for="ml_gallery_trigger_mode" class="ml-tipsy" title="<?php esc_attr_e( 'Choose how visitors open the gallery window: click the image, click an icon, or click a button.', 'ml-slider-lightbox' ); ?>"><?php echo $this->settingIcon( 'show_lightbox_button' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Open with', 'ml-slider-lightbox' ); ?></label>
                                     <?php
                                     TriggerControl::render( array(
                                         'name_show' => 'ml_gallery_settings[show_lightbox_button]',
                                         'name_icon' => 'ml_gallery_settings[button_icon]',
                                         'mode'      => $trigger_mode,
+                                        'id'        => 'ml_gallery_trigger_mode',
                                     ) );
                                     ?>
                                 </div>
@@ -2466,7 +2507,7 @@ class MetaSliderLightboxGallery {
 
                             <p class="ml-settings-section-label"><?php esc_html_e( 'Display', 'ml-slider-lightbox' ); ?></p>
                             <div class="ml-gallery-setting">
-                                <label for="ml_gallery_mode" class="ml-tipsy" title="<?php esc_attr_e( 'Animation effect when moving between images', 'ml-slider-lightbox' ); ?>"><?php echo $this->settingIcon( 'mode' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Transition', 'ml-slider-lightbox' ); ?></label>
+                                <label for="ml_gallery_mode" class="ml-tipsy" title="<?php esc_attr_e( 'Animation effect when moving between media items', 'ml-slider-lightbox' ); ?>"><?php echo $this->settingIcon( 'mode' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Transition', 'ml-slider-lightbox' ); ?></label>
                                 <select id="ml_gallery_mode" name="ml_gallery_settings[mode]" class="ml-gallery-input">
                                     <?php foreach ( $this->allowedModes() as $value => $label ) : ?>
                                         <option value="<?php echo esc_attr( $value ); ?>" <?php selected( $lg_settings['mode'], $value ); ?>>
@@ -2476,8 +2517,11 @@ class MetaSliderLightboxGallery {
                                 </select>
                             </div>
                             <?php $render_toggle( 'controls',   __( 'Arrows',        'ml-slider-lightbox' ) ); ?>
+                            <?php $render_toggle( 'back_to_start', __( 'Back to start', 'ml-slider-lightbox' ) ); ?>
                             <?php $render_toggle( 'counter',    __( 'Slide Counter', 'ml-slider-lightbox' ) ); ?>
+                            <?php $render_toggle( 'jump_to_slide', __( 'Jump to slide', 'ml-slider-lightbox' ), 'ml-jump-to-slide-row' . ( empty( $lg_settings['counter'] ) ? ' is-hidden' : '' ) ); ?>
                             <?php $render_toggle( 'thumbnails', __( 'Thumbnails',    'ml-slider-lightbox' ) ); ?>
+                            <?php $render_toggle( 'thumb_numbers', __( 'Number thumbnails', 'ml-slider-lightbox' ), 'ml-thumb-numbers-row' . ( empty( $lg_settings['thumbnails'] ) ? ' is-hidden' : '' ) ); ?>
                             <?php if ( ! $this->is_pro ) : ?>
                                 <?php $render_toggle( 'pager', __( 'Pager', 'ml-slider-lightbox' ) ); ?>
                             <?php else : ?>
@@ -2524,7 +2568,7 @@ class MetaSliderLightboxGallery {
                             <?php $caption_align_hidden = ( 'carousel' === $lg_settings['layout'] || '' !== $caption_gallery_hidden ) ? ' is-hidden' : ''; ?>
 
                             <div class="ml-gallery-setting ml-caption-style-field<?php echo esc_attr( $caption_style_hidden ); ?>">
-                                <label for="ml_gallery_caption_source" class="ml-tipsy" title="<?php esc_attr_e( 'Where each caption\'s text comes from: your typed caption, or the image\'s Media Library caption or description. Empty media fields fall back to your typed caption.', 'ml-slider-lightbox' ); ?>"><?php echo $this->settingIcon( 'caption_source' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Caption Content', 'ml-slider-lightbox' ); ?></label>
+                                <label for="ml_gallery_caption_source" class="ml-tipsy" title="<?php esc_attr_e( 'Where each caption\'s text comes from: your typed caption, or its Media Library caption or description. Empty media fields fall back to your typed caption.', 'ml-slider-lightbox' ); ?>"><?php echo $this->settingIcon( 'caption_source' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Caption Content', 'ml-slider-lightbox' ); ?></label>
                                 <select id="ml_gallery_caption_source" name="ml_gallery_settings[caption_source]">
                                     <?php foreach ( $this->captionSources() as $value => $label ) : ?>
                                         <option value="<?php echo esc_attr( $value ); ?>" <?php selected( $caption_source, $value ); ?>><?php echo esc_html( $label ); ?></option>
@@ -2533,7 +2577,7 @@ class MetaSliderLightboxGallery {
                             </div>
 
                             <div class="ml-gallery-setting ml-caption-style-field ml-caption-gallery-only<?php echo esc_attr( $caption_gallery_hidden ); ?>">
-                                <label for="ml_gallery_caption_position" class="ml-tipsy" title="<?php esc_attr_e( 'Where the caption sits on the image. Applies to gallery captions only — not the gallery window.', 'ml-slider-lightbox' ); ?>"><?php echo $this->settingIcon( 'caption_position' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Position', 'ml-slider-lightbox' ); ?></label>
+                                <label for="ml_gallery_caption_position" class="ml-tipsy" title="<?php esc_attr_e( 'Where the caption sits on the media item. Applies to gallery captions only — not the gallery window.', 'ml-slider-lightbox' ); ?>"><?php echo $this->settingIcon( 'caption_position' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Position', 'ml-slider-lightbox' ); ?></label>
                                 <select id="ml_gallery_caption_position" name="ml_gallery_appearance[caption_position]">
                                     <?php foreach ( $this->allowedCaptionPositions() as $value => $label ) : ?>
                                         <option value="<?php echo esc_attr( $value ); ?>" <?php selected( $appearance['caption_position'], $value ); ?>><?php echo esc_html( $label ); ?></option>
@@ -2542,7 +2586,7 @@ class MetaSliderLightboxGallery {
                             </div>
 
                             <div class="ml-gallery-setting ml-caption-style-field ml-caption-gallery-only ml-caption-align-row<?php echo esc_attr( $caption_align_hidden ); ?>">
-                                <label for="ml_gallery_caption_align" class="ml-tipsy" title="<?php esc_attr_e( 'How caption text lines up within the image. Applies to gallery captions only — not the gallery window.', 'ml-slider-lightbox' ); ?>"><?php echo $this->settingIcon( 'caption_align' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Align', 'ml-slider-lightbox' ); ?></label>
+                                <label for="ml_gallery_caption_align" class="ml-tipsy" title="<?php esc_attr_e( 'How caption text lines up within the media item. Applies to gallery captions only — not the gallery window.', 'ml-slider-lightbox' ); ?>"><?php echo $this->settingIcon( 'caption_align' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Align', 'ml-slider-lightbox' ); ?></label>
                                 <select id="ml_gallery_caption_align" name="ml_gallery_appearance[caption_align]">
                                     <?php foreach ( $this->allowedCaptionAlignments() as $value => $label ) : ?>
                                         <option value="<?php echo esc_attr( $value ); ?>" <?php selected( $appearance['caption_align'], $value ); ?>><?php echo esc_html( $label ); ?></option>
@@ -2584,7 +2628,7 @@ class MetaSliderLightboxGallery {
                             </div>
 
                             <div class="ml-gallery-setting ml-gallery-setting--col ml-caption-style-field ml-caption-gallery-only<?php echo esc_attr( $caption_gallery_hidden ); ?>">
-                                <label for="ml_gallery_caption_bg_opacity" class="ml-tipsy" title="<?php esc_attr_e( 'How solid the caption background is. Lower values let more of the image show through; 0 leaves the text on the bare image.', 'ml-slider-lightbox' ); ?>">
+                                <label for="ml_gallery_caption_bg_opacity" class="ml-tipsy" title="<?php esc_attr_e( 'How solid the caption background is. Lower values let more of the media show through; 0 leaves the text on the bare media.', 'ml-slider-lightbox' ); ?>">
                                     <?php echo $this->settingIcon( 'caption_bg_opacity' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Background Opacity', 'ml-slider-lightbox' ); ?>
                                     <span class="ml-gallery-range-value"><?php echo esc_html( (string) $this->clampOpacity( $appearance['caption_bg_opacity'] ) ); ?></span>
                                 </label>
@@ -2843,11 +2887,12 @@ class MetaSliderLightboxGallery {
                         </div>
 
                         <div class="ml-gallery-sidebar-panel">
-                            <h3><?php esc_html_e( 'Image Styles', 'ml-slider-lightbox' ); ?></h3>
+                            <h3><?php esc_html_e( 'Media Styles', 'ml-slider-lightbox' ); ?></h3>
 
+                            <?php $style_defaults = $this->defaultImageStyles(); ?>
                             <div class="ml-gallery-setting">
-                                <label for="ml_gallery_filter" class="ml-tipsy" title="<?php esc_attr_e( 'Apply a filter to every image in the gallery', 'ml-slider-lightbox' ); ?>"><?php echo $this->settingIcon( 'filter' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Filter', 'ml-slider-lightbox' ); ?></label>
-                                <select id="ml_gallery_filter" name="ml_gallery_image_styles[filter]">
+                                <label for="ml_gallery_filter" class="ml-tipsy" title="<?php esc_attr_e( 'Apply a filter to every media item in the gallery', 'ml-slider-lightbox' ); ?>"><?php echo $this->settingIcon( 'filter' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Filter', 'ml-slider-lightbox' ); ?></label>
+                                <select id="ml_gallery_filter" name="ml_gallery_image_styles[filter]" data-default="<?php echo esc_attr( (string) $style_defaults['filter'] ); ?>">
                                     <?php foreach ( $this->filterPresetLabels() as $value => $label ) : ?>
                                         <option value="<?php echo esc_attr( $value ); ?>" <?php selected( $image_styles['filter'], $value ); ?>><?php echo esc_html( $label ); ?></option>
                                     <?php endforeach; ?>
@@ -2855,32 +2900,32 @@ class MetaSliderLightboxGallery {
                             </div>
 
                             <div class="ml-gallery-setting ml-gallery-setting--col">
-                                <label for="ml_gallery_corner_radius" class="ml-tipsy" title="<?php esc_attr_e( 'Corner radius in pixels applied to every image', 'ml-slider-lightbox' ); ?>">
+                                <label for="ml_gallery_corner_radius" class="ml-tipsy" title="<?php esc_attr_e( 'Corner radius in pixels applied to every media item', 'ml-slider-lightbox' ); ?>">
                                     <?php echo $this->settingIcon( 'corner_radius' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Rounded Corners', 'ml-slider-lightbox' ); ?>
                                     <span class="ml-gallery-range-value"><?php echo esc_html( (string) $image_styles['corner_radius'] ); ?>px</span>
                                 </label>
                                 <input type="range" min="0" max="200" step="1"
                                        id="ml_gallery_corner_radius"
-                                       name="ml_gallery_image_styles[corner_radius]"
+                                       name="ml_gallery_image_styles[corner_radius]" data-default="<?php echo esc_attr( (string) $style_defaults['corner_radius'] ); ?>"
                                        value="<?php echo esc_attr( (string) $image_styles['corner_radius'] ); ?>"
                                        class="ml-gallery-range widefat">
                             </div>
 
                             <div class="ml-gallery-setting ml-gallery-setting--col">
-                                <label for="ml_gallery_border_width" class="ml-tipsy" title="<?php esc_attr_e( 'Image border width in pixels (0 = no border)', 'ml-slider-lightbox' ); ?>">
+                                <label for="ml_gallery_border_width" class="ml-tipsy" title="<?php esc_attr_e( 'Media border width in pixels (0 = no border)', 'ml-slider-lightbox' ); ?>">
                                     <?php echo $this->settingIcon( 'border_width' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Border Width', 'ml-slider-lightbox' ); ?>
                                     <span class="ml-gallery-range-value"><?php echo esc_html( (string) $image_styles['border_width'] ); ?>px</span>
                                 </label>
                                 <input type="range" min="0" max="50" step="1"
                                        id="ml_gallery_border_width"
-                                       name="ml_gallery_image_styles[border_width]"
+                                       name="ml_gallery_image_styles[border_width]" data-default="<?php echo esc_attr( (string) $style_defaults['border_width'] ); ?>"
                                        value="<?php echo esc_attr( (string) $image_styles['border_width'] ); ?>"
                                        class="ml-gallery-range widefat">
                             </div>
 
                             <div class="ml-gallery-setting">
-                                <label for="ml_gallery_border_style" class="ml-tipsy" title="<?php esc_attr_e( 'Line style used for the image border', 'ml-slider-lightbox' ); ?>"><?php echo $this->settingIcon( 'border_style' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Border Style', 'ml-slider-lightbox' ); ?></label>
-                                <select id="ml_gallery_border_style" name="ml_gallery_image_styles[border_style]">
+                                <label for="ml_gallery_border_style" class="ml-tipsy" title="<?php esc_attr_e( 'Line style used for the media border', 'ml-slider-lightbox' ); ?>"><?php echo $this->settingIcon( 'border_style' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Border Style', 'ml-slider-lightbox' ); ?></label>
+                                <select id="ml_gallery_border_style" name="ml_gallery_image_styles[border_style]" data-default="<?php echo esc_attr( (string) $style_defaults['border_style'] ); ?>">
                                     <?php foreach ( array(
                                         'solid'  => __( 'Solid', 'ml-slider-lightbox' ),
                                         'dashed' => __( 'Dashed', 'ml-slider-lightbox' ),
@@ -2893,18 +2938,18 @@ class MetaSliderLightboxGallery {
                             </div>
 
                             <div class="ml-gallery-setting ml-gallery-setting--col">
-                                <label for="ml_gallery_border_color" class="ml-tipsy" title="<?php esc_attr_e( 'Color of the image border', 'ml-slider-lightbox' ); ?>"><?php echo $this->settingIcon( 'border_color' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Border Color', 'ml-slider-lightbox' ); ?></label>
+                                <label for="ml_gallery_border_color" class="ml-tipsy" title="<?php esc_attr_e( 'Color of the media border', 'ml-slider-lightbox' ); ?>"><?php echo $this->settingIcon( 'border_color' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Border Color', 'ml-slider-lightbox' ); ?></label>
                                 <input type="text"
                                        id="ml_gallery_border_color"
-                                       name="ml_gallery_image_styles[border_color]"
+                                       name="ml_gallery_image_styles[border_color]" data-default="<?php echo esc_attr( (string) $style_defaults['border_color'] ); ?>"
                                        value="<?php echo esc_attr( $image_styles['border_color'] ); ?>"
                                        class="ml-gallery-color-picker"
                                        data-default-color="#dddddd">
                             </div>
 
                             <div class="ml-gallery-setting">
-                                <label for="ml_gallery_box_shadow" class="ml-tipsy" title="<?php esc_attr_e( 'Drop shadow depth cast behind each image', 'ml-slider-lightbox' ); ?>"><?php echo $this->settingIcon( 'box_shadow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Box Shadow', 'ml-slider-lightbox' ); ?></label>
-                                <select id="ml_gallery_box_shadow" name="ml_gallery_image_styles[box_shadow]">
+                                <label for="ml_gallery_box_shadow" class="ml-tipsy" title="<?php esc_attr_e( 'Drop shadow depth cast behind each media item', 'ml-slider-lightbox' ); ?>"><?php echo $this->settingIcon( 'box_shadow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Box Shadow', 'ml-slider-lightbox' ); ?></label>
+                                <select id="ml_gallery_box_shadow" name="ml_gallery_image_styles[box_shadow]" data-default="<?php echo esc_attr( (string) $style_defaults['box_shadow'] ); ?>">
                                     <?php foreach ( array(
                                         'none'   => __( 'None', 'ml-slider-lightbox' ),
                                         'light'  => __( 'Light', 'ml-slider-lightbox' ),
@@ -2917,20 +2962,20 @@ class MetaSliderLightboxGallery {
                             </div>
 
                             <div class="ml-gallery-setting ml-gallery-setting--col">
-                                <label for="ml_gallery_opacity" class="ml-tipsy" title="<?php esc_attr_e( 'Image opacity as a percentage', 'ml-slider-lightbox' ); ?>">
+                                <label for="ml_gallery_opacity" class="ml-tipsy" title="<?php esc_attr_e( 'Media opacity as a percentage', 'ml-slider-lightbox' ); ?>">
                                     <?php echo $this->settingIcon( 'opacity' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Opacity', 'ml-slider-lightbox' ); ?>
                                     <span class="ml-gallery-range-value"><?php echo esc_html( (string) $image_styles['opacity'] ); ?>%</span>
                                 </label>
                                 <input type="range" min="0" max="100" step="1"
                                        id="ml_gallery_opacity"
-                                       name="ml_gallery_image_styles[opacity]"
+                                       name="ml_gallery_image_styles[opacity]" data-default="<?php echo esc_attr( (string) $style_defaults['opacity'] ); ?>"
                                        value="<?php echo esc_attr( (string) $image_styles['opacity'] ); ?>"
                                        class="ml-gallery-range widefat">
                             </div>
 
                             <div class="ml-gallery-setting">
-                                <label for="ml_gallery_rotate" class="ml-tipsy" title="<?php esc_attr_e( 'Rotate every image by a fixed angle', 'ml-slider-lightbox' ); ?>"><?php echo $this->settingIcon( 'rotate' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Rotate', 'ml-slider-lightbox' ); ?></label>
-                                <select id="ml_gallery_rotate" name="ml_gallery_image_styles[rotate]">
+                                <label for="ml_gallery_rotate" class="ml-tipsy" title="<?php esc_attr_e( 'Rotate every media item by a fixed angle', 'ml-slider-lightbox' ); ?>"><?php echo $this->settingIcon( 'rotate' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Rotate', 'ml-slider-lightbox' ); ?></label>
+                                <select id="ml_gallery_rotate" name="ml_gallery_image_styles[rotate]" data-default="<?php echo esc_attr( (string) $style_defaults['rotate'] ); ?>">
                                     <?php foreach ( array(
                                         '0'   => __( 'None', 'ml-slider-lightbox' ),
                                         '90'  => '90°',
@@ -2943,8 +2988,8 @@ class MetaSliderLightboxGallery {
                             </div>
 
                             <div class="ml-gallery-setting">
-                                <label for="ml_gallery_flip" class="ml-tipsy" title="<?php esc_attr_e( 'Mirror every image horizontally, vertically, or both', 'ml-slider-lightbox' ); ?>"><?php echo $this->settingIcon( 'flip' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Flip', 'ml-slider-lightbox' ); ?></label>
-                                <select id="ml_gallery_flip" name="ml_gallery_image_styles[flip]">
+                                <label for="ml_gallery_flip" class="ml-tipsy" title="<?php esc_attr_e( 'Mirror every media item horizontally, vertically, or both', 'ml-slider-lightbox' ); ?>"><?php echo $this->settingIcon( 'flip' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Flip', 'ml-slider-lightbox' ); ?></label>
+                                <select id="ml_gallery_flip" name="ml_gallery_image_styles[flip]" data-default="<?php echo esc_attr( (string) $style_defaults['flip'] ); ?>">
                                     <?php foreach ( array(
                                         'none' => __( 'None', 'ml-slider-lightbox' ),
                                         'h'    => __( 'Horizontal', 'ml-slider-lightbox' ),
@@ -2955,13 +3000,17 @@ class MetaSliderLightboxGallery {
                                     <?php endforeach; ?>
                                 </select>
                             </div>
+
+                            <div class="ml-gallery-setting">
+                                <button type="button" class="button button-small" id="ml-gallery-reset-image-styles"><?php esc_html_e( 'Reset media styles', 'ml-slider-lightbox' ); ?></button>
+                            </div>
                         </div>
 
                         <?php if ( ! $is_new ) : ?>
                             <div class="ml-gallery-sidebar-panel">
                                 <h3><?php esc_html_e( 'Shortcode', 'ml-slider-lightbox' ); ?></h3>
                                 <div class="ml-shortcode-row">
-                                    <pre class="ml-gallery-shortcode-pre ml-tipsy" title="<?php esc_attr_e( 'Click to copy shortcode.', 'ml-slider-lightbox' ); ?>">[ml_gallery id="<?php echo absint( $gallery_id ); ?>"]</pre>
+                                    <pre class="ml-gallery-shortcode-pre ml-tipsy" role="button" tabindex="0" title="<?php esc_attr_e( 'Click to copy shortcode.', 'ml-slider-lightbox' ); ?>">[ml_gallery id="<?php echo absint( $gallery_id ); ?>"]</pre>
                                     <button type="button" class="button ml-shortcode-copy-btn">
                                         <span class="dashicons dashicons-clipboard"></span>
                                     </button>
@@ -2981,8 +3030,8 @@ class MetaSliderLightboxGallery {
                         <div id="ml-caption-modal-header">
                             <h2 id="ml-caption-modal-title"><?php esc_html_e( 'Edit Caption', 'ml-slider-lightbox' ); ?></h2>
                             <div id="ml-caption-nav-group">
-                                <button type="button" id="ml-caption-prev" class="ml-caption-nav" aria-label="<?php esc_attr_e( 'Previous image', 'ml-slider-lightbox' ); ?>">&lsaquo;</button>
-                                <button type="button" id="ml-caption-next" class="ml-caption-nav" aria-label="<?php esc_attr_e( 'Next image', 'ml-slider-lightbox' ); ?>">&rsaquo;</button>
+                                <button type="button" id="ml-caption-prev" class="ml-caption-nav" aria-label="<?php esc_attr_e( 'Previous media item', 'ml-slider-lightbox' ); ?>">&lsaquo;</button>
+                                <button type="button" id="ml-caption-next" class="ml-caption-nav" aria-label="<?php esc_attr_e( 'Next media item', 'ml-slider-lightbox' ); ?>">&rsaquo;</button>
                             </div>
                             <button type="button" id="ml-caption-close" aria-label="<?php esc_attr_e( 'Close', 'ml-slider-lightbox' ); ?>">&times;</button>
                         </div>
@@ -3007,11 +3056,14 @@ class MetaSliderLightboxGallery {
                                 ?>
                             </div>
                             <div id="ml-caption-editor-col">
-                                <div id="ml-caption-tabs" role="tablist">
+                                <div id="ml-caption-tabs" role="tablist" aria-label="<?php esc_attr_e( 'Caption source', 'ml-slider-lightbox' ); ?>">
                                     <?php foreach ( $this->captionSources() as $src => $label ) : ?>
                                         <button type="button"
                                                 class="ml-caption-tab"
                                                 role="tab"
+                                                id="ml-caption-tab-<?php echo esc_attr( $src ); ?>"
+                                                aria-controls="ml-caption-editor-wrap"
+                                                aria-selected="false"
                                                 data-source="<?php echo esc_attr( $src ); ?>">
                                             <?php echo esc_html( $label ); ?>
                                             <span class="ml-caption-tab-badge"></span>
@@ -3048,7 +3100,7 @@ class MetaSliderLightboxGallery {
                             <div id="ml-folder-results" class="ml-folder-results"></div>
                         </div>
                         <div id="ml-folder-modal-footer">
-                            <span id="ml-folder-status" class="ml-folder-status"></span>
+                            <span id="ml-folder-status" class="ml-folder-status" role="status" aria-live="polite"></span>
                             <button type="button" id="ml-folder-cancel" class="button"><?php esc_html_e( 'Cancel', 'ml-slider-lightbox' ); ?></button>
                             <button type="button" id="ml-folder-import" class="button button-primary"><?php esc_html_e( 'Import selected', 'ml-slider-lightbox' ); ?></button>
                         </div>
@@ -3065,7 +3117,7 @@ class MetaSliderLightboxGallery {
                             <button type="button" id="ml-zip-close" aria-label="<?php esc_attr_e( 'Close', 'ml-slider-lightbox' ); ?>">&times;</button>
                         </div>
                         <div id="ml-zip-modal-body">
-                            <p id="ml-zip-status" class="ml-zip-status"></p>
+                            <p id="ml-zip-status" class="ml-zip-status" role="status" aria-live="polite"></p>
                         </div>
                     </div>
                 </div>
@@ -3119,9 +3171,19 @@ class MetaSliderLightboxGallery {
         $raw        = isset( $_POST['ml_gallery_images'] )
             ? sanitize_text_field( wp_unslash( $_POST['ml_gallery_images'] ) )
             : '';
-        $ids        = array_values( array_filter( array_map( 'absint', explode( ',', $raw ) ) ) );
+        $ids        = array_values( array_filter( array_map( 'intval', explode( ',', $raw ) ), static function ( $id ) {
+            return $id > 0;
+        } ) );
 
         if ( $gallery_id ) {
+            $existing = get_post( $gallery_id );
+            if ( ! $existing || 'ml_gallery' !== $existing->post_type ) {
+                wp_die( esc_html__( 'Gallery not found.', 'ml-slider-lightbox' ) );
+            }
+            if ( 'trash' === $existing->post_status ) {
+                wp_die( esc_html__( 'You cannot edit this gallery because it is in the Trash. Please restore it and try again.', 'ml-slider-lightbox' ) );
+            }
+
             $result = wp_update_post( array(
                 'ID'          => $gallery_id,
                 'post_title'  => $title,
@@ -3136,19 +3198,22 @@ class MetaSliderLightboxGallery {
                 'post_title'  => $title,
                 'post_status' => 'publish',
             ) );
+            if ( is_wp_error( $gallery_id ) || ! $gallery_id ) {
+                wp_die( esc_html__( 'Could not create the gallery. Please try again.', 'ml-slider-lightbox' ) );
+            }
         }
 
         if ( $gallery_id && ! is_wp_error( $gallery_id ) ) {
             update_post_meta( $gallery_id, '_ml_gallery_images', $ids );
 
             $raw_captions   = isset( $_POST['ml_gallery_captions'] ) && is_array( $_POST['ml_gallery_captions'] )
-                ? $_POST['ml_gallery_captions'] // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+                ? wp_unslash( $_POST['ml_gallery_captions'] ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Each caption is passed through wp_kses_post() below.
                 : array();
             $clean_captions = array();
             foreach ( $raw_captions as $img_id => $cap ) {
                 $clean_id = absint( $img_id );
                 if ( $clean_id ) {
-                    $clean_captions[ $clean_id ] = wp_kses_post( wp_unslash( (string) $cap ) );
+                    $clean_captions[ $clean_id ] = wp_kses_post( (string) $cap );
                 }
             }
             update_post_meta( $gallery_id, '_ml_gallery_captions', $clean_captions );
@@ -3250,6 +3315,9 @@ class MetaSliderLightboxGallery {
                 'controls'         => ! empty( $settings_raw['controls'] ) ? 1 : 0,
                 'counter'          => ! empty( $settings_raw['counter'] ) ? 1 : 0,
                 'thumbnails'       => ! empty( $settings_raw['thumbnails'] ) ? 1 : 0,
+                'back_to_start'    => ! empty( $settings_raw['back_to_start'] ) ? 1 : 0,
+                'jump_to_slide'    => ! empty( $settings_raw['jump_to_slide'] ) ? 1 : 0,
+                'thumb_numbers'    => ! empty( $settings_raw['thumb_numbers'] ) ? 1 : 0,
                 'download'         => ! empty( $settings_raw['download'] ) ? 1 : 0,
                 'expand'           => ! empty( $settings_raw['expand'] ) ? 1 : 0,
                 'caption_display'  => $caption_display,
@@ -3260,7 +3328,7 @@ class MetaSliderLightboxGallery {
                 'mousewheel'       => ! empty( $settings_raw['mousewheel'] ) ? 1 : 0,
                 'keyboard'         => ! empty( $settings_raw['keyboard'] ) ? 1 : 0,
                 'layout'           => in_array( $raw_layout, $this->allowedLayouts(), true ) ? $raw_layout : 'grid',
-                'columns'          => min( 6, max( 2, (int) ( $settings_raw['columns'] ?? 3 ) ) ),
+                'columns'          => min( 6, max( 1,(int) ( $settings_raw['columns'] ?? 3 ) ) ),
                 'columns_laptop'   => min( 6, max( 1, (int) ( $settings_raw['columns_laptop'] ?? 3 ) ) ),
                 'columns_tablet'   => min( 6, max( 1, (int) ( $settings_raw['columns_tablet'] ?? 2 ) ) ),
                 'columns_mobile'   => min( 6, max( 1, (int) ( $settings_raw['columns_mobile'] ?? 1 ) ) ),
@@ -3330,7 +3398,7 @@ class MetaSliderLightboxGallery {
             wp_die( esc_html__( 'Could not duplicate the gallery. Please try again.', 'ml-slider-lightbox' ) );
         }
 
-        foreach ( array( '_ml_gallery_images', '_ml_gallery_settings', '_ml_gallery_appearance', '_ml_gallery_captions', '_ml_gallery_posters' ) as $key ) {
+        foreach ( array( '_ml_gallery_images', '_ml_gallery_settings', '_ml_gallery_appearance', '_ml_gallery_captions', '_ml_gallery_posters', '_ml_gallery_image_styles' ) as $key ) {
             $value = get_post_meta( $gallery_id, $key, true );
             if ( '' !== $value ) {
                 update_post_meta( $new_id, $key, $value );
@@ -3532,7 +3600,7 @@ class MetaSliderLightboxGallery {
         }
 
         if ( empty( $_FILES['poster'] ) || ! isset( $_FILES['poster']['tmp_name'] )
-            || ! empty( $_FILES['poster']['error'] ) || ! is_uploaded_file( $_FILES['poster']['tmp_name'] ) ) {
+            || ! empty( $_FILES['poster']['error'] ) || ! is_uploaded_file( $_FILES['poster']['tmp_name'] ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Only checked with is_uploaded_file().
             wp_send_json_error( array( 'message' => __( 'No frame was uploaded.', 'ml-slider-lightbox' ) ), 400 );
             return;
         }
@@ -3693,7 +3761,7 @@ class MetaSliderLightboxGallery {
         }
 
         $paths = ( isset( $_POST['paths'] ) && is_array( $_POST['paths'] ) )
-            ? array_map( function ( $p ) { return sanitize_text_field( wp_unslash( $p ) ); }, $_POST['paths'] )
+            ? array_map( function ( $p ) { return sanitize_text_field( wp_unslash( $p ) ); }, $_POST['paths'] ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Each path is unslashed and sanitized in the callback.
             : array();
 
         $allowed     = array( 'jpg', 'jpeg', 'png', 'gif', 'webp', 'avif' );
@@ -3739,8 +3807,8 @@ class MetaSliderLightboxGallery {
         $ids  = isset( $_POST['ids'] ) && is_array( $_POST['ids'] )
             ? array_map( 'absint', wp_unslash( $_POST['ids'] ) )
             : array();
-        $w    = GalleryImageSize::sanitizeDimension( isset( $_POST['w'] ) ? wp_unslash( $_POST['w'] ) : 0 );
-        $h    = GalleryImageSize::sanitizeDimension( isset( $_POST['h'] ) ? wp_unslash( $_POST['h'] ) : 0 );
+        $w    = GalleryImageSize::sanitizeDimension( isset( $_POST['w'] ) ? wp_unslash( $_POST['w'] ) : 0 ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized by sanitizeDimension().
+        $h    = GalleryImageSize::sanitizeDimension( isset( $_POST['h'] ) ? wp_unslash( $_POST['h'] ) : 0 ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized by sanitizeDimension().
         $crop = ! empty( $_POST['crop'] );
 
         if ( 0 === $w || 0 === $h ) {
@@ -3788,9 +3856,16 @@ class MetaSliderLightboxGallery {
             wp_enqueue_script(
                 'ml-gallery-admin',
                 plugin_dir_url( __FILE__ ) . 'assets/js/ml-gallery-admin.js',
-                array( 'jquery' ),
+                array( 'jquery', 'wp-a11y' ),
                 filemtime( plugin_dir_path( __FILE__ ) . 'assets/js/ml-gallery-admin.js' ) ?: $this->version,
                 true
+            );
+            wp_localize_script(
+                'ml-gallery-admin',
+                'mlGalleryAdminList',
+                array(
+                    'copiedLabel' => __( 'Shortcode copied to clipboard.', 'ml-slider-lightbox' ),
+                )
             );
             return;
         }
@@ -3833,7 +3908,7 @@ class MetaSliderLightboxGallery {
         wp_enqueue_script(
             'ml-gallery-admin',
             plugin_dir_url( __FILE__ ) . 'assets/js/ml-gallery-admin.js',
-            array( 'jquery', 'jquery-ui-sortable', 'media-upload', 'wp-color-picker', 'jquery-tipsy', 'wp-api-fetch', 'ml-lightbox-trigger' ),
+            array( 'jquery', 'jquery-ui-sortable', 'media-upload', 'wp-color-picker', 'jquery-tipsy', 'wp-api-fetch', 'wp-a11y', 'ml-lightbox-trigger' ),
             filemtime( plugin_dir_path( __FILE__ ) . 'assets/js/ml-gallery-admin.js' ) ?: $this->version,
             true
         );
@@ -3851,7 +3926,14 @@ class MetaSliderLightboxGallery {
                 'galleryId'        => isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0,
                 'selectTitle'      => __( 'Select Gallery Images or Videos', 'ml-slider-lightbox' ),
                 'selectButton'     => __( 'Add to Gallery', 'ml-slider-lightbox' ),
-                'removeLabel'      => __( 'Remove image', 'ml-slider-lightbox' ),
+                'removeLabel'      => __( 'Remove media item', 'ml-slider-lightbox' ),
+                'removedLabel'     => __( 'Media item removed.', 'ml-slider-lightbox' ),
+                'addedLabel'       => __( 'Media added.', 'ml-slider-lightbox' ),
+                'moveEarlierLabel' => __( 'Move earlier', 'ml-slider-lightbox' ),
+                'moveLaterLabel'   => __( 'Move later', 'ml-slider-lightbox' ),
+                /* translators: 1: new position of the media item, 2: total number of items. */
+                'movedLabel'       => __( 'Moved to position %1$d of %2$d.', 'ml-slider-lightbox' ),
+                'copiedLabel'      => __( 'Shortcode copied to clipboard.', 'ml-slider-lightbox' ),
                 'videoPlaceholder' => GalleryItems::placeholderUrl(),
                 'posterTitle'      => __( 'Choose Poster Image', 'ml-slider-lightbox' ),
                 'posterButton'     => __( 'Use as poster', 'ml-slider-lightbox' ),
@@ -3868,8 +3950,8 @@ class MetaSliderLightboxGallery {
                     'media_caption'     => __( 'Media caption', 'ml-slider-lightbox' ),
                     'media_description' => __( 'Media description', 'ml-slider-lightbox' ),
                 ),
-                'captionMediaNote'      => __( 'Saved to this image in your Media Library — changes appear anywhere the image is used.', 'ml-slider-lightbox' ),
-                'captionReadonlyPerm'   => __( 'You do not have permission to edit this image.', 'ml-slider-lightbox' ),
+                'captionMediaNote'      => __( 'Saved to this media item in your Media Library — changes appear anywhere it is used.', 'ml-slider-lightbox' ),
+                'captionReadonlyPerm'   => __( 'You do not have permission to edit this media item.', 'ml-slider-lightbox' ),
                 'captionReadonlySource' => __( 'This caption source is read-only.', 'ml-slider-lightbox' ),
                 'captionShownBadge'     => __( 'Shown in this gallery', 'ml-slider-lightbox' ),
                 'sizesNonce'    => wp_create_nonce( 'ml_gallery_sizes' ),
@@ -3889,6 +3971,8 @@ class MetaSliderLightboxGallery {
                 'folderTruncated' => __( 'Showing the first 200 images — open a subfolder to narrow the list.', 'ml-slider-lightbox' ),
                 'folderNoSel'     => __( 'Select at least one image.', 'ml-slider-lightbox' ),
                 'folderImported'  => __( 'Imported %1$d image(s); %2$d image(s) skipped.', 'ml-slider-lightbox' ),
+                /* translators: %d: number of images imported. */
+                'importedAll'     => __( 'Imported %d image(s).', 'ml-slider-lightbox' ),
                 'zipUploading'    => __( 'Uploading…', 'ml-slider-lightbox' ),
                 'zipImporting'    => __( 'Importing images…', 'ml-slider-lightbox' ),
                 'zipDone'         => __( 'Imported %1$d image(s); %2$d image(s) skipped.', 'ml-slider-lightbox' ),
@@ -4102,7 +4186,7 @@ class MetaSliderLightboxGallery {
         self::$queued_css[ $gallery_id ] = $inline_css;
 
         $layout  = in_array( $lg['layout'], $this->allowedLayouts(), true ) ? $lg['layout'] : 'grid';
-        $columns = min( 6, max( 2, (int) $lg['columns'] ) );
+        $columns = min( 6, max( 1,(int) $lg['columns'] ) );
         $gap     = min( 32, max( 0, (int) $lg['gap'] ) );
 
         $columns_laptop = min( 6, max( 1, (int) ( $lg['columns_laptop'] ?? $columns ) ) );
@@ -4241,6 +4325,9 @@ class MetaSliderLightboxGallery {
              data-lg-controls="<?php echo $lg['controls'] ? '1' : '0'; ?>"
              data-lg-counter="<?php echo $lg['counter'] ? '1' : '0'; ?>"
              data-lg-thumbnails="<?php echo $lg['thumbnails'] ? '1' : '0'; ?>"
+             data-lg-back-to-start="<?php echo ! empty( $lg['back_to_start'] ) ? '1' : '0'; ?>"
+             data-lg-jump-to-slide="<?php echo ! empty( $lg['jump_to_slide'] ) ? '1' : '0'; ?>"
+             data-lg-thumb-numbers="<?php echo ! empty( $lg['thumb_numbers'] ) ? '1' : '0'; ?>"
              data-lg-download="<?php echo $lg['download'] ? '1' : '0'; ?>"
              data-lg-expand="<?php echo ! empty( $lg['expand'] ) ? '1' : '0'; ?>"
              data-lg-captions="<?php echo $emit_sub_html ? '1' : '0'; ?>"
@@ -4296,6 +4383,16 @@ class MetaSliderLightboxGallery {
                     $is_embed    = in_array( $gallery_item['mime'] ?? '', $embed_mimes, true );
                     $player_url  = GalleryItems::playerUrl( $gallery_item, $lg );
 
+                    // Accessible name for the tile and the player frame. A tile with no
+                    // caption would otherwise be an empty link (WCAG 1.1.1 / 2.4.4).
+                    $video_alt = trim( wp_strip_all_tags( (string) $caption ) );
+                    if ( '' === $video_alt ) {
+                        $video_alt = trim( wp_strip_all_tags( (string) get_the_title( $image_id ) ) );
+                    }
+                    if ( '' === $video_alt ) {
+                        $video_alt = __( 'Video', 'ml-slider-lightbox' );
+                    }
+
                     $schema_items[] = array(
                         'id'      => $image_id,
                         'caption' => $caption,
@@ -4306,6 +4403,7 @@ class MetaSliderLightboxGallery {
                        <?php if ( $is_livid ) : ?>
                        data-src="<?php echo esc_url( GalleryItems::embedSrc( $gallery_item, $lg ) ); ?>"
                        data-iframe="true"
+                       data-iframe-title="<?php echo esc_attr( $video_alt ); ?>"
                        data-download-url="false"
                        <?php elseif ( $is_embed ) : ?>
                        <?php
@@ -4331,12 +4429,12 @@ class MetaSliderLightboxGallery {
                        data-player="<?php echo esc_url( $player_url ); ?>"
                        <?php endif; ?>
                        <?php if ( $caption && $emit_sub_html ) : ?>
-                       data-sub-html="<?php echo esc_html( $caption ); ?>"
+                       data-sub-html="<?php echo esc_attr( $caption ); ?>"
                        <?php endif; ?>>
                         <img src="<?php echo esc_url( $gallery_item['thumb'] ); ?>"
                              width="<?php echo (int) $gallery_item['width']; ?>"
                              height="<?php echo (int) $gallery_item['height']; ?>"
-                             alt="<?php echo esc_attr( wp_strip_all_tags( $caption ) ); ?>">
+                             alt="<?php echo esc_attr( $video_alt ); ?>">
                         <?php if ( $caption || '' !== $caption_addon ) : ?>
                             <span class="ml-gallery-caption"><?php echo wp_kses_post( $caption ); ?><?php echo $caption_addon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
                         <?php endif; ?>
@@ -4370,6 +4468,18 @@ class MetaSliderLightboxGallery {
                 $manual  = isset( $gallery_captions[ $image_id ] ) ? (string) $gallery_captions[ $image_id ] : '';
                 $caption = $this->resolveItemCaption( $image_id, $manual, $lg['caption_source'] ?? 'manual' );
 
+                // Alt fallback so the tile link is never nameless (WCAG 1.1.1 / 2.4.4 / 4.1.2).
+                // A caption shown on the tile already names the link, so the image stays
+                // decorative then; otherwise use the caption text, then the attachment title.
+                if ( '' === trim( $alt ) ) {
+                    $caption_text = trim( wp_strip_all_tags( (string) $caption ) );
+                    if ( '' === $caption_text ) {
+                        $img_attr['alt'] = trim( wp_strip_all_tags( (string) get_the_title( $image_id ) ) );
+                    } elseif ( ! $show_thumb_caption ) {
+                        $img_attr['alt'] = $caption_text;
+                    }
+                }
+
                 if ( ! $full_url ) {
                     continue;
                 }
@@ -4388,7 +4498,7 @@ class MetaSliderLightboxGallery {
                    data-src="<?php echo esc_url( $full_url ); ?>"
                    data-thumb="<?php echo esc_url( $thumb_url ? $thumb_url : $full_url ); ?>"
                    <?php if ( $caption && $emit_sub_html ) : ?>
-                   data-sub-html="<?php echo esc_html( $caption ); ?>"
+                   data-sub-html="<?php echo esc_attr( $caption ); ?>"
                    <?php endif; ?>
                    <?php // esc_html() not esc_attr(): data-sub-html is rendered as HTML by lightGallery.
                          // esc_attr() would double-encode entities (& → &amp;amp;), producing visible artefacts.
@@ -4431,7 +4541,7 @@ class MetaSliderLightboxGallery {
                     data-ml-batch="<?php echo esc_attr( $load_more_batch ); ?>"><?php esc_html_e( 'Load More', 'ml-slider-lightbox' ); ?></button>
             <span class="ml-load-more-status"
                   aria-live="polite"
-                  data-ml-status-template="<?php esc_attr_e( '%1$d more images loaded, %2$d remaining', 'ml-slider-lightbox' ); ?>"></span>
+                  data-ml-status-template="<?php esc_attr_e( '%1$d more media items loaded, %2$d remaining', 'ml-slider-lightbox' ); ?>"></span>
         </div>
         <?php endif; ?>
         <?php
@@ -4679,7 +4789,7 @@ class MetaSliderLightboxGallery {
                    class="ml-gallery-logo-link"
                    title="<?php esc_attr_e( 'Add New Gallery', 'ml-slider-lightbox' ); ?>">
                     <div class="ml-gallery-logo">
-                        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+                        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
                             <g><path d="M127.9,0C57.3,0,0,57.3,0,127.9c0,70.6,57.3,127.9,127.9,127.9c70.6,0,127.9-57.3,127.9-127.9C255.8,57.3,198.5,0,127.9,0z M16.4,177.1l92.5-117.5L124.2,79l-77.3,98.1H16.4z M170.5,177.1l-38.9-49.4l15.5-19.6l54.4,69H170.5z M208.5,177.1L146.9,99 l-61.6,78.2h-31l92.5-117.5l92.5,117.5H208.5z"/></g>
                         </svg>
                     </div>
@@ -5043,9 +5153,9 @@ class MetaSliderLightboxGallery {
                     <div class="ml-empty__preview-head">
                         <span class="ml-empty__preview-label"><?php esc_html_e( 'Preview', 'ml-slider-lightbox' ); ?></span>
                         <div class="ml-empty__toggle" role="group" aria-label="<?php esc_attr_e( 'Preview layout', 'ml-slider-lightbox' ); ?>">
-                            <button type="button" class="is-active" data-ml-layout="masonry"><?php esc_html_e( 'Masonry', 'ml-slider-lightbox' ); ?></button>
-                            <button type="button" data-ml-layout="grid"><?php esc_html_e( 'Grid', 'ml-slider-lightbox' ); ?></button>
-                            <button type="button" data-ml-layout="justified"><?php esc_html_e( 'Justified', 'ml-slider-lightbox' ); ?></button>
+                            <button type="button" class="is-active" aria-pressed="true" data-ml-layout="masonry"><?php esc_html_e( 'Masonry', 'ml-slider-lightbox' ); ?></button>
+                            <button type="button" aria-pressed="false" data-ml-layout="grid"><?php esc_html_e( 'Grid', 'ml-slider-lightbox' ); ?></button>
+                            <button type="button" aria-pressed="false" data-ml-layout="justified"><?php esc_html_e( 'Justified', 'ml-slider-lightbox' ); ?></button>
                         </div>
                     </div>
                     <div class="ml-empty__preview" aria-hidden="true">
@@ -5105,8 +5215,9 @@ class MetaSliderLightboxGallery {
             toggle.addEventListener( 'click', function ( e ) {
                 var btn = e.target.closest( 'button[data-ml-layout]' );
                 if ( ! btn ) { return; }
-                toggle.querySelectorAll( 'button' ).forEach( function ( b ) { b.classList.remove( 'is-active' ); } );
+                toggle.querySelectorAll( 'button' ).forEach( function ( b ) { b.classList.remove( 'is-active' ); b.setAttribute( 'aria-pressed', 'false' ); } );
                 btn.classList.add( 'is-active' );
+                btn.setAttribute( 'aria-pressed', 'true' );
                 render( btn.getAttribute( 'data-ml-layout' ) );
             } );
         } )();
@@ -5128,7 +5239,7 @@ class MetaSliderLightboxGallery {
             $new[ $key ] = $label;
             if ( 'title' === $key ) {
                 $new['ml_shortcode']   = __( 'Shortcode', 'ml-slider-lightbox' );
-                $new['ml_image_count'] = __( 'Images', 'ml-slider-lightbox' );
+                $new['ml_image_count'] = __( 'Media', 'ml-slider-lightbox' );
                 $new['ml_usage']       = __( 'Usage', 'ml-slider-lightbox' );
             }
         }
@@ -5147,10 +5258,10 @@ class MetaSliderLightboxGallery {
         if ( 'ml_shortcode' === $column ) {
             $shortcode = '[ml_gallery id="' . absint( $post_id ) . '"]';
             echo '<div class="ml-shortcode-wrap">'
-                . '<pre class="ml-shortcode-copy ml-tipsy" title="' . esc_attr__( 'Click to copy shortcode.', 'ml-slider-lightbox' ) . '">'
+                . '<pre class="ml-shortcode-copy ml-tipsy" role="button" tabindex="0" title="' . esc_attr__( 'Click to copy shortcode.', 'ml-slider-lightbox' ) . '">'
                 . '<div class="ml-shortcode-value">' . esc_html( $shortcode ) . '</div>'
                 . '</pre>'
-                . '<span class="ml-shortcode-copied" style="display:none"><span class="dashicons dashicons-yes"></span></span>'
+                . '<span class="ml-shortcode-copied" style="display:none"><span class="dashicons dashicons-yes" aria-hidden="true"></span></span>'
                 . '</div>';
         }
 
@@ -5166,14 +5277,14 @@ class MetaSliderLightboxGallery {
             } else {
                 $uid = absint( $post_id );
                 ?>
-                <button type="button" class="ml-usage-btn button" data-id="<?php echo $uid; ?>">
+                <button type="button" class="ml-usage-btn button" data-id="<?php echo esc_attr( $uid ); ?>">
                     <?php esc_html_e( 'View Usage', 'ml-slider-lightbox' ); ?>
                 </button>
-                <div class="ml-modal-overlay" id="ml-usage-overlay-<?php echo $uid; ?>" data-id="<?php echo $uid; ?>" style="display:none;"></div>
-                <div class="ml-usage-modal" id="ml-usage-modal-<?php echo $uid; ?>" data-id="<?php echo $uid; ?>" role="dialog" aria-modal="true" aria-labelledby="ml-usage-title-<?php echo $uid; ?>" style="display:none;">
+                <div class="ml-modal-overlay" id="ml-usage-overlay-<?php echo esc_attr( $uid ); ?>" data-id="<?php echo esc_attr( $uid ); ?>" style="display:none;"></div>
+                <div class="ml-usage-modal" id="ml-usage-modal-<?php echo esc_attr( $uid ); ?>" data-id="<?php echo esc_attr( $uid ); ?>" role="dialog" aria-modal="true" aria-labelledby="ml-usage-title-<?php echo esc_attr( $uid ); ?>" style="display:none;">
                     <div class="ml-usage-modal-inner">
-                        <button type="button" class="ml-usage-modal-close" data-id="<?php echo $uid; ?>" aria-label="<?php esc_attr_e( 'Close', 'ml-slider-lightbox' ); ?>">&times;</button>
-                        <h3 id="ml-usage-title-<?php echo $uid; ?>"><?php esc_html_e( 'Content Using This Gallery', 'ml-slider-lightbox' ); ?></h3>
+                        <button type="button" class="ml-usage-modal-close" data-id="<?php echo esc_attr( $uid ); ?>" aria-label="<?php esc_attr_e( 'Close', 'ml-slider-lightbox' ); ?>">&times;</button>
+                        <h3 id="ml-usage-title-<?php echo esc_attr( $uid ); ?>"><?php esc_html_e( 'Content Using This Gallery', 'ml-slider-lightbox' ); ?></h3>
                         <?php echo $usage_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sanitized in getPostsUsingGallery() ?>
                     </div>
                 </div>
@@ -5238,7 +5349,7 @@ class MetaSliderLightboxGallery {
             array(
                 'post_type'               => $public_types,
                 'post_status'             => 'publish',
-                'posts_per_page'          => -1,
+                'posts_per_page'          => -1, // phpcs:ignore WordPressVIPMinimum.Performance.NoPaging.posts_per_page_posts_per_page -- Must find every post that uses this gallery.
                 'no_found_rows'           => true,
                 'ignore_sticky_posts'     => true,
                 'update_post_meta_cache'  => false,
@@ -5303,11 +5414,11 @@ class MetaSliderLightboxGallery {
                 if ( is_dir( $path ) ) {
                     $this->deleteUploadsTempDir( $path );
                 } else {
-                    @unlink( $path );
+                    wp_delete_file( $path );
                 }
             }
         }
-        @rmdir( $real );
+        @rmdir( $real ); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.directory_rmdir, WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- Removes our own temp directory under uploads.
     }
 
     /**
@@ -5320,7 +5431,7 @@ class MetaSliderLightboxGallery {
         }
 
         if ( empty( $_FILES['zip'] ) || ! isset( $_FILES['zip']['tmp_name'] )
-            || ! empty( $_FILES['zip']['error'] ) || ! is_uploaded_file( $_FILES['zip']['tmp_name'] ) ) {
+            || ! empty( $_FILES['zip']['error'] ) || ! is_uploaded_file( $_FILES['zip']['tmp_name'] ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Only checked with is_uploaded_file().
             wp_send_json_error( array( 'message' => __( 'Please choose a valid .zip file.', 'ml-slider-lightbox' ) ), 400 );
             return;
         }
@@ -5414,27 +5525,27 @@ class MetaSliderLightboxGallery {
             $fsize = (int) filesize( $abs );
 
             if ( $fsize > $per_file_cap ) {
-                @unlink( $abs );
+                wp_delete_file( $abs );
                 $skipped++;
                 continue;
             }
 
             if ( ( $real_total + $fsize ) > $max_bytes ) {
-                @unlink( $abs );
+                wp_delete_file( $abs );
                 $truncated = true;
                 break;
             }
 
             $base = wp_basename( $abs );
             if ( ! $this->isSafeZipImageEntry( $base ) ) {
-                @unlink( $abs );
+                wp_delete_file( $abs );
                 $skipped++;
                 continue;
             }
 
             $id = media_handle_sideload( array( 'name' => $base, 'tmp_name' => $abs ), 0 );
             if ( is_wp_error( $id ) || ! $id ) {
-                @unlink( $abs );
+                wp_delete_file( $abs );
                 $skipped++;
                 continue;
             }
@@ -5473,7 +5584,7 @@ class MetaSliderLightboxGallery {
         $gallery_id = isset( $_POST['gallery_id'] ) ? absint( $_POST['gallery_id'] ) : 0;
 
         if ( ! $image_id || 'attachment' !== get_post_type( $image_id ) ) {
-            wp_send_json_error( array( 'message' => __( 'Image not found.', 'ml-slider-lightbox' ) ), 400 );
+            wp_send_json_error( array( 'message' => __( 'Media item not found.', 'ml-slider-lightbox' ) ), 400 );
         }
 
         $fields = array();
@@ -5509,13 +5620,13 @@ class MetaSliderLightboxGallery {
             : '';
 
         if ( ! $image_id || 'attachment' !== get_post_type( $image_id ) ) {
-            wp_send_json_error( array( 'message' => __( 'Image not found.', 'ml-slider-lightbox' ) ), 400 );
+            wp_send_json_error( array( 'message' => __( 'Media item not found.', 'ml-slider-lightbox' ) ), 400 );
         }
 
         list( $editable, $reason ) = $this->captionFieldEditable( $image_id, $source );
         if ( ! $editable ) {
             $msg = 'perm' === $reason
-                ? __( 'You do not have permission to edit this image.', 'ml-slider-lightbox' )
+                ? __( 'You do not have permission to edit this media item.', 'ml-slider-lightbox' )
                 : __( 'This caption source is read-only.', 'ml-slider-lightbox' );
             wp_send_json_error( array( 'message' => $msg ), 403 );
         }
@@ -5535,6 +5646,9 @@ class MetaSliderLightboxGallery {
                 if ( ! $gallery_id ) {
                     $deferred = true;
                     break;
+                }
+                if ( 'ml_gallery' !== get_post_type( $gallery_id ) ) {
+                    wp_send_json_error( array( 'message' => __( 'Gallery not found.', 'ml-slider-lightbox' ) ), 400 );
                 }
                 $captions = get_post_meta( $gallery_id, '_ml_gallery_captions', true );
                 if ( ! is_array( $captions ) ) {

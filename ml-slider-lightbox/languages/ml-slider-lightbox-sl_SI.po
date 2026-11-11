@@ -1,16 +1,18 @@
-# Copyright (C) 2026 MetaSlider Gallery
-# This file is distributed under the same license as the MetaSlider Gallery package.
+# Copyright (C) 2026 MetaSlider
+# This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
 "Project-Id-Version: MetaSlider Gallery\n"
 "Report-Msgid-Bugs-To: https://www.metaslider.com/contact/\n"
-"POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-09-21 15:47+0000\n"
-"Last-Translator: \n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Team Updraft\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: 2026-11-11 17:35+0000\n"
+"X-Generator: Poedit 3.8\n"
+"X-Domain: ml-slider-lightbox\n"
 "Plural-Forms: nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || "
 "n%100==4 ? 2 : 3);\n"
 "X-Poedit-Basepath: ..\n"
@@ -18,10 +20,48 @@ msgstr ""
 "__;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_"
 "attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Generator: Poedit 3.8\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.js\n"
 "Language: sl-SI\n"
+
+#: ml-slider-lightbox.php:4
+#: admin/views/notices/header-notice.php:8
+#: class-ml-gallery.php:1721
+#: class-ml-gallery.php:4796
+#: class-ml-slider-lightbox.php:113
+#: class-ml-slider-lightbox.php:131
+#: class-ml-slider-lightbox.php:156
+#: class-ml-slider-lightbox.php:177
+#: class-ml-slider-lightbox.php:2383
+#: class-ml-slider-lightbox.php:2535
+#: blocks/ml-gallery/build/index.js:1
+#: blocks/ml-gallery/src/edit.js:33, fuzzy
+#. Plugin Name of the plugin
+msgid "MetaSlider Gallery"
+msgstr "MetaSlider Gallery"
+
+#: ml-slider-lightbox.php:5
+#: ml-slider-lightbox.php:10
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+msgid "https://www.metaslider.com"
+msgstr "https://www.metaslider.com"
+
+#: ml-slider-lightbox.php:6
+#. Description of the plugin
+msgid ""
+"MetaSlider Gallery is the image gallery plugin for WordPress. Create a "
+"beautiful display for your photos with carousel, masonry, grid, and more "
+"views."
+msgstr ""
+"MetaSlider Gallery je vtičnik za galerijo slik za WordPress. Ustvarite "
+"čudovit prikaz vaših fotografij s karuselom, zidno postavitvijo, mrežo in "
+"drugimi pogledi."
+
+#: ml-slider-lightbox.php:9
+#. Author of the plugin
+msgid "MetaSlider"
+msgstr "MetaSlider"
 
 #: admin/Notices.php:43
 msgid ""
@@ -37,47 +77,51 @@ msgstr ""
 "Odklenite zoom, celozaslonski način, skupno rabo in še več z MetaSlider "
 "Gallery Pro."
 
-#: admin/Notices.php:163
+#: admin/Notices.php:142
+msgid "Notice dismissed."
+msgstr "Obvestilo zavrženo."
+
+#: admin/Notices.php:170
 msgid "Review MetaSlider Gallery &rarr;"
 msgstr "Ocenite galerijo MetaSlider &rarr;"
 
-#: admin/Notices.php:164
+#: admin/Notices.php:171
 msgid "Get Gallery Pro &rarr;"
 msgstr "Nabavite Gallery Pro &rarr;"
 
-#: admin/Notices.php:167
+#: admin/Notices.php:174
 msgid "Read more"
 msgstr "Preberite več"
 
-#: admin/Notices.php:197
+#: admin/Notices.php:204
 msgid "The security check failed. Please refresh the page and try again."
 msgstr "Preverjanje varnosti ni uspelo. Prosimo, osvežite stran in poskusite znova."
 
-#: admin/Notices.php:203
+#: admin/Notices.php:210
 msgid "Access denied. Sorry, you do not have permission to complete this task."
 msgstr "Dostop zavrnjen. Opravičujemo se, nimate dovoljenja za dokončanje te naloge."
 
-#: admin/Notices.php:209
+#: admin/Notices.php:216
 msgid "Bad request"
 msgstr "Slaba zahteva"
 
-#: admin/Notices.php:217
+#: admin/Notices.php:224
 msgid "This item does not exist. Please refresh the page and try again."
 msgstr "Ta element ne obstaja. Prosimo, osvežite stran in poskusite znova."
 
-#: admin/Notices.php:230
+#: admin/Notices.php:237
 msgid "The option was successfully updated"
 msgstr "Možnost je bila uspešno posodobljena"
 
-#: admin/Notices.php:241
+#: admin/Notices.php:248
 msgid "The requested data does not exist."
 msgstr "Zahtevani podatki ne obstajajo."
 
-#: admin/Notices.php:253
+#: admin/Notices.php:260
 msgid "The attempt to update the option failed."
 msgstr "Poskus posodobitve možnosti je neuspešen."
 
-#: admin/Optin.php:95
+#: admin/Optin.php:94
 msgid ""
 "Your preference was saved, but we could not add your address to the mailing "
 "list. Please check it and try again."
@@ -97,25 +141,20 @@ msgstr "Nimate dovoljenja za to."
 msgid "Please enter a valid email address."
 msgstr "Prosimo, vnesite veljaven elektronski naslov."
 
-#: admin/views/notices/header-notice.php:8 class-ml-gallery.php:1689
-#: class-ml-gallery.php:4686 class-ml-slider-lightbox.php:2163
-#: class-ml-slider-lightbox.php:2306
-msgid "MetaSlider Gallery"
-msgstr "MetaSlider Gallery"
-
-#: admin/views/notices/header-notice.php:23 class-ml-slider-lightbox.php:235
+#: admin/views/notices/header-notice.php:23
 msgid "Dismiss"
 msgstr "Zavrniti"
 
-#: admin/views/optin-modal.php:19 admin/views/optin-modal.php:24
+#: admin/views/optin-modal.php:20
+#: admin/views/optin-modal.php:25
 msgid "Thanks for using MetaSlider Gallery"
 msgstr "Hvala, da uporabljate MetaSlider Gallery"
 
-#: admin/views/optin-modal.php:20
+#: admin/views/optin-modal.php:21
 msgid "You are subscribed"
 msgstr "Naročeni ste"
 
-#: admin/views/optin-modal.php:21
+#: admin/views/optin-modal.php:22
 msgid "We could not subscribe you"
 msgstr "Nismo vas mogli naročiti"
 
@@ -127,68 +166,84 @@ msgstr ""
 "Prejmite občasna e-poštna sporočila o pomembnih varnostnih in funkcionalnih "
 "posodobitvah MetaSlider Gallery."
 
-#: admin/views/optin-modal.php:36
+#: admin/views/optin-modal.php:37
 msgid "You can unsubscribe at any time."
 msgstr "Naročite se lahko kadar koli."
 
-#: admin/views/optin-modal.php:46
+#: admin/views/optin-modal.php:47
+#. translators: %s: link reading "contact support".
 #, php-format
 msgid "If this keeps happening, please %s."
 msgstr "Če se to še naprej dogaja, prosimo %s."
 
-#: admin/views/optin-modal.php:48
+#: admin/views/optin-modal.php:49
 msgid "contact support"
 msgstr "kontaktirajte podporo"
 
-#: admin/views/optin-modal.php:60
+#: admin/views/optin-modal.php:50
+#: admin/views/optin-modal.php:90
+#: class-ml-gallery.php:118
+#: class-ml-slider-lightbox.php:1424
+#: class-ml-slider-lightbox.php:1497
+#: class-ml-slider-lightbox.php:4639
+msgid "(opens in a new tab)"
+msgstr "(odpre se v novem zavihku)"
+
+#: admin/views/optin-modal.php:62
+#. translators: %s: the email address that was subscribed.
 #, php-format
 msgid "%s has been added to our mailing list."
 msgstr "%s je bil dodan na naš seznam prejemnikov."
 
-#: admin/views/optin-modal.php:69 class-ml-slider-lightbox.php:3754
+#: admin/views/optin-modal.php:71
+#: class-ml-slider-lightbox.php:3993
 msgid "Email address"
 msgstr "Elektronski naslov"
 
-#: admin/views/optin-modal.php:85
+#: admin/views/optin-modal.php:87
+#. translators: %s: link reading "privacy policy".
 #, php-format
 msgid "See our %s."
 msgstr "Oglejte si naš %s."
 
-#: admin/views/optin-modal.php:87
+#: admin/views/optin-modal.php:89
 msgid "privacy policy"
 msgstr "politiko zasebnosti"
 
-#: admin/views/optin-modal.php:95
+#: admin/views/optin-modal.php:98
 msgid "Connection details"
 msgstr "Podrobnosti o povezavi"
 
-#: admin/views/optin-modal.php:104
+#: admin/views/optin-modal.php:107
 msgid "No thanks"
 msgstr "Ne hvala"
 
-#: admin/views/optin-modal.php:107
+#: admin/views/optin-modal.php:110
 msgid "Agree and continue"
 msgstr "Strinjam se in nadaljujem"
 
-#: admin/views/optin-modal.php:108
+#: admin/views/optin-modal.php:111
 msgid "Sending…"
 msgstr "Pošiljanje…"
 
-#: admin/views/optin-modal.php:109
+#: admin/views/optin-modal.php:112
 msgid "Try again"
 msgstr "Poskusite znova"
 
-#: admin/views/optin-modal.php:112
+#: admin/views/optin-modal.php:115
 msgid "Got it"
 msgstr "Razumem"
 
-#: class-ml-gallery-slideshow-convert.php:49 class-ml-gallery.php:1626
-#: class-ml-slider-lightbox.php:2341 class-ml-slider-lightbox.php:2356
+#: class-ml-gallery-slideshow-convert.php:49
+#: class-ml-gallery.php:1652
+#: class-ml-slider-lightbox.php:2570
+#: class-ml-slider-lightbox.php:2585
 msgid "You do not have sufficient permissions to access this page."
 msgstr "Nimate zadostnih dovoljenj za dostop do te strani."
 
-#: class-ml-gallery-slideshow-convert.php:56 class-ml-gallery.php:3108
-#: class-ml-gallery.php:3314
+#: class-ml-gallery-slideshow-convert.php:56
+#: class-ml-gallery.php:3160
+#: class-ml-gallery.php:3382
 msgid "Security check failed."
 msgstr "Preverjanje varnosti ni uspelo."
 
@@ -212,32 +267,34 @@ msgstr "Neslovenska diaprojekcija"
 msgid "Some of these features are available in MetaSlider Gallery Pro"
 msgstr "Nekatere od teh funkcij so na voljo v MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:136
+#: class-ml-gallery.php:138
+#. translators: %s: name of the feature, e.g. "YouTube Video".
 #, php-format
 msgid "%s requires MetaSlider Gallery Pro"
 msgstr "%s zahteva MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:153
+#: class-ml-gallery.php:155
 msgid "Thumbnail"
 msgstr "Miniatura"
 
-#: class-ml-gallery.php:154 class-ml-gallery.php:2911
+#: class-ml-gallery.php:156
+#: class-ml-gallery.php:2956
 msgid "Medium"
 msgstr "Srednja"
 
-#: class-ml-gallery.php:155
+#: class-ml-gallery.php:157
 msgid "Medium Large"
 msgstr "Srednje veliko"
 
-#: class-ml-gallery.php:156
+#: class-ml-gallery.php:158
 msgid "Large"
 msgstr "Veliko"
 
-#: class-ml-gallery.php:182
+#: class-ml-gallery.php:184
 msgid "Original"
 msgstr "Izvirno"
 
-#: class-ml-gallery.php:188
+#: class-ml-gallery.php:190
 msgid ""
 "Offer visitors a choice of image sizes when they download. Requires "
 "MetaSlider Gallery Pro."
@@ -245,270 +302,321 @@ msgstr ""
 "Ponudite obiskovalcem izbiro velikosti slik, ko jih prenesejo. Zahteva "
 "MetaSlider Gallery Pro."
 
-#: class-ml-gallery.php:189
+#: class-ml-gallery.php:191
 msgid "Download Sizes"
 msgstr "Velikosti prenosa"
 
-#: class-ml-gallery.php:190
+#: class-ml-gallery.php:192
 msgid "Download sizes require MetaSlider Gallery Pro"
 msgstr "Velikosti prenosa zahtevajo MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:360 class-ml-gallery.php:369 class-ml-gallery.php:1050
+#: class-ml-gallery.php:365
+#: class-ml-gallery.php:374
+#: class-ml-gallery.php:1059
 msgid "Fade"
 msgstr "Zasveti"
 
-#: class-ml-gallery.php:361
+#: class-ml-gallery.php:366
 msgid "Slide"
 msgstr "Drsaj"
 
-#: class-ml-gallery.php:362 class-ml-gallery.php:2629, fuzzy
+#: class-ml-gallery.php:367
+#: class-ml-gallery.php:2673, fuzzy
 msgid "Zoom"
 msgstr "Zoom"
 
-#: class-ml-gallery.php:368 class-ml-gallery.php:1042 class-ml-gallery.php:2909
-#: class-ml-gallery.php:2935 class-ml-gallery.php:2949
+#: class-ml-gallery.php:373
+#: class-ml-gallery.php:1051
+#: class-ml-gallery.php:2954
+#: class-ml-gallery.php:2980
+#: class-ml-gallery.php:2994
 msgid "None"
 msgstr "Nič"
 
-#: class-ml-gallery.php:370
+#: class-ml-gallery.php:375
 msgid "Slide Up"
 msgstr "Drsaj navzgor"
 
-#: class-ml-gallery.php:371
+#: class-ml-gallery.php:376
 msgid "Slide Down"
 msgstr "Povleci navzdol"
 
-#: class-ml-gallery.php:377
+#: class-ml-gallery.php:382
 msgid "Bottom"
 msgstr "Dno"
 
-#: class-ml-gallery.php:378
+#: class-ml-gallery.php:383
 msgid "Middle"
 msgstr "Sredina"
 
-#: class-ml-gallery.php:379
+#: class-ml-gallery.php:384
 msgid "Top"
 msgstr "Vrh"
 
-#: class-ml-gallery.php:385
+#: class-ml-gallery.php:390
 msgid "Left"
 msgstr "Levo"
 
-#: class-ml-gallery.php:386 class-ml-gallery.php:2428
+#: class-ml-gallery.php:391
+#: class-ml-gallery.php:2469
 msgid "Center"
 msgstr "Središče"
 
-#: class-ml-gallery.php:387
+#: class-ml-gallery.php:392
 msgid "Right"
 msgstr "Desno"
 
-#: class-ml-gallery.php:401
+#: class-ml-gallery.php:406
 msgid "Hidden"
 msgstr "Skrito"
 
-#: class-ml-gallery.php:402
+#: class-ml-gallery.php:407
 msgid "Gallery + Window"
 msgstr "Galerija + Okno"
 
-#: class-ml-gallery.php:403
+#: class-ml-gallery.php:408
 msgid "Window Only"
 msgstr "Samo okno"
 
-#: class-ml-gallery.php:404
+#: class-ml-gallery.php:409
 msgid "Gallery Only"
 msgstr "Samo galerija"
 
-#: class-ml-gallery.php:423 class-ml-gallery.php:3867
+#: class-ml-gallery.php:428
+#: class-ml-gallery.php:3949
 msgid "Manual entry"
 msgstr "Ročni vnos"
 
-#: class-ml-gallery.php:424 class-ml-gallery.php:3868
+#: class-ml-gallery.php:429
+#: class-ml-gallery.php:3950
 msgid "Media caption"
 msgstr "Podnapis medija"
 
-#: class-ml-gallery.php:425 class-ml-gallery.php:3869
+#: class-ml-gallery.php:430
+#: class-ml-gallery.php:3951
 msgid "Media description"
 msgstr "Opis medija"
 
-#: class-ml-gallery.php:557
+#: class-ml-gallery.php:562
 msgid "Choose poster image"
 msgstr "Izberite sliko plakata"
 
-#: class-ml-gallery.php:558
+#: class-ml-gallery.php:563
 msgid "Remove poster image"
 msgstr "Odstrani sliko plakata"
 
-#: class-ml-gallery.php:563
+#: class-ml-gallery.php:568
 msgid "Poster"
 msgstr "Plakat"
 
-#: class-ml-gallery.php:872
+#: class-ml-gallery.php:880
 msgid "Drag-and-drop"
 msgstr "Povleci in spusti"
 
-#: class-ml-gallery.php:873
+#: class-ml-gallery.php:881
 msgid "Newest First"
 msgstr "Najnovejši najprej"
 
-#: class-ml-gallery.php:874
+#: class-ml-gallery.php:882
 msgid "Oldest First"
 msgstr "Najstarejši najprej"
 
-#: class-ml-gallery.php:875
+#: class-ml-gallery.php:883
 msgid "A to Z (by filename)"
 msgstr "A do Ž (po imenu datoteke)"
 
-#: class-ml-gallery.php:876
+#: class-ml-gallery.php:884
 msgid "Z to A (by filename)"
 msgstr "Ž do A (po imenu datoteke)"
 
-#: class-ml-gallery.php:877
+#: class-ml-gallery.php:885
 msgid "Random"
 msgstr "Naključno"
 
-#: class-ml-gallery.php:1043, fuzzy
+#: class-ml-gallery.php:1052, fuzzy
 msgid "Noir (B&W)"
 msgstr "Noir (B&W)"
 
-#: class-ml-gallery.php:1044
+#: class-ml-gallery.php:1053
 msgid "Silver (B&W)"
 msgstr "Srebrna (B&W)"
 
-#: class-ml-gallery.php:1045, fuzzy
+#: class-ml-gallery.php:1054, fuzzy
 msgid "Vintage"
 msgstr "Vintage"
 
-#: class-ml-gallery.php:1046
+#: class-ml-gallery.php:1055
 msgid "Golden Hour"
 msgstr "Zlata ura"
 
-#: class-ml-gallery.php:1047, fuzzy
+#: class-ml-gallery.php:1056, fuzzy
 msgid "Toaster"
 msgstr "Toaster"
 
-#: class-ml-gallery.php:1048
+#: class-ml-gallery.php:1057
 msgid "Warm"
 msgstr "Toplo"
 
-#: class-ml-gallery.php:1049
+#: class-ml-gallery.php:1058
 msgid "Cool"
 msgstr "Hladi"
 
-#: class-ml-gallery.php:1051
+#: class-ml-gallery.php:1060
 msgid "Matte"
 msgstr "Mat"
 
-#: class-ml-gallery.php:1052
+#: class-ml-gallery.php:1061
 msgid "Pastel"
 msgstr "Pastelno"
 
-#: class-ml-gallery.php:1053
+#: class-ml-gallery.php:1062
 msgid "Vivid"
 msgstr "Živo"
 
-#: class-ml-gallery.php:1054
+#: class-ml-gallery.php:1063
 msgid "Crisp"
 msgstr "Ostro"
 
-#: class-ml-gallery.php:1055
+#: class-ml-gallery.php:1064
 msgid "Dramatic"
 msgstr "Dramatično"
 
-#: class-ml-gallery.php:1056
+#: class-ml-gallery.php:1065
 msgid "Negative"
 msgstr "Negativno"
 
-#: class-ml-gallery.php:1162 class-ml-gallery.php:1171
-#: class-ml-gallery.php:1699
+#: class-ml-gallery.php:1171
+#: class-ml-gallery.php:1180
+#: class-ml-gallery.php:1731
 msgid "Galleries"
 msgstr "Galerije"
 
-#: class-ml-gallery.php:1163 class-ml-gallery.php:1312
-#: class-ml-gallery.php:2247 class-ml-slider-lightbox.php:2302
+#: class-ml-gallery.php:1172
+#: class-ml-gallery.php:1321
+#: class-ml-gallery.php:2284
+#: class-ml-slider-lightbox.php:1884
+#: class-ml-slider-lightbox.php:2531
+#: blocks/ml-gallery/build/index.js:1
+#: blocks/ml-gallery/src/edit.js:63
 msgid "Gallery"
 msgstr "Galerija"
 
-#: class-ml-gallery.php:1164 class-ml-gallery.php:1165
-#: class-ml-gallery.php:1664 class-ml-gallery.php:4680
+#: class-ml-gallery.php:1173
+#: class-ml-gallery.php:1174
+#: class-ml-gallery.php:1694
+#: class-ml-gallery.php:4790
 msgid "Add New Gallery"
 msgstr "Dodaj novo galerijo"
 
-#: class-ml-gallery.php:1166 class-ml-gallery.php:1574
-#: class-ml-gallery.php:1575 class-ml-gallery.php:1665
+#: class-ml-gallery.php:1175
+#: class-ml-gallery.php:1588
+#: class-ml-gallery.php:1589
+#: class-ml-gallery.php:1695
+#: blocks/ml-gallery/build/index.js:1
+#: blocks/ml-gallery/src/edit.js:73
 msgid "Edit Gallery"
 msgstr "Uredi galerijo"
 
-#: class-ml-gallery.php:1167 class-ml-gallery.php:1637
-#: class-ml-gallery.php:3363
+#: class-ml-gallery.php:1176
+#: class-ml-gallery.php:1667
+#: class-ml-gallery.php:3431
 msgid "New Gallery"
 msgstr "Nova galerija"
 
-#: class-ml-gallery.php:1168
+#: class-ml-gallery.php:1177
 msgid "Search Galleries"
 msgstr "Išči galerije"
 
-#: class-ml-gallery.php:1169
+#: class-ml-gallery.php:1178
 msgid "No galleries found."
 msgstr "Nobena galerija ni bila najdena."
 
-#: class-ml-gallery.php:1170
+#: class-ml-gallery.php:1179
 msgid "No galleries found in trash."
 msgstr "Nobena galerija ni bila najdena v smetnjaku."
 
-#: class-ml-gallery.php:1319
+#: class-ml-gallery.php:1328
 msgid "All Galleries"
 msgstr "Vse galerije"
 
-#: class-ml-gallery.php:1326
+#: class-ml-gallery.php:1335
 msgid "Create Gallery"
 msgstr "Ustvari galerijo"
 
-#: class-ml-gallery.php:1336
+#: class-ml-gallery.php:1345
+#. translators: %s: gallery title
 #, php-format
 msgid "Edit &#8220;%s&#8221;"
 msgstr "Uredi &#8220;%s&#8221;"
 
-#: class-ml-gallery.php:1367
+#: class-ml-gallery.php:1376
 msgid "Invalid gallery ID."
 msgstr "Neveljavna ID galerije."
 
-#: class-ml-gallery.php:1453 class-ml-slider-lightbox.php:1670
+#: class-ml-gallery.php:1463
+#: class-ml-slider-lightbox.php:1876
 msgid "View image"
 msgstr "Poglej sliko"
 
-#: class-ml-gallery.php:1634 class-ml-gallery.php:3319
+#: class-ml-gallery.php:1465
+#: class-ml-gallery.php:2520
+#: class-ml-slider-lightbox.php:1878
+msgid "Back to start"
+msgstr "Nazaj na začetek"
+
+#: class-ml-gallery.php:1466
+#: class-ml-gallery.php:2522
+#: class-ml-slider-lightbox.php:1879
+msgid "Jump to slide"
+msgstr "Preskoči na diapozitiv"
+
+#: class-ml-gallery.php:1660
+#: class-ml-gallery.php:3181
+#: class-ml-gallery.php:3387
+#: class-ml-gallery.php:5651
 msgid "Gallery not found."
 msgstr "Galerija ni bila najdena."
 
-#: class-ml-gallery.php:1667
+#: class-ml-gallery.php:1664
+#: class-ml-gallery.php:3184
+msgid ""
+"You cannot edit this gallery because it is in the Trash. Please restore it "
+"and try again."
+msgstr ""
+"Te galerije ne morete urediti, ker je v smeteh. Prosim, obnovite jo in "
+"poskusite znova."
+
+#: class-ml-gallery.php:1697
 msgid "Save Gallery"
 msgstr "Shrani galerijo"
 
-#: class-ml-gallery.php:1668
+#: class-ml-gallery.php:1698
 msgid "Update Gallery"
 msgstr "Posodobi galerijo"
 
-#: class-ml-gallery.php:1683 class-ml-gallery.php:1695
+#: class-ml-gallery.php:1715
+#: class-ml-gallery.php:1727
 msgid "Back to Galleries"
 msgstr "Nazaj na galerije"
 
-#: class-ml-gallery.php:1706
+#: class-ml-gallery.php:1738
 msgid "Create New Gallery"
 msgstr "Ustvari novo galerijo"
 
-#: class-ml-gallery.php:1710
+#: class-ml-gallery.php:1742
 msgid "New"
 msgstr "Novo"
 
-#: class-ml-gallery.php:1721
+#: class-ml-gallery.php:1753
 msgid "Duplicate"
 msgstr "Podvoji"
 
-#: class-ml-gallery.php:1742
+#: class-ml-gallery.php:1776
 msgid "Gallery saved."
 msgstr "Galerija shranjena."
 
-#: class-ml-gallery.php:1758
+#: class-ml-gallery.php:1792
+#. translators: %s: slideshow title
 #, php-format
 msgid ""
 "Gallery created from the slideshow \"%s\". Review the settings below, then "
@@ -517,346 +625,392 @@ msgstr ""
 "Galerija ustvarjena iz diaprojekcije \"%s\". Preverite nastavitve spodaj, "
 "nato shranite."
 
-#: class-ml-gallery.php:1762
+#: class-ml-gallery.php:1796
 msgid "Gallery created from your slideshow. Review the settings below, then save."
 msgstr ""
 "Galerija ustvarjena iz vaše diaprojekcije. Preverite nastavitve spodaj, "
 "nato shranite."
 
-#: class-ml-gallery.php:1776
+#: class-ml-gallery.php:1810
 msgid "Enter gallery title"
 msgstr "Vnesite naslov galerije"
 
-#: class-ml-gallery.php:1779 class-ml-gallery.php:2434
-#: class-ml-gallery.php:5131
-msgid "Images"
-msgstr "Slike"
+#: class-ml-gallery.php:1811
+msgid "Gallery title"
+msgstr "Naslov galerije"
 
-#: class-ml-gallery.php:1789
-msgid "Preview or arrange images"
-msgstr "Predogled ali razporeditev slik"
+#: class-ml-gallery.php:1814
+#: class-ml-gallery.php:5242
+msgid "Media"
+msgstr "Mediji"
 
-#: class-ml-gallery.php:1792 class-ml-gallery.php:5044
+#: class-ml-gallery.php:1824
+msgid "Preview or arrange media"
+msgstr "Predogled ali razporeditev medijev"
+
+#: class-ml-gallery.php:1827
+#: class-ml-gallery.php:5154
 msgid "Preview"
 msgstr "Predogled"
 
-#: class-ml-gallery.php:1796
+#: class-ml-gallery.php:1831
 msgid "Arrange"
 msgstr "Razporeditev"
 
-#: class-ml-gallery.php:1803
+#: class-ml-gallery.php:1838
 msgid "Desktop width"
 msgstr "Širina za namizje"
 
-#: class-ml-gallery.php:1807
+#: class-ml-gallery.php:1842
 msgid "Laptop width"
 msgstr "Širina prenosnega računalnika"
 
-#: class-ml-gallery.php:1811
+#: class-ml-gallery.php:1846
 msgid "Tablet width"
 msgstr "Širina tablice"
 
-#: class-ml-gallery.php:1815
+#: class-ml-gallery.php:1850
 msgid "Mobile width"
 msgstr "Širina za mobilne naprave"
 
-#: class-ml-gallery.php:1819
+#: class-ml-gallery.php:1854
 msgid "Preview at desktop, laptop, tablet or mobile width"
 msgstr "Predogled na namizju, prenosniku, tablici ali mobilni širini"
 
-#: class-ml-gallery.php:1837 class-ml-gallery.php:3862
+#: class-ml-gallery.php:1872
+#: class-ml-gallery.php:3944
 msgid "Order is randomised for each visitor."
 msgstr "Naročilo je naključno za vsakega obiskovalca."
 
-#: class-ml-gallery.php:1841 class-ml-gallery.php:3861
+#: class-ml-gallery.php:1876
+#: class-ml-gallery.php:3943
+#. translators: %s: the selected image order, e.g. "A to Z (by filename)".
 #, php-format
 msgid "Sorted %s — switch to Drag-and-drop to reorder."
 msgstr "Razvrščeno %s — preklopite na povleci in spusti za ponovno razvrstitev."
 
-#: class-ml-gallery.php:1849
+#: class-ml-gallery.php:1884
 msgid "No images or videos added yet"
 msgstr "Še ni dodanih slik ali videoposnetkov"
 
-#: class-ml-gallery.php:1891 class-ml-gallery.php:3854
-msgid "Remove image"
-msgstr "Odstrani sliko"
+#: class-ml-gallery.php:1926
+#: class-ml-gallery.php:3929
+msgid "Remove media item"
+msgstr "Odstrani element medija"
 
-#: class-ml-gallery.php:1896 class-ml-gallery.php:3858
+#: class-ml-gallery.php:1931
+#: class-ml-gallery.php:3940
 msgid "Edit caption"
 msgstr "Uredi napis"
 
-#: class-ml-gallery.php:1896 class-ml-gallery.php:1898
-#: class-ml-gallery.php:3859
+#: class-ml-gallery.php:1931
+#: class-ml-gallery.php:1933
+#: class-ml-gallery.php:3941
 msgid "Add caption"
 msgstr "Dodaj podnapis"
 
-#: class-ml-gallery.php:1930
+#: class-ml-gallery.php:1965
+#: blocks/ml-gallery/build/index.js:1
+#: blocks/ml-gallery/src/preview.js:51
 msgid "Gallery preview"
 msgstr "Predogled galerije"
 
-#: class-ml-gallery.php:1936
+#: class-ml-gallery.php:1971
 msgid "Add Images or Videos"
 msgstr "Dodajte slike ali videoposnetke"
 
-#: class-ml-gallery.php:1940
+#: class-ml-gallery.php:1975
 msgid "More ways to add images or videos"
 msgstr "Več načinov za dodajanje slik ali videoposnetkov"
 
-#: class-ml-gallery.php:1946
+#: class-ml-gallery.php:1981
 msgid "Upload"
 msgstr "Naloži"
 
-#: class-ml-gallery.php:1951
+#: class-ml-gallery.php:1986
 msgid "Media Library"
 msgstr "Knjižnica medijev"
 
-#: class-ml-gallery.php:1956
+#: class-ml-gallery.php:1991
 msgid "Server Folder"
 msgstr "Mape strežnika"
 
-#: class-ml-gallery.php:1961, fuzzy
+#: class-ml-gallery.php:1996, fuzzy
 msgid "ZIP"
 msgstr "ZIP"
 
-#: class-ml-gallery.php:1966, fuzzy
+#: class-ml-gallery.php:2001, fuzzy
 msgid "Livid.com Video"
 msgstr "Livid.com Video"
 
-#: class-ml-gallery.php:1970, fuzzy
+#: class-ml-gallery.php:2005, fuzzy
 msgid "YouTube Video"
 msgstr "YouTube Video"
 
-#: class-ml-gallery.php:1971, fuzzy
+#: class-ml-gallery.php:2006, fuzzy
 msgid "Vimeo Video"
 msgstr "Vimeo Video"
 
-#: class-ml-gallery.php:1986
-msgid "Where to add new images"
-msgstr "Kje dodati nove slike"
+#: class-ml-gallery.php:2007
+msgid "WooCommerce Products"
+msgstr "WooCommerce izdelki"
 
-#: class-ml-gallery.php:1987
-msgid "Add new images at:"
-msgstr "Dodajte nove slike na:"
+#: class-ml-gallery.php:2022
+msgid "Where to add new media"
+msgstr "Kje dodati nove medije"
 
-#: class-ml-gallery.php:1991
+#: class-ml-gallery.php:2023
+msgid "Add new media at:"
+msgstr "Dodajte nove medije na:"
+
+#: class-ml-gallery.php:2027
 msgid "Start"
 msgstr "Začetek"
 
-#: class-ml-gallery.php:1996
+#: class-ml-gallery.php:2032
 msgid "End"
 msgstr "Konec"
 
-#: class-ml-gallery.php:2003
+#: class-ml-gallery.php:2039
 msgid ""
-"The order images appear in on your site. Random reshuffles for each "
-"visitor, which page caching can defeat."
+"The order media appear in on your site. Random reshuffles for each visitor, "
+"which page caching can defeat."
 msgstr ""
-"Redosled, v katerem se slike pojavijo na vaši strani. Naključni "
-"premešavanja za vsakega obiskovalca, kar lahko ovirajo predpomnjenje strani."
+"Vrstni red, v katerem se mediji pojavljajo na vaši spletni strani. "
+"Naključna prerazporeditev za vsakega obiskovalca, kar lahko premaga "
+"predpomnjenje strani."
 
-#: class-ml-gallery.php:2003
-msgid "Image Order:"
-msgstr "Redosled slik:"
+#: class-ml-gallery.php:2039
+msgid "Media Order:"
+msgstr "Vrstni red medijev:"
 
-#: class-ml-gallery.php:2017
+#: class-ml-gallery.php:2053
 msgid "Layout"
 msgstr "Postavitev"
 
-#: class-ml-gallery.php:2020
+#: class-ml-gallery.php:2056
 msgid "Gallery layout"
 msgstr "Postavitev galerije"
 
-#: class-ml-gallery.php:2022
-msgid "Evenly sized images arranged in a fixed grid"
-msgstr "Enakomerno velike slike razporejene v fiksni mreži"
+#: class-ml-gallery.php:2058
+msgid "Evenly sized media arranged in a fixed grid"
+msgstr "Enakomerno veliki mediji razporejeni v fiksni mreži"
 
-#: class-ml-gallery.php:2032 class-ml-gallery.php:5047
+#: class-ml-gallery.php:2068
+#: class-ml-gallery.php:5157
 msgid "Grid"
 msgstr "Mreža"
 
-#: class-ml-gallery.php:2036
-msgid "Images at their natural heights, fitting together like a brick wall"
-msgstr "Slike v naravnih višinah, ki se prilegajo skupaj kot zid iz opek"
+#: class-ml-gallery.php:2072
+msgid "Media at their natural heights, fitting together like a brick wall"
+msgstr "Mediji v naravnih višinah, ki se ujemajo kot zid iz opeke"
 
-#: class-ml-gallery.php:2046 class-ml-gallery.php:5046
+#: class-ml-gallery.php:2082
+#: class-ml-gallery.php:5156
 msgid "Masonry"
 msgstr "Masonerija"
 
-#: class-ml-gallery.php:2050
-msgid "Images scaled to fill each row edge-to-edge with a consistent height"
+#: class-ml-gallery.php:2086
+msgid "Media scaled to fill each row edge-to-edge with a consistent height"
 msgstr ""
-"Slike, ki so razširjene, da zapolnijo vsak red od roba do roba z enotno "
-"višino"
+"Mediji, ki so skalirani tako, da zapolnijo vsak vrstni rob od roba do roba "
+"s konstantno višino"
 
-#: class-ml-gallery.php:2062 class-ml-gallery.php:5048
+#: class-ml-gallery.php:2098
+#: class-ml-gallery.php:5158
 msgid "Justified"
 msgstr "Poravnano"
 
-#: class-ml-gallery.php:2066
-msgid "Images displayed one at a time in a scrollable slideshow"
-msgstr "Slike prikazane ena za drugo v pomični diaprojekciji"
+#: class-ml-gallery.php:2102
+msgid "Media displayed one at a time in a scrollable slideshow"
+msgstr "Mediji, prikazani enega za drugim v drsnem diapozitivu"
 
-#: class-ml-gallery.php:2075
+#: class-ml-gallery.php:2111
 msgid "Carousel"
 msgstr "Krožna diaprojekcija"
 
-#: class-ml-gallery.php:2079
-msgid "Large main image with a scrollable thumbnail strip below"
-msgstr "Velika glavna slika z pomično trakasto sličico spodaj"
+#: class-ml-gallery.php:2115
+msgid "Large main image or video with a scrollable thumbnail strip below"
+msgstr "Velika glavna slika ali video z drsnim trakom s sličicami spodaj"
 
-#: class-ml-gallery.php:2089
+#: class-ml-gallery.php:2125
 msgid "Showcase"
 msgstr "Razstava"
 
-#: class-ml-gallery.php:2106
-msgid "Two images with a divider visitors drag to compare"
-msgstr "Dve sliki z delilnikom, ki ju obiskovalci povlečejo za primerjavo"
+#: class-ml-gallery.php:2145
+msgid "Compare two images by dragging a divider"
+msgstr "Primerjajte dve sliki tako, da povlečete delilnik"
 
-#: class-ml-gallery.php:2114
+#: class-ml-gallery.php:2151
 msgid "Before & After"
 msgstr "Pred in po"
 
-#: class-ml-gallery.php:2116
+#: class-ml-gallery.php:2153
 msgid "The Before & After layout requires MetaSlider Gallery Pro"
 msgstr "Postavitev Pred in po zahteva MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2145
+#: class-ml-gallery.php:2182
 msgid "Desktop"
 msgstr "Namizje"
 
-#: class-ml-gallery.php:2146
+#: class-ml-gallery.php:2183
 msgid "Number of columns on desktop screens (1440px and wider)"
 msgstr "Število stolpcev na namiznih zaslonih (1440px in širše)"
 
-#: class-ml-gallery.php:2152
+#: class-ml-gallery.php:2189
 msgid "Laptop"
 msgstr "Prenosnik"
 
-#: class-ml-gallery.php:2153
+#: class-ml-gallery.php:2190
 msgid "Number of columns on laptops (1024px to 1439px)"
 msgstr "Število stolpcev na prenosnikih (1024px do 1439px)"
 
-#: class-ml-gallery.php:2159
+#: class-ml-gallery.php:2196
 msgid "Tablet"
 msgstr "Tablica"
 
-#: class-ml-gallery.php:2160
+#: class-ml-gallery.php:2197
 msgid "Number of columns on tablets (768px to 1023px)"
 msgstr "Število stolpcev na tablicah (768px do 1023px)"
 
-#: class-ml-gallery.php:2166
+#: class-ml-gallery.php:2203
 msgid "Mobile"
 msgstr "Mobilni"
 
-#: class-ml-gallery.php:2167
+#: class-ml-gallery.php:2204
 msgid "Number of columns on phones (up to 767px)"
 msgstr "Število stolpcev na telefonih (do 767px)"
 
-#: class-ml-gallery.php:2174
+#: class-ml-gallery.php:2211
 msgid "Number of columns to show at each screen size"
 msgstr "Število stolpcev, ki jih je treba prikazati pri vsaki velikosti zaslona"
 
-#: class-ml-gallery.php:2174
+#: class-ml-gallery.php:2211
 msgid "Columns"
 msgstr "Stolpci"
 
-#: class-ml-gallery.php:2193
-msgid "Height of the gallery images, in pixels"
-msgstr "Višina slik v galeriji, v slikovnih pikah"
+#: class-ml-gallery.php:2230
+msgid "Height of the gallery media, in pixels"
+msgstr "Višina medijev galerije, v slikovnih točkah"
 
-#: class-ml-gallery.php:2194
+#: class-ml-gallery.php:2231
 msgid "Height"
 msgstr "Višina"
 
-#: class-ml-gallery.php:2206
-msgid "Space between images"
-msgstr "Prostor med slikami"
+#: class-ml-gallery.php:2243
+msgid "Space between media"
+msgstr "Prostor med mediji"
 
-#: class-ml-gallery.php:2207
+#: class-ml-gallery.php:2244
 msgid "Gap"
 msgstr "Razmik"
 
-#: class-ml-gallery.php:2223
+#: class-ml-gallery.php:2260
 msgid ""
-"Show only the first batch of images, with a button that reveals more. "
+"Show only the first batch of media, with a button that reveals more. "
 "Applies to Grid, Masonry, and Justified layouts."
 msgstr ""
-"Prikaži le prvo serijo slik, z gumbom, ki razkrije več. To velja za mrežne, "
-"zidne in upravičene postavitve."
+"Prikaži samo prvo serijo medijev, s gumbom, ki razkrije več. Velja za "
+"mrežno, zidno in upravičeno postavitev."
 
-#: class-ml-gallery.php:2223 class-ml-gallery.php:4431
+#: class-ml-gallery.php:2260
+#: class-ml-gallery.php:4541
 msgid "Load More"
 msgstr "Naloži več"
 
-#: class-ml-gallery.php:2236
-msgid "How many images to show at first, and how many each press of the button adds"
-msgstr "Koliko slik prikazati na začetku in koliko vsakič gumb doda"
+#: class-ml-gallery.php:2273
+msgid ""
+"How many media items to show at first, and how many each press of the "
+"button adds"
+msgstr ""
+"Koliko medijskih elementov prikazati na začetku, in koliko vsak pritisk na "
+"gumb doda"
 
-#: class-ml-gallery.php:2236
-msgid "Images per batch"
-msgstr "Slike na serijo"
+#: class-ml-gallery.php:2273
+msgid "Media per batch"
+msgstr "Mediji na serijo"
 
-#: class-ml-gallery.php:2251
+#: class-ml-gallery.php:2288
 msgid "Zoom controls require MetaSlider Gallery Pro"
 msgstr "Nadzorni elementi za zoom zahtevajo MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2252
+#: class-ml-gallery.php:2289
 msgid "Fullscreen mode requires MetaSlider Gallery Pro"
 msgstr "Način celozaslonske zahteva MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2253
+#: class-ml-gallery.php:2290
 msgid "Image rotation requires MetaSlider Gallery Pro"
 msgstr "Rotacija slik zahteva MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2254
+#: class-ml-gallery.php:2291
 msgid "Autoplay requires MetaSlider Gallery Pro"
 msgstr "Samodejno predvajanje zahteva MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2255
+#: class-ml-gallery.php:2292
 msgid "Social sharing requires MetaSlider Gallery Pro"
 msgstr "Družbeno deljenje zahteva MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2256
+#: class-ml-gallery.php:2293
 msgid "Pager requires MetaSlider Gallery Pro"
 msgstr "Pager zahteva MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2257
+#: class-ml-gallery.php:2294
 msgid "Unique Image URLs require MetaSlider Gallery Pro"
 msgstr "Edinstvene URL slike zahtevajo MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2258
+#: class-ml-gallery.php:2295
 msgid "Image protection requires MetaSlider Gallery Pro"
 msgstr "Zaščita slik zahteva MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2259
+#: class-ml-gallery.php:2296
 msgid "Watermarking requires MetaSlider Gallery Pro"
 msgstr "Dodajanje vodnega žiga zahteva MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2260
+#: class-ml-gallery.php:2297
 msgid "Photo metadata requires MetaSlider Gallery Pro"
 msgstr "Metadata fotografij zahtevajo MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2261
+#: class-ml-gallery.php:2298
 msgid "Likes require MetaSlider Gallery Pro"
 msgstr "Všečki zahtevajo MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2265
+#: class-ml-gallery.php:2302
 msgid "Show left and right navigation arrows"
 msgstr "Prikaži levo in desno navigacijska puščica"
 
-#: class-ml-gallery.php:2266
-msgid "Display the current image number and total count"
-msgstr "Prikaži trenutno številko slike in skupno število"
+#: class-ml-gallery.php:2303
+msgid "Display the current media item number and total count"
+msgstr "Prikaži trenutni številčni medijski element in skupno število"
 
-#: class-ml-gallery.php:2267
-msgid "Show a strip of thumbnail images at the bottom of the gallery"
-msgstr "Prikaži trak s sličicami slik na dnu galerije"
+#: class-ml-gallery.php:2304
+msgid "Show a strip of thumbnails at the bottom of the gallery"
+msgstr "Prikaži trak s sličicami na dnu galerije"
 
-#: class-ml-gallery.php:2268
-msgid "Show dot navigation area below each image."
-msgstr "Prikaži območje navigacije s pikami pod vsako sliko."
+#: class-ml-gallery.php:2305
+msgid "Show dot navigation area below each media item."
+msgstr "Prikaži območje navigacije s pikami pod vsakim medijem."
 
-#: class-ml-gallery.php:2269
+#: class-ml-gallery.php:2306
+msgid ""
+"Show a button that returns to the first media item. Handy for large "
+"galleries."
+msgstr ""
+"Prikaži gumb, ki se vrne na prvi medijski element. Priročno za velike "
+"galerije."
+
+#: class-ml-gallery.php:2307
+msgid ""
+"Let visitors click the slide counter and type a number to jump straight to "
+"that media item."
+msgstr ""
+"Dovolite obiskovalcem, da kliknejo na število diapozitivov in vpišejo "
+"številko, da skočijo neposredno na ta medijski element."
+
+#: class-ml-gallery.php:2308
+msgid "Show each media item's number on its thumbnail."
+msgstr "Prikažite številko vsakega medijskega elementa na njegovi sličici."
+
+#: class-ml-gallery.php:2309
 msgid ""
 "Pinch or scroll to zoom in and out of gallery images. The Zoom control will "
 "appear only if the original size is larger than the gallery size."
@@ -865,11 +1019,11 @@ msgstr ""
 "Kontrola za povečavo se bo pojavila le, če je izvorna velikost večja od "
 "velikosti galerije."
 
-#: class-ml-gallery.php:2270
+#: class-ml-gallery.php:2310
 msgid "Expand the gallery window to fill the whole screen."
 msgstr "Razširite okno galerije, da zapolni celoten zaslon."
 
-#: class-ml-gallery.php:2271
+#: class-ml-gallery.php:2311
 msgid ""
 "Users can rotate images left or right, plus flip them vertically or "
 "horizontally."
@@ -877,24 +1031,25 @@ msgstr ""
 "Uporabniki lahko obračajo slike levo ali desno, prav tako pa jih lahko "
 "obrnejo navpično ali vodoravno."
 
-#: class-ml-gallery.php:2272
-msgid "Automatically advance through the images without the user clicking."
-msgstr "Samodejno napredujte skozi slike brez klikanja uporabnika."
+#: class-ml-gallery.php:2312
+msgid "Automatically advance through the media without the user clicking."
+msgstr "Samodejno napredujte skozi medije brez klikanja uporabnika."
 
-#: class-ml-gallery.php:2273
+#: class-ml-gallery.php:2313
 msgid "Enable users to share images on Facebook, X, or Pinterest."
 msgstr "Omogočite uporabnikom, da delijo slike na Facebooku, X ali Pinterestu."
 
-#: class-ml-gallery.php:2274
+#: class-ml-gallery.php:2314
 msgid ""
-"Create a unique URL for each image to enable direct linking inside a "
+"Create a unique URL for each media item to enable direct linking inside a "
 "gallery."
 msgstr ""
-"Ustvarite edinstven URL za vsako sliko, da omogočite neposredno povezovanje "
-"znotraj galerije."
+"Ustvarite edinstveno URL za vsak medijski element, da omogočite neposredno "
+"povezovanje znotraj galerije."
 
-#: class-ml-gallery.php:2275 class-ml-slider-lightbox.php:4504
-#: class-ml-slider-lightbox.php:4701
+#: class-ml-gallery.php:2315
+#: class-ml-slider-lightbox.php:4749
+#: class-ml-slider-lightbox.php:4946
 msgid ""
 "Discourage casual saving by blocking right-click, drag, and long-press on "
 "gallery images."
@@ -902,7 +1057,7 @@ msgstr ""
 "Omejite naključno shranjevanje z blokiranjem desnega klika, povlečenja in "
 "dolgega pritiska na slikah v galeriji."
 
-#: class-ml-gallery.php:2276
+#: class-ml-gallery.php:2316
 msgid ""
 "Overlay your logo on gallery window images. This discourages casual "
 "copying; it does not prevent it."
@@ -910,7 +1065,7 @@ msgstr ""
 "Prekrivanje vašega logotipa na slikah v galeriji. To odvrne od naključnega "
 "kopiranja; ne preprečuje ga."
 
-#: class-ml-gallery.php:2277
+#: class-ml-gallery.php:2317
 msgid ""
 "Show the camera settings a photo was taken with — camera, lens, aperture, "
 "shutter speed and ISO — beneath its caption."
@@ -918,7 +1073,7 @@ msgstr ""
 "Prikažite nastavitve kamere, s katerimi je bila fotografija posneta — "
 "kamera, objektiv, zaslonka, hitrost zaklopa in ISO — pod njenim opisom."
 
-#: class-ml-gallery.php:2278
+#: class-ml-gallery.php:2318
 msgid ""
 "Let visitors heart images. The count is shared across every gallery using "
 "the image."
@@ -926,121 +1081,121 @@ msgstr ""
 "Dajte obiskovalcem, da imajo slike radi. Število se deli med vsakimi "
 "galerijami, ki uporabljajo sliko."
 
-#: class-ml-gallery.php:2279
-msgid "Navigate images using left and right arrow keys"
-msgstr "Navigirajte slike s pomočjo levo in desno puščice"
+#: class-ml-gallery.php:2319
+msgid "Navigate media using left and right arrow keys"
+msgstr "Navigirajte po medijih z uporabo tipk za levo in desno puščico"
 
-#: class-ml-gallery.php:2280
-msgid "Scroll through images using the mouse wheel"
-msgstr "Pomikajte se skozi slike s pomočjo miške"
+#: class-ml-gallery.php:2320
+msgid "Scroll through media using the mouse wheel"
+msgstr "Pomikajte se skozi medije z uporabo miške"
 
-#: class-ml-gallery.php:2281
+#: class-ml-gallery.php:2321
 msgid "Swipe up or down to close the gallery on touch devices"
 msgstr "Povlecite navzgor ali navzdol, da zaprete galerijo na napravah na dotik"
 
-#: class-ml-gallery.php:2282
-msgid "Cycle back to the first image after reaching the last"
-msgstr "Ciklični povratek na prvo sliko po dosegu zadnje"
+#: class-ml-gallery.php:2322
+msgid "Cycle back to the first media item after reaching the last"
+msgstr "Ciklično se vrnite na prvi medijski element po dosegu zadnjega"
 
-#: class-ml-gallery.php:2283
+#: class-ml-gallery.php:2323
 msgid "Show a download button for each image"
 msgstr "Prikaži gumb za prenos za vsako sliko"
 
-#: class-ml-gallery.php:2284
+#: class-ml-gallery.php:2324
 msgid "Show a button that expands the carousel to fill the browser window."
 msgstr "Prikaži gumb, ki razširi karusel, da zapolni okno brskalnika."
 
-#: class-ml-gallery.php:2285
+#: class-ml-gallery.php:2325
 msgid ""
-"Open images in a window overlay when clicked. Turn it off on Carousel or "
+"Open media in a window overlay when clicked. Turn it off on Carousel or "
 "Showcase to keep the gallery on the page without the overlay."
 msgstr ""
-"Odprite slike v prekrivnem oknu, ko jih kliknete. Izklopite v Carousel ali "
-"Showcase, da ohranite galerijo na strani brez prekrivanja."
+"Odprite medije v prekrivnem oknu, ko jih kliknete. Izklopite ga na karuselu "
+"ali razstavi, da ohranite galerijo na strani brez prekrivanja."
 
-#: class-ml-gallery.php:2286
+#: class-ml-gallery.php:2326
 msgid "Show a button over the gallery that opens the gallery window when clicked."
 msgstr "Prikaži gumb nad galerijo, ki odpre okno galerije, ko se klikne."
 
-#: class-ml-gallery.php:2287
+#: class-ml-gallery.php:2327
 msgid "Show an icon on the button instead of text."
 msgstr "Prikaži ikono na gumbu namesto besedila."
 
-#: class-ml-gallery.php:2288
+#: class-ml-gallery.php:2328
 msgid ""
-"Hide the caption until the image is hovered. Captions always show on "
+"Hide the caption until the media item is hovered. Captions always show on "
 "devices without hover support."
 msgstr ""
-"Skrij podnaslov, dokler slika ni preletena. Podnapisi se vedno prikažejo na "
-"napravah brez podpore za lebdenje."
+"Skrij naslov, dokler ni medijski element miškano. Naslovi so vedno "
+"prikazani na napravah brez podpore za miškano."
 
-#: class-ml-gallery.php:2289
+#: class-ml-gallery.php:2329
 msgid "Start playing as soon as the gallery opens on a video."
 msgstr "Začnite predvajati takoj, ko se galerija odpre na videu."
 
-#: class-ml-gallery.php:2290
+#: class-ml-gallery.php:2330
 msgid "Start playing each video as the visitor reaches it, not just the first one."
 msgstr "Začnite predvajati vsak video, ko ga obiskovalec doseže, ne samo prvega."
 
-#: class-ml-gallery.php:2291
+#: class-ml-gallery.php:2331
 msgid "Move to the next item and keep playing when a video finishes."
 msgstr ""
 "Premaknite se na naslednji element in nadaljujte s predvajanjem, ko se "
 "video konča."
 
-#: class-ml-gallery.php:2292
+#: class-ml-gallery.php:2332
 msgid "Restart each video automatically when it reaches the end."
 msgstr "Samodejno ponastavite vsak video, ko doseže konec."
 
-#: class-ml-gallery.php:2293
+#: class-ml-gallery.php:2333
 msgid "Play videos without sound."
 msgstr "Predvajajte videe brez zvoka."
 
-#: class-ml-gallery.php:2338
+#: class-ml-gallery.php:2378
 msgid "Full (original)"
 msgstr "Polna (izvirna)"
 
-#: class-ml-gallery.php:2339
+#: class-ml-gallery.php:2379
 msgid "Custom…"
 msgstr "Po meri…"
 
-#: class-ml-gallery.php:2354
+#: class-ml-gallery.php:2394
 msgid "Width and height in pixels, between 50 and 4000"
 msgstr "Širina in višina v slikovnih pikah, med 50 in 4000"
 
-#: class-ml-gallery.php:2354
+#: class-ml-gallery.php:2394
 msgid "Custom Size"
 msgstr "Velikost po meri"
 
-#: class-ml-gallery.php:2360
+#: class-ml-gallery.php:2400
 msgid "W"
 msgstr "Š"
 
-#: class-ml-gallery.php:2361
+#: class-ml-gallery.php:2401
 msgid "Custom width"
 msgstr "Širina po meri"
 
-#: class-ml-gallery.php:2367
+#: class-ml-gallery.php:2407
 msgid "H"
 msgstr "V"
 
-#: class-ml-gallery.php:2368
+#: class-ml-gallery.php:2408
 msgid "Custom height"
 msgstr "Višina po meri"
 
-#: class-ml-gallery.php:2372
+#: class-ml-gallery.php:2412
 msgid "Crop to fill the exact size instead of scaling to fit within it"
 msgstr "Izreži, da zapolni natančno velikost namesto da se prilagodi"
 
-#: class-ml-gallery.php:2372
+#: class-ml-gallery.php:2412
 msgid "Crop to exact size"
 msgstr "Izreži na natančno velikost"
 
-#: class-ml-gallery.php:2387
+#: class-ml-gallery.php:2427
 msgid "Show in Gallery Window"
 msgstr "Prikaži v oknu galerije"
 
-#: class-ml-gallery.php:2400
+#: class-ml-gallery.php:2440
 msgid ""
 "Choose how visitors open the gallery window: click the image, click an "
 "icon, or click a button."
@@ -1048,56 +1203,68 @@ msgstr ""
 "Izberite, kako obiskovalci odprejo okno galerije: kliknite sliko, kliknite "
 "ikono ali kliknite gumb."
 
-#: class-ml-gallery.php:2400
+#: class-ml-gallery.php:2440
 msgid "Open with"
 msgstr "Odpri z"
 
-#: class-ml-gallery.php:2412
+#: class-ml-gallery.php:2453
 msgid "Text shown on the button that opens the gallery window"
 msgstr "Besedilo, prikazano na gumbu, ki odpre okno galerije"
 
-#: class-ml-gallery.php:2412 class-ml-slider-lightbox.php:2786
+#: class-ml-gallery.php:2453
+#: class-ml-slider-lightbox.php:3027
 msgid "Button Text"
 msgstr "Besedilo gumba"
 
-#: class-ml-gallery.php:2417 class-ml-gallery.php:4412
-#: class-ml-slider-lightbox.php:1665 class-ml-slider-lightbox.php:3417
-#: class-ml-slider-lightbox.php:6749 class-ml-slider-lightbox.php:6772
+#: class-ml-gallery.php:2458
+#: class-ml-gallery.php:4522
+#: class-ml-slider-lightbox.php:1871
+#: class-ml-slider-lightbox.php:3653
+#: class-ml-slider-lightbox.php:7004
+#: class-ml-slider-lightbox.php:7027
 msgid "Open in Gallery"
 msgstr "Odpri v galeriji"
 
-#: class-ml-gallery.php:2422
+#: class-ml-gallery.php:2463
 msgid "Where the button or icon sits over the gallery"
 msgstr "Kje se gumb ali ikona nahaja nad galerijo"
 
-#: class-ml-gallery.php:2422 class-ml-slider-lightbox.php:2794
+#: class-ml-gallery.php:2463
+#: class-ml-slider-lightbox.php:3036
 msgid "Button Position"
 msgstr "Položaj gumba"
 
-#: class-ml-gallery.php:2424
+#: class-ml-gallery.php:2465
 msgid "Top Right"
 msgstr "Zgoraj desno"
 
-#: class-ml-gallery.php:2425 class-ml-slider-lightbox.php:3434
-#: class-ml-slider-lightbox.php:3460
+#: class-ml-gallery.php:2466
+#: class-ml-slider-lightbox.php:3670
+#: class-ml-slider-lightbox.php:3696
 msgid "Top Left"
 msgstr "Zgoraj levo"
 
-#: class-ml-gallery.php:2426 class-ml-slider-lightbox.php:3435
-#: class-ml-slider-lightbox.php:3461
+#: class-ml-gallery.php:2467
+#: class-ml-slider-lightbox.php:3671
+#: class-ml-slider-lightbox.php:3697
 msgid "Bottom Right"
 msgstr "Spodaj desno"
 
-#: class-ml-gallery.php:2427 class-ml-slider-lightbox.php:3436
-#: class-ml-slider-lightbox.php:3462
+#: class-ml-gallery.php:2468
+#: class-ml-slider-lightbox.php:3672
+#: class-ml-slider-lightbox.php:3698
 msgid "Bottom Left"
 msgstr "Spodaj levo"
 
-#: class-ml-gallery.php:2441
+#: class-ml-gallery.php:2475
+msgid "Images"
+msgstr "Slike"
+
+#: class-ml-gallery.php:2482
 msgid "Gallery Image Size"
 msgstr "Velikost slike v galeriji"
 
-#: class-ml-gallery.php:2442
+#: class-ml-gallery.php:2483
 msgid ""
 "The size of the images shown in the gallery on the page. Carousel and "
 "Showcase use the Window Image Size for their main image."
@@ -1105,11 +1272,11 @@ msgstr ""
 "Velikost slik, prikazanih v galeriji na strani. Karusel in Izložba "
 "uporabljata Velikost slike okna za svojo glavno sliko."
 
-#: class-ml-gallery.php:2451
+#: class-ml-gallery.php:2492
 msgid "Window Image Size"
 msgstr "Velikost slike okna"
 
-#: class-ml-gallery.php:2452
+#: class-ml-gallery.php:2493
 msgid ""
 "The size of the image shown when a visitor clicks to view it in full, and "
 "of the main image in the Carousel and Showcase layouts"
@@ -1117,87 +1284,96 @@ msgstr ""
 "Velikost slike, prikazane, ko obiskovalec klikne za ogled v celoti, ter "
 "glavne slike v postavitvah Karusel in Izložba"
 
-#: class-ml-gallery.php:2461
+#: class-ml-gallery.php:2502
 msgid "Protect images"
 msgstr "Zaščiti slike"
 
-#: class-ml-gallery.php:2462
+#: class-ml-gallery.php:2503
 msgid "Watermark"
 msgstr "Vodeni znak"
 
-#: class-ml-gallery.php:2467
+#: class-ml-gallery.php:2508
 msgid "Display"
 msgstr "Prikaz"
 
-#: class-ml-gallery.php:2469
-msgid "Animation effect when moving between images"
-msgstr "Animacijski učinek pri premikanju med slikami"
+#: class-ml-gallery.php:2510
+msgid "Animation effect when moving between media items"
+msgstr "Animacijski učinek pri premikanju med medijskimi elementi"
 
-#: class-ml-gallery.php:2469 class-ml-gallery.php:2602
+#: class-ml-gallery.php:2510
+#: class-ml-gallery.php:2646
 msgid "Transition"
 msgstr "Prehod"
 
-#: class-ml-gallery.php:2478 class-ml-slider-lightbox.php:2746
+#: class-ml-gallery.php:2519
+#: class-ml-slider-lightbox.php:2987
 msgid "Arrows"
 msgstr "Puščice"
 
-#: class-ml-gallery.php:2479
+#: class-ml-gallery.php:2521
 msgid "Slide Counter"
 msgstr "Števec diapozitivov"
 
-#: class-ml-gallery.php:2480
+#: class-ml-gallery.php:2523
 msgid "Thumbnails"
 msgstr "Miniature"
 
-#: class-ml-gallery.php:2482
+#: class-ml-gallery.php:2524
+msgid "Number thumbnails"
+msgstr "Število sličic"
+
+#: class-ml-gallery.php:2526
 msgid "Pager"
 msgstr "Zavihek"
 
-#: class-ml-gallery.php:2487 class-ml-slider-lightbox.php:2436
+#: class-ml-gallery.php:2531
+#: class-ml-slider-lightbox.php:2674
 msgid "Navigation"
 msgstr "Navigacija"
 
-#: class-ml-gallery.php:2488
+#: class-ml-gallery.php:2532
 msgid "Loop"
 msgstr "Zanka"
 
-#: class-ml-gallery.php:2489
+#: class-ml-gallery.php:2533
 msgid "Keyboard"
 msgstr "Tipkovnica"
 
-#: class-ml-gallery.php:2490
+#: class-ml-gallery.php:2534
 msgid "Mouse wheel"
 msgstr "Miška kolesce"
 
-#: class-ml-gallery.php:2491
+#: class-ml-gallery.php:2535
 msgid "Swipe to close"
 msgstr "Povleci za zapiranje"
 
-#: class-ml-gallery.php:2495, fuzzy
+#: class-ml-gallery.php:2539
+#: class-ml-gallery.php:4393
+#: class-ml-slider-lightbox.php:1889, fuzzy
 msgid "Video"
 msgstr "Video"
 
-#: class-ml-gallery.php:2496
+#: class-ml-gallery.php:2540
 msgid "Play video on open"
 msgstr "Predvajaj video ob odprtju"
 
-#: class-ml-gallery.php:2497
+#: class-ml-gallery.php:2541
 msgid "Play every video"
 msgstr "Predvajaj vsak video"
 
-#: class-ml-gallery.php:2498
+#: class-ml-gallery.php:2542
 msgid "Play next when video ends"
 msgstr "Predvajaj naslednjega, ko se video konča"
 
-#: class-ml-gallery.php:2499
+#: class-ml-gallery.php:2543
 msgid "Loop video"
 msgstr "Zanka videa"
 
-#: class-ml-gallery.php:2500
+#: class-ml-gallery.php:2544
 msgid "Mute video"
 msgstr "Utišaj video"
 
-#: class-ml-gallery.php:2502
+#: class-ml-gallery.php:2546
 msgid ""
 "Browsers only allow videos to start on their own when they are muted, so "
 "autoplaying videos play without sound."
@@ -1205,11 +1381,12 @@ msgstr ""
 "Brskalniki dovoljujejo, da se videi začnejo samostojno le, ko so utišani, "
 "zato se videi, ki se samodejno predvajajo, predvajajo brez zvoka."
 
-#: class-ml-gallery.php:2511 class-ml-gallery.php:2513
+#: class-ml-gallery.php:2555
+#: class-ml-gallery.php:2557
 msgid "Captions"
 msgstr "Podnapisi"
 
-#: class-ml-gallery.php:2513
+#: class-ml-gallery.php:2557
 msgid ""
 "Where captions appear: on gallery thumbnails, in the gallery window, or "
 "both."
@@ -1217,45 +1394,45 @@ msgstr ""
 "Kjer se pojavijo podnapisi: na miniaturah galerije, v oknu galerije ali "
 "oboje."
 
-#: class-ml-gallery.php:2527
+#: class-ml-gallery.php:2571
 msgid ""
-"Where each caption's text comes from: your typed caption, or the image's "
-"Media Library caption or description. Empty media fields fall back to your "
-"typed caption."
+"Where each caption's text comes from: your typed caption, or its Media "
+"Library caption or description. Empty media fields fall back to your typed "
+"caption."
 msgstr ""
-"Od kod prihaja besedilo vsakega opisa: vašega vnešenega opisa ali opisa "
-"slike iz Medijske knjižnice. Prazna medijska polja se vrnejo na vaš vnešeni "
-"opis."
+"Odkod, od kod izhaja besedilo naslova: vaš vnesen naslov ali njegov naslov "
+"ali opis v Medijski knjižnici. Prazna medijska polja se vrnejo na vaš "
+"vnesen naslov."
 
-#: class-ml-gallery.php:2527
+#: class-ml-gallery.php:2571
 msgid "Caption Content"
 msgstr "Vsebina opisa"
 
-#: class-ml-gallery.php:2536
+#: class-ml-gallery.php:2580
 msgid ""
-"Where the caption sits on the image. Applies to gallery captions only — not "
-"the gallery window."
+"Where the caption sits on the media item. Applies to gallery captions only "
+"— not the gallery window."
 msgstr ""
-"Kje se napis nahaja na sliki. Velja samo za napise v galeriji - ne za okno "
-"galerije."
+"Kje se naslov nahaja na medijskem elementu. Uporablja se samo za naslove "
+"galerij - ne za okno galerije."
 
-#: class-ml-gallery.php:2536
+#: class-ml-gallery.php:2580
 msgid "Position"
 msgstr "Pozicija"
 
-#: class-ml-gallery.php:2545
+#: class-ml-gallery.php:2589
 msgid ""
-"How caption text lines up within the image. Applies to gallery captions "
-"only — not the gallery window."
+"How caption text lines up within the media item. Applies to gallery "
+"captions only — not the gallery window."
 msgstr ""
-"Kako se besedilo napisa poravna znotraj slike. Velja samo za napise v "
-"galeriji - ne za okno galerije."
+"Kako se besedilo naslova uskladi znotraj medijskega elementa. Uporablja se "
+"samo za naslove galerij - ne za okno galerije."
 
-#: class-ml-gallery.php:2545
+#: class-ml-gallery.php:2589
 msgid "Align"
 msgstr "Poravnava"
 
-#: class-ml-gallery.php:2554
+#: class-ml-gallery.php:2598
 msgid ""
 "Caption text size. Applies to both gallery thumbnails and the gallery "
 "window."
@@ -1263,11 +1440,11 @@ msgstr ""
 "Velikost besedila podnapisa. Uporablja se za miniature galerije in okno "
 "galerije."
 
-#: class-ml-gallery.php:2555
+#: class-ml-gallery.php:2599
 msgid "Text Size"
 msgstr "Velikost besedila"
 
-#: class-ml-gallery.php:2567
+#: class-ml-gallery.php:2611
 msgid ""
 "Caption text color. Applies to both gallery thumbnails and the gallery "
 "window."
@@ -1275,11 +1452,11 @@ msgstr ""
 "Barva besedila podnapisa. Uporablja se za miniature galerije in okno "
 "galerije."
 
-#: class-ml-gallery.php:2567
+#: class-ml-gallery.php:2611
 msgid "Text Color"
 msgstr "Barva besedila"
 
-#: class-ml-gallery.php:2577
+#: class-ml-gallery.php:2621
 msgid ""
 "Caption background. Applies to both gallery thumbnails and the gallery "
 "window; on thumbnails it fades to transparent for readability."
@@ -1287,29 +1464,31 @@ msgstr ""
 "Ozadje podnapisa. Uporablja se za miniature galerije in okno galerije; pri "
 "miniaturah se zbledi v prozorno za boljšo berljivost."
 
-#: class-ml-gallery.php:2577 class-ml-gallery.php:2644
-#: class-ml-slider-lightbox.php:2714
+#: class-ml-gallery.php:2621
+#: class-ml-gallery.php:2688
+#: class-ml-slider-lightbox.php:2952
 msgid "Background Color"
 msgstr "Barva ozadja"
 
-#: class-ml-gallery.php:2587
+#: class-ml-gallery.php:2631
 msgid ""
-"How solid the caption background is. Lower values let more of the image "
-"show through; 0 leaves the text on the bare image."
+"How solid the caption background is. Lower values let more of the media "
+"show through; 0 leaves the text on the bare media."
 msgstr ""
-"Kako trdna je ozadje napisa. Nižje vrednosti omogočajo boljši prikaz slike; "
-"0 pusti besedilo na goli sliki."
+"Kako trdna je ozadje naslova. Nizke vrednosti omogočajo, da več medija "
+"prehaja skozi; 0 pusti besedilo na goli mediji."
 
-#: class-ml-gallery.php:2588 class-ml-gallery.php:2655
-#: class-ml-slider-lightbox.php:2722
+#: class-ml-gallery.php:2632
+#: class-ml-gallery.php:2699
+#: class-ml-slider-lightbox.php:2961
 msgid "Background Opacity"
 msgstr "Prosojnost ozadja"
 
-#: class-ml-gallery.php:2599
+#: class-ml-gallery.php:2643
 msgid "Reveal on Hover"
 msgstr "Razkrij ob premiku miške"
 
-#: class-ml-gallery.php:2602
+#: class-ml-gallery.php:2646
 msgid ""
 "How the caption animates in. Applies to the gallery window only — not to "
 "gallery thumbnail captions."
@@ -1317,511 +1496,575 @@ msgstr ""
 "Način animacije podnapisa. Uporablja se samo za okno galerije — ne za "
 "podnapise na miniaturah galerije."
 
-#: class-ml-gallery.php:2611
+#: class-ml-gallery.php:2655
 msgid "Photo Metadata"
 msgstr "Metapodatki fotografij"
 
-#: class-ml-gallery.php:2618 class-ml-slider-lightbox.php:2762
+#: class-ml-gallery.php:2662
+#: class-ml-slider-lightbox.php:3003
 msgid "Toolbar"
 msgstr "Orodna vrstica"
 
-#: class-ml-gallery.php:2619 class-ml-slider-lightbox.php:1679
+#: class-ml-gallery.php:2663
+#: class-ml-slider-lightbox.php:1899
 msgid "Download"
 msgstr "Prenesi"
 
-#: class-ml-gallery.php:2621
+#: class-ml-gallery.php:2665
 msgid "Expand"
 msgstr "Razširi"
 
-#: class-ml-gallery.php:2624
+#: class-ml-gallery.php:2668
 msgid "Share"
 msgstr "Deli"
 
-#: class-ml-gallery.php:2625 class-ml-slider-lightbox.php:4676
+#: class-ml-gallery.php:2669
+#: class-ml-slider-lightbox.php:4921
 msgid "Likes"
 msgstr "Všečki"
 
-#: class-ml-gallery.php:2626
+#: class-ml-gallery.php:2670
 msgid "Autoplay"
 msgstr "Samodejno predvajanje"
 
-#: class-ml-gallery.php:2627
+#: class-ml-gallery.php:2671
 msgid "Rotate and Flip"
 msgstr "Zasukaj in obrni"
 
-#: class-ml-gallery.php:2628
+#: class-ml-gallery.php:2672
 msgid "Fullscreen"
 msgstr "Celozaslonski način"
 
-#: class-ml-gallery.php:2634
+#: class-ml-gallery.php:2678
 msgid "Unique Image URLs"
 msgstr "Edinstvene URL slike"
 
-#: class-ml-gallery.php:2641 class-ml-slider-lightbox.php:2364
-#: class-ml-slider-lightbox.php:2426
+#: class-ml-gallery.php:2685
+#: class-ml-slider-lightbox.php:2593
+#: class-ml-slider-lightbox.php:2664
 msgid "Appearance"
 msgstr "Videz"
 
-#: class-ml-gallery.php:2644
+#: class-ml-gallery.php:2688
 msgid "Background color of the gallery window"
 msgstr "Barva ozadja okna galerije"
 
-#: class-ml-gallery.php:2654
+#: class-ml-gallery.php:2698
 msgid "How opaque the gallery window background is (0 = transparent, 1 = solid)"
 msgstr "Kako neprosojno je ozadje okna galerije (0 = prozorno, 1 = neprosojno)"
 
-#: class-ml-gallery.php:2669
+#: class-ml-gallery.php:2713
 msgid "Border width in pixels around the carousel (0 = no border)"
 msgstr "Širina roba v pikslih okoli karusela (0 = brez roba)"
 
-#: class-ml-gallery.php:2670
+#: class-ml-gallery.php:2714
 msgid "Frame Border Width"
 msgstr "Širina roba okvirja"
 
-#: class-ml-gallery.php:2681
+#: class-ml-gallery.php:2725
 msgid "Line style used for the carousel border"
 msgstr "Slog črte, ki se uporablja za rob karusela"
 
-#: class-ml-gallery.php:2681
+#: class-ml-gallery.php:2725
 msgid "Frame Border Style"
 msgstr "Slog roba okvirja"
 
-#: class-ml-gallery.php:2684 class-ml-gallery.php:2885
+#: class-ml-gallery.php:2728
+#: class-ml-gallery.php:2930
 msgid "Solid"
 msgstr "Neprosojno"
 
-#: class-ml-gallery.php:2685 class-ml-gallery.php:2886
+#: class-ml-gallery.php:2729
+#: class-ml-gallery.php:2931
 msgid "Dashed"
 msgstr "Prekinjeno"
 
-#: class-ml-gallery.php:2686 class-ml-gallery.php:2887
+#: class-ml-gallery.php:2730
+#: class-ml-gallery.php:2932
 msgid "Dotted"
 msgstr "Pikčasta"
 
-#: class-ml-gallery.php:2687 class-ml-gallery.php:2888
+#: class-ml-gallery.php:2731
+#: class-ml-gallery.php:2933
 msgid "Double"
 msgstr "Dvojna"
 
-#: class-ml-gallery.php:2695
+#: class-ml-gallery.php:2739
 msgid "Color of the border around the carousel"
 msgstr "Barva roba okoli karusela"
 
-#: class-ml-gallery.php:2695
+#: class-ml-gallery.php:2739
 msgid "Frame Border Color"
 msgstr "Barva roba okvirja"
 
-#: class-ml-gallery.php:2705
+#: class-ml-gallery.php:2749
 msgid "Color of the next and previous navigation arrows"
 msgstr "Barva naslednjih in prejšnjih navigacijskih puščic"
 
-#: class-ml-gallery.php:2705
+#: class-ml-gallery.php:2749
 msgid "Arrow Color"
 msgstr "Barva puščice"
 
-#: class-ml-gallery.php:2715
+#: class-ml-gallery.php:2759
 msgid "Background color behind the navigation arrows"
 msgstr "Barva ozadja za navigacijskimi puščicami"
 
-#: class-ml-gallery.php:2715
+#: class-ml-gallery.php:2759
 msgid "Arrow Background"
 msgstr "Ozadje puščice"
 
-#: class-ml-gallery.php:2725
+#: class-ml-gallery.php:2769
 msgid "Color of the close (X) icon"
 msgstr "Barva ikone za zapiranje (X)"
 
-#: class-ml-gallery.php:2725
+#: class-ml-gallery.php:2769
 msgid "Close Icon Color"
 msgstr "Barva ikone za zapiranje"
 
-#: class-ml-gallery.php:2735
+#: class-ml-gallery.php:2779
 msgid "Background color behind the close icon"
 msgstr "Barva ozadja za ikono za zapiranje"
 
-#: class-ml-gallery.php:2735
+#: class-ml-gallery.php:2779
 msgid "Close Background"
 msgstr "Ozadje za zapiranje"
 
-#: class-ml-gallery.php:2745
+#: class-ml-gallery.php:2789
 msgid "Color of the toolbar icons"
 msgstr "Barva ikon na orodni vrstici"
 
-#: class-ml-gallery.php:2745
+#: class-ml-gallery.php:2789
 msgid "Toolbar Icon Color"
 msgstr "Barva ikone orodne vrstice"
 
-#: class-ml-gallery.php:2755
+#: class-ml-gallery.php:2799
 msgid "Background color of the toolbar"
 msgstr "Barva ozadja orodne vrstice"
 
-#: class-ml-gallery.php:2755
+#: class-ml-gallery.php:2799
 msgid "Toolbar Background"
 msgstr "Ozadje orodne vrstice"
 
-#: class-ml-gallery.php:2765
+#: class-ml-gallery.php:2809
 msgid "Border color of the thumbnail strip images"
 msgstr "Barva roba slik traku s sličicami"
 
-#: class-ml-gallery.php:2765 class-ml-slider-lightbox.php:2738
+#: class-ml-gallery.php:2809
+#: class-ml-slider-lightbox.php:2979
 msgid "Thumbnail Border Color"
 msgstr "Barva roba sličice"
 
-#: class-ml-gallery.php:2775
+#: class-ml-gallery.php:2819
 msgid "Border color of the active and hovered thumbnail"
 msgstr "Barva roba aktivne in preletele sličice"
 
-#: class-ml-gallery.php:2775
+#: class-ml-gallery.php:2819
 msgid "Thumbnail Border Active and Hover"
 msgstr "Rob sličice aktiven in ob prehodu"
 
-#: class-ml-gallery.php:2793
+#: class-ml-gallery.php:2837
 msgid "Text color of the gallery buttons, including Load More"
 msgstr "Barva besedila gumbov v galeriji, vključno z Naloži več"
 
-#: class-ml-gallery.php:2793
+#: class-ml-gallery.php:2837
 msgid "Button Text Color"
 msgstr "Barva besedila gumba"
 
-#: class-ml-gallery.php:2797
+#: class-ml-gallery.php:2841
 msgid "Button text color on hover"
 msgstr "Barva besedila gumba ob preletu"
 
-#: class-ml-gallery.php:2797
+#: class-ml-gallery.php:2841
 msgid "Button Text Hover"
 msgstr "Besedilo gumba ob preletu"
 
-#: class-ml-gallery.php:2801
+#: class-ml-gallery.php:2845
 msgid "Background color of the gallery buttons, including Load More"
 msgstr "Barva ozadja gumbov v galeriji, vključno z Naloži več"
 
-#: class-ml-gallery.php:2801
+#: class-ml-gallery.php:2845
 msgid "Button Background"
 msgstr "Ozadje gumba"
 
-#: class-ml-gallery.php:2805
+#: class-ml-gallery.php:2849
 msgid "Button background color on hover"
 msgstr "Barva ozadja gumba ob lebdenju"
 
-#: class-ml-gallery.php:2805
+#: class-ml-gallery.php:2849
 msgid "Button Background Hover"
 msgstr "Ozadje gumba ob lebdenju"
 
-#: class-ml-gallery.php:2812
+#: class-ml-gallery.php:2856
 msgid "Color of the icon that opens the gallery window"
 msgstr "Barva ikone, ki odpre okno galerije"
 
-#: class-ml-gallery.php:2812
+#: class-ml-gallery.php:2856
 msgid "Icon Color"
 msgstr "Barva ikone"
 
-#: class-ml-gallery.php:2816
+#: class-ml-gallery.php:2860
 msgid "Icon color on hover"
 msgstr "Barva ikone ob lebdenju"
 
-#: class-ml-gallery.php:2816
+#: class-ml-gallery.php:2860
 msgid "Icon Hover Color"
 msgstr "Barva ikone ob lebdenju"
 
-#: class-ml-gallery.php:2820
+#: class-ml-gallery.php:2864
 msgid "Background color behind the icon"
 msgstr "Barva ozadja za ikono"
 
-#: class-ml-gallery.php:2820
+#: class-ml-gallery.php:2864
 msgid "Icon Background"
 msgstr "Ozadje ikone"
 
-#: class-ml-gallery.php:2824
+#: class-ml-gallery.php:2868
 msgid "Icon background color on hover"
 msgstr "Barva ozadja ikone ob lebdenju"
 
-#: class-ml-gallery.php:2824
+#: class-ml-gallery.php:2868
 msgid "Icon Background Hover"
 msgstr "Ozadje ikone ob lebdenju"
 
-#: class-ml-gallery.php:2831
+#: class-ml-gallery.php:2875
 msgid "Color of the progress bar shown during autoplay"
 msgstr "Barva napredka, prikazana med samodejnim predvajanjem"
 
-#: class-ml-gallery.php:2831
+#: class-ml-gallery.php:2875
 msgid "Autoplay Progress Bar"
 msgstr "Napredna vrstica samodejnega predvajanja"
 
-#: class-ml-gallery.php:2846
-msgid "Image Styles"
-msgstr "Slike stilov"
+#: class-ml-gallery.php:2890
+msgid "Media Styles"
+msgstr "Medijski slogi"
 
-#: class-ml-gallery.php:2849
-msgid "Apply a filter to every image in the gallery"
-msgstr "Uporabi filter za vsako sliko v galeriji"
+#: class-ml-gallery.php:2894
+msgid "Apply a filter to every media item in the gallery"
+msgstr "Uporabi filter za vsak medijski element v galeriji"
 
-#: class-ml-gallery.php:2849, fuzzy
+#: class-ml-gallery.php:2894, fuzzy
 msgid "Filter"
 msgstr "Filter"
 
-#: class-ml-gallery.php:2858
-msgid "Corner radius in pixels applied to every image"
-msgstr "Polmer kota v pikselih, uporabljen za vsako sliko"
+#: class-ml-gallery.php:2903
+msgid "Corner radius in pixels applied to every media item"
+msgstr "Polmer kota v pikselih, uporabljen za vsak medijski element"
 
-#: class-ml-gallery.php:2859
+#: class-ml-gallery.php:2904
 msgid "Rounded Corners"
 msgstr "Zaobljeni koti"
 
-#: class-ml-gallery.php:2870
-msgid "Image border width in pixels (0 = no border)"
-msgstr "Širina obrobe v pikselih (0 = brez obrobe)"
+#: class-ml-gallery.php:2915
+msgid "Media border width in pixels (0 = no border)"
+msgstr "Širina robov medija v pikselih (0 = brez roba)"
 
-#: class-ml-gallery.php:2871
+#: class-ml-gallery.php:2916
 msgid "Border Width"
 msgstr "Širina obrobe"
 
-#: class-ml-gallery.php:2882
-msgid "Line style used for the image border"
-msgstr "Slog črte, uporabljen za obrobo slike"
+#: class-ml-gallery.php:2927
+msgid "Line style used for the media border"
+msgstr "Slog črte, uporabljen za medijski rob"
 
-#: class-ml-gallery.php:2882
+#: class-ml-gallery.php:2927
 msgid "Border Style"
 msgstr "Slog obrobe"
 
-#: class-ml-gallery.php:2896
-msgid "Color of the image border"
-msgstr "Barva roba slike"
+#: class-ml-gallery.php:2941
+msgid "Color of the media border"
+msgstr "Barva medijskega roba"
 
-#: class-ml-gallery.php:2896
+#: class-ml-gallery.php:2941
 msgid "Border Color"
 msgstr "Barva obrobe"
 
-#: class-ml-gallery.php:2906
-msgid "Drop shadow depth cast behind each image"
-msgstr "Globina sence, ki jo oddaja vsaka slika"
+#: class-ml-gallery.php:2951
+msgid "Drop shadow depth cast behind each media item"
+msgstr "Globina sence, ki jo vrže vsak medijski element"
 
-#: class-ml-gallery.php:2906
+#: class-ml-gallery.php:2951
 msgid "Box Shadow"
 msgstr "Senca škatle"
 
-#: class-ml-gallery.php:2910
+#: class-ml-gallery.php:2955
 msgid "Light"
 msgstr "Svetla"
 
-#: class-ml-gallery.php:2912
+#: class-ml-gallery.php:2957
 msgid "Heavy"
 msgstr "Težka"
 
-#: class-ml-gallery.php:2920
-msgid "Image opacity as a percentage"
-msgstr "Opacnost slike v odstotkih"
+#: class-ml-gallery.php:2965
+msgid "Media opacity as a percentage"
+msgstr "Opacitet medija kot odstotek"
 
-#: class-ml-gallery.php:2921
+#: class-ml-gallery.php:2966
 msgid "Opacity"
 msgstr "Opacnost"
 
-#: class-ml-gallery.php:2932
-msgid "Rotate every image by a fixed angle"
-msgstr "Zavrtite vsako sliko pod fiksnim kotom"
+#: class-ml-gallery.php:2977
+msgid "Rotate every media item by a fixed angle"
+msgstr "Zasukaj vsak medijski element za fiksni kot"
 
-#: class-ml-gallery.php:2932
+#: class-ml-gallery.php:2977
 msgid "Rotate"
 msgstr "Zavrtite"
 
-#: class-ml-gallery.php:2946
-msgid "Mirror every image horizontally, vertically, or both"
-msgstr "Zrcalite vsako sliko horizontalno, vertikalno ali oboje"
+#: class-ml-gallery.php:2991
+msgid "Mirror every media item horizontally, vertically, or both"
+msgstr "Zrcali vsak medijski element horizontalno, vertikalno ali oboje"
 
-#: class-ml-gallery.php:2946
+#: class-ml-gallery.php:2991
 msgid "Flip"
 msgstr "Obrni"
 
-#: class-ml-gallery.php:2950
+#: class-ml-gallery.php:2995
 msgid "Horizontal"
 msgstr "Horizontalno"
 
-#: class-ml-gallery.php:2951
+#: class-ml-gallery.php:2996
 msgid "Vertical"
 msgstr "Vertikalno"
 
-#: class-ml-gallery.php:2952
+#: class-ml-gallery.php:2997
 msgid "Both"
 msgstr "Oboje"
 
-#: class-ml-gallery.php:2962 class-ml-gallery.php:5130
+#: class-ml-gallery.php:3005
+msgid "Reset media styles"
+msgstr "Ponastavi medijske sloge"
+
+#: class-ml-gallery.php:3011
+#: class-ml-gallery.php:5241
 msgid "Shortcode"
 msgstr "Kratka koda"
 
-#: class-ml-gallery.php:2964 class-ml-gallery.php:5150
+#: class-ml-gallery.php:3013
+#: class-ml-gallery.php:5261
 msgid "Click to copy shortcode."
 msgstr "Kliknite za kopiranje kratke kode."
 
-#: class-ml-gallery.php:2982
+#: class-ml-gallery.php:3031
 msgid "Edit Caption"
 msgstr "Uredi napis"
 
-#: class-ml-gallery.php:2984
-msgid "Previous image"
-msgstr "Prejšnja slika"
+#: class-ml-gallery.php:3033
+msgid "Previous media item"
+msgstr "Prejšnji medijski element"
 
-#: class-ml-gallery.php:2985
-msgid "Next image"
-msgstr "Naslednja slika"
+#: class-ml-gallery.php:3034
+msgid "Next media item"
+msgstr "Naslednji medijski element"
 
-#: class-ml-gallery.php:2987 class-ml-gallery.php:3044
-#: class-ml-gallery.php:3065 class-ml-gallery.php:3078
-#: class-ml-gallery.php:5175
+#: class-ml-gallery.php:3036
+#: class-ml-gallery.php:3096
+#: class-ml-gallery.php:3117
+#: class-ml-gallery.php:3130
+#: class-ml-gallery.php:5286
 msgid "Close"
 msgstr "Zapri"
 
-#: class-ml-gallery.php:3023
+#: class-ml-gallery.php:3059
+msgid "Caption source"
+msgstr "Vir naslova"
+
+#: class-ml-gallery.php:3075
 msgid "Caption"
 msgstr "Napis"
 
-#: class-ml-gallery.php:3033
+#: class-ml-gallery.php:3085
 msgid "Done"
 msgstr "Končano"
 
-#: class-ml-gallery.php:3043
+#: class-ml-gallery.php:3095
 msgid "Import from Server Folder"
 msgstr "Uvozi iz mape strežnika"
 
-#: class-ml-gallery.php:3052 class-ml-gallery.php:3087
+#: class-ml-gallery.php:3104
+#: class-ml-gallery.php:3139
 msgid "Cancel"
 msgstr "Prekliči"
 
-#: class-ml-gallery.php:3053
+#: class-ml-gallery.php:3105
 msgid "Import selected"
 msgstr "Uvozi izbrano"
 
-#: class-ml-gallery.php:3064
+#: class-ml-gallery.php:3116
 msgid "Import from ZIP"
 msgstr "Uvozi iz ZIP"
 
-#: class-ml-gallery.php:3077
+#: class-ml-gallery.php:3129
 msgid "Add Livid.com Video"
 msgstr "Dodajte Livid.com video"
 
-#: class-ml-gallery.php:3081
+#: class-ml-gallery.php:3133
 msgid "Livid.com video link"
 msgstr "Povezava do videa Livid.com"
 
-#: class-ml-gallery.php:3088
+#: class-ml-gallery.php:3140
 msgid "Add Video"
 msgstr "Dodajte video"
 
-#: class-ml-gallery.php:3112
+#: class-ml-gallery.php:3164
 msgid "You do not have sufficient permissions."
 msgstr "Nimate dovolj dovoljenj."
 
-#: class-ml-gallery.php:3131
+#: class-ml-gallery.php:3193
 msgid "Could not update the gallery. Please try again."
 msgstr "Galerije ni bilo mogoče posodobiti. Poskusite znova."
 
-#: class-ml-gallery.php:3324
+#: class-ml-gallery.php:3202
+msgid "Could not create the gallery. Please try again."
+msgstr "Galerije ni bilo mogoče ustvariti. Poskusite znova."
+
+#: class-ml-gallery.php:3392
 msgid "(Copy)"
 msgstr "(Kopiraj)"
 
-#: class-ml-gallery.php:3330
+#: class-ml-gallery.php:3398
 msgid "Could not duplicate the gallery. Please try again."
 msgstr "Galerije ni bilo mogoče podvojiti. Poskusite znova."
 
-#: class-ml-gallery.php:3478 class-ml-gallery.php:3517
-#: class-ml-gallery.php:3576 class-ml-gallery.php:3691
-#: class-ml-gallery.php:3735 class-ml-gallery.php:5318
-#: class-ml-gallery.php:5469 class-ml-gallery.php:5501
+#: class-ml-gallery.php:3546
+#: class-ml-gallery.php:3585
+#: class-ml-gallery.php:3644
+#: class-ml-gallery.php:3759
+#: class-ml-gallery.php:3803
+#: class-ml-gallery.php:5429
+#: class-ml-gallery.php:5580
+#: class-ml-gallery.php:5612
 msgid "Permission denied."
 msgstr "Dostop zavrnjen."
 
-#: class-ml-gallery.php:3485 class-ml-gallery.php:3900
+#: class-ml-gallery.php:3553
+#: class-ml-gallery.php:3984
 msgid "That isn't a Livid.com video link."
 msgstr "To ni povezava do videa Livid.com."
 
-#: class-ml-gallery.php:3495
+#: class-ml-gallery.php:3563
 msgid "That Livid.com video wasn't found, or it's private."
 msgstr "Videoposnetka Livid.com ni bilo mogoče najti, ali je zaseben."
 
-#: class-ml-gallery.php:3498 class-ml-gallery.php:3901
+#: class-ml-gallery.php:3566
+#: class-ml-gallery.php:3985
 msgid "Couldn't reach Livid.com. Please try again."
 msgstr "Nista mogla doseči Livid.com. Poskusite znova."
 
-#: class-ml-gallery.php:3504
+#: class-ml-gallery.php:3572
 msgid "The video could not be added."
 msgstr "Videoposnetka ni bilo mogoče dodati."
 
-#: class-ml-gallery.php:3523
+#: class-ml-gallery.php:3591
 msgid "That attachment is not a video."
 msgstr "Ta priponka ni videoposnetek."
 
-#: class-ml-gallery.php:3536
+#: class-ml-gallery.php:3604
 msgid "No frame was uploaded."
 msgstr "Nobenega okvirja ni bilo naloženega."
 
-#: class-ml-gallery.php:3553
+#: class-ml-gallery.php:3621
+#. translators: %s: the video's title.
 #, php-format
 msgid "%s poster"
 msgstr "%s plakat"
 
-#: class-ml-gallery.php:3562
+#: class-ml-gallery.php:3630
 msgid "The frame could not be saved."
 msgstr "Okvirja ni bilo mogoče shraniti."
 
-#: class-ml-gallery.php:3583
+#: class-ml-gallery.php:3651
 msgid "Folder not found."
 msgstr "Mape ni bilo mogoče najti."
 
-#: class-ml-gallery.php:3592
+#: class-ml-gallery.php:3660
 msgid "Folder could not be read."
 msgstr "Mape ni bilo mogoče prebrati."
 
-#: class-ml-gallery.php:3629
+#: class-ml-gallery.php:3697
 msgid "Uploads"
 msgstr "Nalaganja"
 
-#: class-ml-gallery.php:3747
+#: class-ml-gallery.php:3815
 msgid "Invalid size."
 msgstr "Nevelika velikost."
 
-#: class-ml-gallery.php:3852
+#: class-ml-gallery.php:3867
+#: class-ml-gallery.php:3936
+msgid "Shortcode copied to clipboard."
+msgstr "Shortcode je bil kopiran v odložišče."
+
+#: class-ml-gallery.php:3927
 msgid "Select Gallery Images or Videos"
 msgstr "Izberite slike ali videoposnetke iz galerije"
 
-#: class-ml-gallery.php:3853
+#: class-ml-gallery.php:3928
 msgid "Add to Gallery"
 msgstr "Dodaj v galerijo"
 
-#: class-ml-gallery.php:3856
+#: class-ml-gallery.php:3930
+msgid "Media item removed."
+msgstr "Medijski element je bil odstranjen."
+
+#: class-ml-gallery.php:3931
+msgid "Media added."
+msgstr "Medij je bil dodan."
+
+#: class-ml-gallery.php:3932
+msgid "Move earlier"
+msgstr "Premakni prej"
+
+#: class-ml-gallery.php:3933
+msgid "Move later"
+msgstr "Premakni kasneje"
+
+#: class-ml-gallery.php:3935
+#. translators: 1: new position of the media item, 2: total number of items.
+#, php-format
+msgid "Moved to position %1$d of %2$d."
+msgstr "Premaknjeno na položaj %1$d od %2$d."
+
+#: class-ml-gallery.php:3938
 msgid "Choose Poster Image"
 msgstr "Izberite sliko za plakat"
 
-#: class-ml-gallery.php:3857
+#: class-ml-gallery.php:3939
 msgid "Use as poster"
 msgstr "Uporabi kot plakat"
 
-#: class-ml-gallery.php:3871
+#: class-ml-gallery.php:3953
 msgid ""
-"Saved to this image in your Media Library — changes appear anywhere the "
-"image is used."
+"Saved to this media item in your Media Library — changes appear anywhere it "
+"is used."
 msgstr ""
-"Shranjeno na to sliko v vaši medijski knjižnici — spremembe se pojavijo "
-"povsod, kjer se slika uporablja."
+"Shranjeno na ta medijski element v vaši Medijski knjižnici - spremembe se "
+"pojavijo povsod, kjer je uporabljen."
 
-#: class-ml-gallery.php:3872 class-ml-gallery.php:5518
-msgid "You do not have permission to edit this image."
-msgstr "Nimate dovoljenja za urejanje te slike."
+#: class-ml-gallery.php:3954
+#: class-ml-gallery.php:5629
+msgid "You do not have permission to edit this media item."
+msgstr "Nimate dovoljenja za urejanje tega medijskega elementa."
 
-#: class-ml-gallery.php:3873 class-ml-gallery.php:5519
+#: class-ml-gallery.php:3955
+#: class-ml-gallery.php:5630
 msgid "This caption source is read-only."
 msgstr "Ta vir napisov je samo za branje."
 
-#: class-ml-gallery.php:3874
+#: class-ml-gallery.php:3956
 msgid "Shown in this gallery"
 msgstr "Prikazano v tej galeriji"
 
-#: class-ml-gallery.php:3880
+#: class-ml-gallery.php:3962
+#. translators: 1: images processed, 2: total images.
 #, php-format
 msgid "Preparing image sizes… %1$d/%2$d"
 msgstr "Priprava velikosti slik… %1$d/%2$d"
 
-#: class-ml-gallery.php:3881
+#: class-ml-gallery.php:3963
 msgid "Image sizes ready."
 msgstr "Velikosti slik pripravljene."
 
-#: class-ml-gallery.php:3883
+#: class-ml-gallery.php:3965
+#. translators: %d: number of images that could not be resized.
 #, php-format
 msgid ""
 "Could not resize %d image(s) — they may be smaller than the size you asked "
@@ -1830,95 +2073,104 @@ msgstr ""
 "Ni bilo mogoče spremeniti velikosti %d slike(-k) — morda so manjše od "
 "zahtevane velikosti."
 
-#: class-ml-gallery.php:3885
+#: class-ml-gallery.php:3967
 msgid "Loading…"
 msgstr "Nalaganje…"
 
-#: class-ml-gallery.php:3886
+#: class-ml-gallery.php:3968
 msgid "No images in this folder."
 msgstr "V tej mapi ni slik."
 
-#: class-ml-gallery.php:3887
+#: class-ml-gallery.php:3969
 msgid "Could not load this folder."
 msgstr "Te mape ni bilo mogoče naložiti."
 
-#: class-ml-gallery.php:3888
+#: class-ml-gallery.php:3970
 msgid "Importing…"
 msgstr "Uvažanje…"
 
-#: class-ml-gallery.php:3889
+#: class-ml-gallery.php:3971
 msgid "Showing the first 200 images — open a subfolder to narrow the list."
 msgstr "Prikaz prvih 200 slik — odprite podmapo, da zožite seznam."
 
-#: class-ml-gallery.php:3890
+#: class-ml-gallery.php:3972
 msgid "Select at least one image."
 msgstr "Izberite vsaj eno sliko."
 
-#: class-ml-gallery.php:3891 class-ml-gallery.php:3894
+#: class-ml-gallery.php:3973
+#: class-ml-gallery.php:3978
 #, php-format
 msgid "Imported %1$d image(s); %2$d image(s) skipped."
 msgstr "Uvoženih %1$d sliko(-e); %2$d sliko(-e) preskočene."
 
-#: class-ml-gallery.php:3892
+#: class-ml-gallery.php:3975
+#. translators: %d: number of images imported.
+#, php-format
+msgid "Imported %d image(s)."
+msgstr "Uvoženih %d slika(e)."
+
+#: class-ml-gallery.php:3976
 msgid "Uploading…"
 msgstr "Nalaganje…"
 
-#: class-ml-gallery.php:3893
+#: class-ml-gallery.php:3977
 msgid "Importing images…"
 msgstr "Uvažanje slik…"
 
-#: class-ml-gallery.php:3895
+#: class-ml-gallery.php:3979
 msgid "Only the first 200 images (or 256 MB) were imported."
 msgstr "Uvoženih je bilo le prvih 200 slik (ali 256 MB)."
 
-#: class-ml-gallery.php:3896
+#: class-ml-gallery.php:3980
 msgid "The ZIP could not be imported."
 msgstr "ZIP datoteke ni bilo mogoče uvoziti."
 
-#: class-ml-gallery.php:3897
+#: class-ml-gallery.php:3981
 msgid "The upload was rejected — the ZIP may be larger than this server allows."
 msgstr ""
 "Nalaganje je bilo zavrnjeno — ZIP datoteka je morda večja, kot jo ta "
 "strežnik dovoljuje."
 
-#: class-ml-gallery.php:3898
+#: class-ml-gallery.php:3982
 msgid "No images found in the ZIP."
 msgstr "V ZIP datoteki ni bilo najdenih slik."
 
-#: class-ml-gallery.php:3899
+#: class-ml-gallery.php:3983
 msgid "Adding…"
 msgstr "Dodajam…"
 
-#: class-ml-gallery.php:4434
+#: class-ml-gallery.php:4544
 #, php-format
-msgid "%1$d more images loaded, %2$d remaining"
-msgstr "%1$d več slik naloženih, %2$d preostalih"
+msgid "%1$d more media items loaded, %2$d remaining"
+msgstr "%1$d več medijskih elementov je bilo naloženih, %2$d ostaja"
 
-#: class-ml-gallery.php:4761
+#: class-ml-gallery.php:4871
 msgid "Drag-and-drop building"
 msgstr "Ustvarjanje z vlečenjem in spuščanjem"
 
-#: class-ml-gallery.php:4762
+#: class-ml-gallery.php:4872
 msgid "Responsive lightbox"
 msgstr "Prilagodljiv lightbox"
 
-#: class-ml-gallery.php:4763
+#: class-ml-gallery.php:4873
 msgid "Grid · Masonry · Justified"
 msgstr "Mreža · Zidanica · Upravičeno"
 
-#: class-ml-gallery.php:5014
+#: class-ml-gallery.php:5124
 msgid "Get started"
 msgstr "Začetek"
 
-#: class-ml-gallery.php:5017
+#: class-ml-gallery.php:5127
+#. translators: line break kept between the two words for the heading layout.
 msgid "Your galleries"
 msgstr "Vaše galerije"
 
-#: class-ml-gallery.php:5017
+#: class-ml-gallery.php:5127
+#. translators: line break kept between the two words for the heading layout.
 msgid "live here."
 msgstr "živijo tukaj."
 
-#: class-ml-gallery.php:5019
+#: class-ml-gallery.php:5129
 msgid ""
 "Build beautiful image galleries with a stunning lightbox. Grid, masonry or "
 "justified, no code required."
@@ -1926,11 +2178,12 @@ msgstr ""
 "Ustvarite lepe slike galerij z osupljivim lightboxom. Mreža, zidanica ali "
 "upravičeno, brez potrebe po kodi."
 
-#: class-ml-gallery.php:5021
+#: class-ml-gallery.php:5131
 msgid "Create your first gallery"
 msgstr "Ustvarite svojo prvo galerijo"
 
-#: class-ml-gallery.php:5034
+#: class-ml-gallery.php:5144
+#. translators: %s: number of galleries in the trash.
 #, php-format
 msgid "View Trash (%s)"
 msgid_plural "View Trash (%s)"
@@ -1939,63 +2192,91 @@ msgstr[1] "Ogled smeti (%s)"
 msgstr[2] ""
 msgstr[3] ""
 
-#: class-ml-gallery.php:5045
+#: class-ml-gallery.php:5155
 msgid "Preview layout"
 msgstr "Predogled postavitve"
 
-#: class-ml-gallery.php:5132
+#: class-ml-gallery.php:5243
 msgid "Usage"
 msgstr "Uporaba"
 
-#: class-ml-gallery.php:5165
+#: class-ml-gallery.php:5276
 msgid "Not found."
 msgstr "Ni najdeno."
 
-#: class-ml-gallery.php:5170
+#: class-ml-gallery.php:5281
 msgid "View Usage"
 msgstr "Ogled uporabe"
 
-#: class-ml-gallery.php:5176
+#: class-ml-gallery.php:5287
 msgid "Content Using This Gallery"
 msgstr "Vsebina, ki uporablja to galerijo"
 
-#: class-ml-gallery.php:5266
+#: class-ml-gallery.php:5377
+#: blocks/ml-gallery/build/index.js:1
+#: blocks/ml-gallery/src/edit.js:25
 msgid "(no title)"
 msgstr "(brez naslova)"
 
-#: class-ml-gallery.php:5324 class-ml-gallery.php:5333
+#: class-ml-gallery.php:5435
+#: class-ml-gallery.php:5444
 msgid "Please choose a valid .zip file."
 msgstr "Izberite veljavno .zip datoteko."
 
-#: class-ml-gallery.php:5339
+#: class-ml-gallery.php:5450
 msgid "Server cannot read ZIP files."
 msgstr "Strežnik ne more brati ZIP datotek."
 
-#: class-ml-gallery.php:5346
+#: class-ml-gallery.php:5457
 msgid "The ZIP could not be read."
 msgstr "ZIP datoteke ni bilo mogoče prebrati."
 
-#: class-ml-gallery.php:5380
+#: class-ml-gallery.php:5491
 msgid "Could not prepare a temporary folder."
 msgstr "Priprava začasne mape ni bila uspešna."
 
-#: class-ml-gallery.php:5476 class-ml-gallery.php:5512
-msgid "Image not found."
-msgstr "Slika ni bila najdena."
+#: class-ml-gallery.php:5587
+#: class-ml-gallery.php:5623
+msgid "Media item not found."
+msgstr "Medijski element ni bil najden."
 
-#: class-ml-gallery.php:5548
+#: class-ml-gallery.php:5662
 msgid "Unknown caption source."
 msgstr "Neznan vir napisov."
 
-#: class-ml-slider-lightbox.php:229
+#: class-ml-slider-lightbox.php:160
+msgid "Opt-in email address"
+msgstr "E-poštni naslov za prijavo"
+
+#: class-ml-slider-lightbox.php:165
+msgid "Opt-in status"
+msgstr "Status prijave"
+
+#: class-ml-slider-lightbox.php:166
+msgid "Enabled"
+msgstr "Omogočeno"
+
+#: class-ml-slider-lightbox.php:166
+msgid "Disabled"
+msgstr "Onemogočeno"
+
+#: class-ml-slider-lightbox.php:181
+msgid "Opt-in answer"
+msgstr "Odgovor za prijavo"
+
+#: class-ml-slider-lightbox.php:381
 msgid "👋 Thanks for installing MetaSlider Gallery!"
 msgstr "👋 Hvala, da ste namestili MetaSlider Gallery!"
 
-#: class-ml-slider-lightbox.php:232
+#: class-ml-slider-lightbox.php:384
 msgid "You're all set. Create your first gallery to get started."
 msgstr "Vse je pripravljeno. Ustvarite svojo prvo galerijo, da začnete."
 
-#: class-ml-slider-lightbox.php:1223
+#: class-ml-slider-lightbox.php:387
+msgid "Dismiss this notice"
+msgstr "Zavrzi to obvestilo"
+
+#: class-ml-slider-lightbox.php:1418
 msgid ""
 "MetaSlider Gallery requires MetaSlider and at least one other supported "
 "lightbox plugin to be installed and activated."
@@ -2003,11 +2284,11 @@ msgstr ""
 "MetaSlider galerija zahteva, da sta NameMetaSlider in vsaj en drug podprt "
 "lightbox vtičnik nameščena in aktivirana."
 
-#: class-ml-slider-lightbox.php:1227
+#: class-ml-slider-lightbox.php:1423
 msgid "More info"
 msgstr "Več informacij"
 
-#: class-ml-slider-lightbox.php:1238
+#: class-ml-slider-lightbox.php:1434
 msgid ""
 "There is more than one lightbox plugin activated. This may cause conflicts "
 "with MetaSlider Gallery"
@@ -2015,31 +2296,31 @@ msgstr ""
 "Aktiviranih je več kot en lightbox vtičnik. To lahko povzroči konflikte z "
 "MetaSlider galerijo."
 
-#: class-ml-slider-lightbox.php:1298
+#: class-ml-slider-lightbox.php:1496
 msgid "Edit Global Settings"
 msgstr "Uredi globalne nastavitve"
 
-#: class-ml-slider-lightbox.php:1309
+#: class-ml-slider-lightbox.php:1508
 msgid "Open In Gallery"
 msgstr "Odpri v galeriji"
 
-#: class-ml-slider-lightbox.php:1323
+#: class-ml-slider-lightbox.php:1522
 msgid "Show Captions"
 msgstr "Prikaži napise"
 
-#: class-ml-slider-lightbox.php:1323
+#: class-ml-slider-lightbox.php:1522
 msgid "Show captions in the gallery for each slide."
 msgstr "Prikaži napise v galeriji za vsak diapozitiv."
 
-#: class-ml-slider-lightbox.php:1324
+#: class-ml-slider-lightbox.php:1523
 msgid "Show Navigation Arrows"
 msgstr "Prikaži navigacijske puščice"
 
-#: class-ml-slider-lightbox.php:1324
+#: class-ml-slider-lightbox.php:1523
 msgid "Show previous/next arrows in the gallery."
 msgstr "Prikaži prejšnje/naslednje puščice v galeriji."
 
-#: class-ml-slider-lightbox.php:1330
+#: class-ml-slider-lightbox.php:1529
 #, php-format
 msgid ""
 "Gallery is enabled for all slideshows via the <a href=\"%s\">MetaSlider "
@@ -2048,155 +2329,203 @@ msgstr ""
 "Galerija je omogočena za vse diaprojekcije preko <a href=\"%s\">nastavitev "
 "MetaSlider Galerije</a>."
 
-#: class-ml-slider-lightbox.php:1675
+#: class-ml-slider-lightbox.php:1883
+msgid "Image gallery"
+msgstr "Galerija slik"
+
+#: class-ml-slider-lightbox.php:1886
+#. translators: %d: slide number.
+#, php-format
+msgid "Go to slide %d"
+msgstr "Pojdi na diapozitiv %d"
+
+#: class-ml-slider-lightbox.php:1888
+#. translators: 1: current slide number, 2: total slides.
+#, php-format
+msgid "Slide %1$d of %2$d"
+msgstr "Diapozitiv %1$d od %2$d"
+
+#: class-ml-slider-lightbox.php:1895
 msgid "Close gallery"
 msgstr "Zapri galerijo"
 
-#: class-ml-slider-lightbox.php:1676
+#: class-ml-slider-lightbox.php:1896
 msgid "Toggle maximize"
 msgstr "Preklopi na maksimiziranje"
 
-#: class-ml-slider-lightbox.php:1677
+#: class-ml-slider-lightbox.php:1897
 msgid "Previous slide"
 msgstr "Prejšnji diapozitiv"
 
-#: class-ml-slider-lightbox.php:1678
+#: class-ml-slider-lightbox.php:1898
 msgid "Next slide"
 msgstr "Naslednji diapozitiv"
 
-#: class-ml-slider-lightbox.php:1680
+#: class-ml-slider-lightbox.php:1900
 msgid "Play video"
 msgstr "Predvajaj video"
 
-#: class-ml-slider-lightbox.php:1681
+#: class-ml-slider-lightbox.php:1901
 msgid "Oops... Failed to load content..."
 msgstr "Ups... Ni uspelo naložiti vsebine..."
 
-#: class-ml-slider-lightbox.php:1727 class-ml-slider-lightbox.php:1757
+#: class-ml-slider-lightbox.php:1947
+#: class-ml-slider-lightbox.php:1977
 msgid "Global"
 msgstr "Globalno"
 
-#: class-ml-slider-lightbox.php:1728
+#: class-ml-slider-lightbox.php:1948
 msgid "Yes"
 msgstr "Da"
 
-#: class-ml-slider-lightbox.php:1729
+#: class-ml-slider-lightbox.php:1949
 msgid "No"
 msgstr "Ne"
 
-#: class-ml-slider-lightbox.php:1752
+#: class-ml-slider-lightbox.php:1972
 msgid "How Visitors Open Images"
 msgstr "Kako obiskovalci odpirajo slike"
 
-#: class-ml-slider-lightbox.php:1755 class-ml-slider-lightbox.php:3869
+#: class-ml-slider-lightbox.php:1975
+#: class-ml-slider-lightbox.php:4111
 msgid "Choose whether clicking the image, an icon, or a button opens the gallery."
 msgstr "Izberite, ali naj klik na sliko, ikono ali gumb odpre galerijo."
 
-#: class-ml-slider-lightbox.php:1758 class-ml-trigger-control.php:66
+#: class-ml-slider-lightbox.php:1978
+#: class-ml-trigger-control.php:69
 msgid "Image"
 msgstr "Slika"
 
-#: class-ml-slider-lightbox.php:1759 class-ml-slider-lightbox.php:3576
-#: class-ml-slider-lightbox.php:3589 class-ml-slider-lightbox.php:3602
-#: class-ml-slider-lightbox.php:3700 class-ml-trigger-control.php:67
+#: class-ml-slider-lightbox.php:1979
+#: class-ml-slider-lightbox.php:3815
+#: class-ml-slider-lightbox.php:3828
+#: class-ml-slider-lightbox.php:3841
+#: class-ml-slider-lightbox.php:3939
+#: class-ml-trigger-control.php:70
 msgid "Icon"
 msgstr "Ikona"
 
-#: class-ml-slider-lightbox.php:1760 class-ml-trigger-control.php:68
+#: class-ml-slider-lightbox.php:1980
+#: class-ml-trigger-control.php:71
 msgid "Button"
 msgstr "Gumb"
 
-#: class-ml-slider-lightbox.php:2028
+#: class-ml-slider-lightbox.php:2247
 msgid "MetaSlider Gallery requires MetaSlider to be installed and activated."
 msgstr "MetaSlider Galerija zahteva, da je MetaSlider nameščen in aktiviran."
 
-#: class-ml-slider-lightbox.php:2032
+#: class-ml-slider-lightbox.php:2252
 msgid "Install MetaSlider"
 msgstr "Namesti MetaSlider"
 
-#: class-ml-slider-lightbox.php:2161 class-ml-slider-lightbox.php:2305
+#: class-ml-slider-lightbox.php:2381
+#: class-ml-slider-lightbox.php:2534
 msgid "MetaSlider Gallery Pro"
-msgstr "MetaSlider Galerija Pro"
+msgstr "MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:2287
+#: class-ml-slider-lightbox.php:2512
 #, php-format
 msgid "Select pages to %s..."
 msgstr "Izberi strani za %s..."
 
-#: class-ml-slider-lightbox.php:2288
+#: class-ml-slider-lightbox.php:2513
 #, php-format
 msgid "Select posts to %s..."
 msgstr "Izberi objave za %s..."
 
-#: class-ml-slider-lightbox.php:2289
+#: class-ml-slider-lightbox.php:2514
 #, php-format
 msgid "Select post types to %s..."
 msgstr "Izberi tipe objav za %s..."
 
-#: class-ml-slider-lightbox.php:2290
+#: class-ml-slider-lightbox.php:2515
 #, php-format
 msgid "Select %1$s to %2$s..."
 msgstr "Izberi %1$s za %2$s..."
 
-#: class-ml-slider-lightbox.php:2291
+#: class-ml-slider-lightbox.php:2516
 msgid "Select post types to exclude"
 msgstr "Izberi tipe objav za izključitev"
 
-#: class-ml-slider-lightbox.php:2292 class-ml-slider-lightbox.php:3918
-#: class-ml-slider-lightbox.php:3965 class-ml-slider-lightbox.php:4087
+#: class-ml-slider-lightbox.php:2517
+#: class-ml-slider-lightbox.php:4162
+#: class-ml-slider-lightbox.php:4209
+#: class-ml-slider-lightbox.php:4331
 msgid "Include"
 msgstr "Vključi"
 
-#: class-ml-slider-lightbox.php:2293 class-ml-slider-lightbox.php:3918
-#: class-ml-slider-lightbox.php:3965 class-ml-slider-lightbox.php:4087
+#: class-ml-slider-lightbox.php:2518
+#: class-ml-slider-lightbox.php:4162
+#: class-ml-slider-lightbox.php:4209
+#: class-ml-slider-lightbox.php:4331
 msgid "Exclude"
 msgstr "Izključi"
 
-#: class-ml-slider-lightbox.php:2301
+#: class-ml-slider-lightbox.php:2519
+#: class-ml-slider-lightbox.php:4383
+msgid "Exclude by CSS selector"
+msgstr "Izključi po CSS selektorju"
+
+#: class-ml-slider-lightbox.php:2521
+#. translators: 1: field group or label, e.g. "Arrows: Icon Hover". 2: button text "Select Color".
+#, fuzzy, php-format
+msgid "%1$s: %2$s"
+msgstr "%1$s: %2$s"
+
+#: class-ml-slider-lightbox.php:2522
+msgid "Select Color"
+msgstr "Izberi barvo"
+
+#: class-ml-slider-lightbox.php:2530
 msgid "Gallery Pro"
 msgstr "Galerija Pro"
 
-#: class-ml-slider-lightbox.php:2320
+#: class-ml-slider-lightbox.php:2549
 msgid "Global Settings"
 msgstr "Svetovne nastavitve"
 
-#: class-ml-slider-lightbox.php:2329
+#: class-ml-slider-lightbox.php:2558
 msgid "Upgrade to MetaSlider Gallery Pro"
 msgstr "Nadgradite na MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:2330
+#: class-ml-slider-lightbox.php:2559
 msgid "Upgrade to Pro"
 msgstr "Nadgradite na Pro"
 
-#: class-ml-slider-lightbox.php:2362
+#: class-ml-slider-lightbox.php:2591
 msgid "Automatic Mode"
 msgstr "Samodejni način"
 
-#: class-ml-slider-lightbox.php:2363
+#: class-ml-slider-lightbox.php:2592
 msgid "Manual Mode"
 msgstr "Ročni način"
 
-#: class-ml-slider-lightbox.php:2365
+#: class-ml-slider-lightbox.php:2594
 msgid "Behavior"
 msgstr "Obnašanje"
 
-#: class-ml-slider-lightbox.php:2386
+#: class-ml-slider-lightbox.php:2610
+msgid "Settings sections"
+msgstr "Razdelki nastavitev"
+
+#: class-ml-slider-lightbox.php:2624
 msgid "Settings saved successfully!"
 msgstr "Nastavitve so bile uspešno shranjene!"
 
-#: class-ml-slider-lightbox.php:2401
+#: class-ml-slider-lightbox.php:2639
 msgid "Where to Enable Automatically"
 msgstr "Kje omogočiti samodejno"
 
-#: class-ml-slider-lightbox.php:2408
+#: class-ml-slider-lightbox.php:2646
 msgid "MetaSlider Slideshows"
 msgstr "MetaSlider predstavitve"
 
-#: class-ml-slider-lightbox.php:2415 class-ml-slider-lightbox.php:2627
+#: class-ml-slider-lightbox.php:2653
+#: class-ml-slider-lightbox.php:2865
 msgid "Content Filtering"
 msgstr "Filtriranje vsebine"
 
-#: class-ml-slider-lightbox.php:2427
+#: class-ml-slider-lightbox.php:2665
 msgid ""
 "Customize colors, opacity, and visual styling for the gallery overlay and "
 "controls."
@@ -2204,27 +2533,31 @@ msgstr ""
 "Prilagodite barve, prosojnost in vizualno oblikovanje za prekrivanje "
 "galerije in kontrole."
 
-#: class-ml-slider-lightbox.php:2431 class-ml-slider-lightbox.php:2693
+#: class-ml-slider-lightbox.php:2669
+#: class-ml-slider-lightbox.php:2931
 msgid "Background & Overlay"
 msgstr "Ozadje & Prekrivanje"
 
-#: class-ml-slider-lightbox.php:2441
+#: class-ml-slider-lightbox.php:2679
 msgid "\"Open in Gallery\" Button"
 msgstr "\"Odpri v galeriji\" Gumb"
 
-#: class-ml-slider-lightbox.php:2451 class-ml-slider-lightbox.php:2806
+#: class-ml-slider-lightbox.php:2689
+#: class-ml-slider-lightbox.php:3049
 msgid "Navigation & Controls"
 msgstr "Navigacija & Kontrole"
 
-#: class-ml-slider-lightbox.php:2454 class-ml-slider-lightbox.php:2845
+#: class-ml-slider-lightbox.php:2692
+#: class-ml-slider-lightbox.php:3088
 msgid "Search Engine Optimization"
 msgstr "Optimizacija iskalnikov"
 
-#: class-ml-slider-lightbox.php:2457 class-ml-slider-lightbox.php:2860
+#: class-ml-slider-lightbox.php:2695
+#: class-ml-slider-lightbox.php:3103
 msgid "Email Updates"
 msgstr "Posodobitve po e-pošti"
 
-#: class-ml-slider-lightbox.php:2463
+#: class-ml-slider-lightbox.php:2701
 msgid ""
 "<strong>Third-Party Plugin Detected:</strong> A third-party lightbox plugin "
 "is active. These settings may not apply to MetaSlider but will still work "
@@ -2234,27 +2567,30 @@ msgstr ""
 "lightbox tretje osebe. Te nastavitve morda ne veljajo za MetaSlider, vendar "
 "bodo še vedno delovale za WordPress vsebinske lightboxe."
 
-#: class-ml-slider-lightbox.php:2470 class-ml-slider-lightbox.php:4435
+#: class-ml-slider-lightbox.php:2708
+#: class-ml-slider-lightbox.php:4680
 msgid "Enhanced Zoom & Controls"
 msgstr "Izboljšan zoom & kontrole"
 
-#: class-ml-slider-lightbox.php:2478
+#: class-ml-slider-lightbox.php:2716
 msgid "Media & Video Enhancements"
 msgstr "Izboljšave medijev & videa"
 
-#: class-ml-slider-lightbox.php:2486 class-ml-slider-lightbox.php:4463
+#: class-ml-slider-lightbox.php:2724
+#: class-ml-slider-lightbox.php:4708
 msgid "Social & Navigation"
 msgstr "Družbena omrežja & navigacija"
 
-#: class-ml-slider-lightbox.php:2494 class-ml-slider-lightbox.php:4484
+#: class-ml-slider-lightbox.php:2732
+#: class-ml-slider-lightbox.php:4729
 msgid "Advanced Features"
 msgstr "Napredne funkcije"
 
-#: class-ml-slider-lightbox.php:2509
+#: class-ml-slider-lightbox.php:2747
 msgid "Manual Options"
 msgstr "Ročne možnosti"
 
-#: class-ml-slider-lightbox.php:2510
+#: class-ml-slider-lightbox.php:2748
 msgid ""
 "Manual controls and WordPress overrides that work independently of "
 "automatic settings."
@@ -2262,45 +2598,45 @@ msgstr ""
 "Ročne nastavitve in WordPress preglasitve, ki delujejo neodvisno od "
 "samodejnih nastavitev."
 
-#: class-ml-slider-lightbox.php:2700
+#: class-ml-slider-lightbox.php:2938
 msgid "Navigation Icons"
 msgstr "Ikone za navigacijo"
 
-#: class-ml-slider-lightbox.php:2707
+#: class-ml-slider-lightbox.php:2945
 msgid "Buttons"
 msgstr "Gumbi"
 
-#: class-ml-slider-lightbox.php:2730
+#: class-ml-slider-lightbox.php:2970
 msgid "Autoplay Progress Bar Color"
 msgstr "Barva napredka samodejnega predvajanja"
 
-#: class-ml-slider-lightbox.php:2754
+#: class-ml-slider-lightbox.php:2995
 msgid "Close Button"
 msgstr "Gumb za zapiranje"
 
-#: class-ml-slider-lightbox.php:2770
+#: class-ml-slider-lightbox.php:3011
 msgid "Button Colors"
 msgstr "Barve gumbov"
 
-#: class-ml-slider-lightbox.php:2778
+#: class-ml-slider-lightbox.php:3019
 msgid "Icon Colors"
 msgstr "Barve ikon"
 
-#: class-ml-slider-lightbox.php:3190
+#: class-ml-slider-lightbox.php:3425
 msgid "Configure general gallery settings that apply site-wide."
 msgstr ""
 "Konfigurirajte splošne nastavitve galerije, ki veljajo za celotno spletno "
 "mesto."
 
-#: class-ml-slider-lightbox.php:3195
+#: class-ml-slider-lightbox.php:3430
 msgid "Configure settings specific to MetaSlider Gallery functionality."
 msgstr "Konfigurirajte nastavitve specifične za funkcionalnost galerije MetaSlider."
 
-#: class-ml-slider-lightbox.php:3200
+#: class-ml-slider-lightbox.php:3435
 msgid "Select where the gallery will be enabled automatically."
 msgstr "Izberite, kje bo galerija omogočena samodejno."
 
-#: class-ml-slider-lightbox.php:3206
+#: class-ml-slider-lightbox.php:3441
 msgid ""
 "Choose how to filter content for gallery processing and specify which "
 "pages, posts, or selectors to include or exclude."
@@ -2308,31 +2644,31 @@ msgstr ""
 "Izberite, kako filtrirati vsebino za obdelavo galerije in določite, katere "
 "strani, objave ali selektorje vključiti ali izključiti."
 
-#: class-ml-slider-lightbox.php:3222
+#: class-ml-slider-lightbox.php:3457
 msgid "Processing Mode"
 msgstr "Način obdelave"
 
-#: class-ml-slider-lightbox.php:3225
+#: class-ml-slider-lightbox.php:3460
 msgid "Process all content EXCEPT the items specified below"
 msgstr "Obdelajte vso vsebino, razen elementov, navedenih spodaj"
 
-#: class-ml-slider-lightbox.php:3228
+#: class-ml-slider-lightbox.php:3463
 msgid "ONLY process the items specified below"
 msgstr "OBDELAVAJTE SAMO elemente, navedene spodaj"
 
-#: class-ml-slider-lightbox.php:3235
+#: class-ml-slider-lightbox.php:3470
 msgid "Inclusion Mode"
 msgstr "Način vključitve"
 
-#: class-ml-slider-lightbox.php:3239
+#: class-ml-slider-lightbox.php:3474
 msgid "Exclusion Mode"
 msgstr "Način izključitve"
 
-#: class-ml-slider-lightbox.php:3259
+#: class-ml-slider-lightbox.php:3494
 msgid "Images in post content"
 msgstr "Slike v vsebini objave"
 
-#: class-ml-slider-lightbox.php:3260
+#: class-ml-slider-lightbox.php:3495
 msgid ""
 "When enabled, individual images without links and \"Enlarge to Click\" set "
 "in posts and pages will automatically open in the gallery."
@@ -2340,11 +2676,11 @@ msgstr ""
 "Ko je omogočeno, se bodo posamezne slike brez povezav in \"Povečaj za "
 "klik\" nastavljene v objavah in straneh samodejno odprle v galeriji."
 
-#: class-ml-slider-lightbox.php:3276
+#: class-ml-slider-lightbox.php:3511
 msgid "Images and videos in widgets and sidebars"
 msgstr "Slike in videoposnetki v widgetih in stranskih vrsticah"
 
-#: class-ml-slider-lightbox.php:3277
+#: class-ml-slider-lightbox.php:3512
 msgid ""
 "When enabled, images and videos in widget areas will automatically open in "
 "the gallery."
@@ -2352,11 +2688,11 @@ msgstr ""
 "Ko je omogočeno, se bodo slike in videoposnetki v območjih widgetov "
 "samodejno odprli v galeriji."
 
-#: class-ml-slider-lightbox.php:3293
+#: class-ml-slider-lightbox.php:3528
 msgid "Gallery shortcodes and blocks"
 msgstr "Kratek koda galerije in bloke"
 
-#: class-ml-slider-lightbox.php:3294
+#: class-ml-slider-lightbox.php:3529
 msgid ""
 "When enabled, images in WordPress [gallery] shortcodes and Gutenberg "
 "Gallery blocks will automatically open in the gallery window."
@@ -2364,11 +2700,11 @@ msgstr ""
 "Ko je omogočeno, se bodo slike v WordPress [gallery] kratkih kodah in "
 "Gutenberg Gallery blokih samodejno odprle v oknu galerije."
 
-#: class-ml-slider-lightbox.php:3310
+#: class-ml-slider-lightbox.php:3545
 msgid "Featured images"
 msgstr "Izbrane slike"
 
-#: class-ml-slider-lightbox.php:3311
+#: class-ml-slider-lightbox.php:3546
 msgid ""
 "When enabled, featured images (post thumbnails) will automatically open in "
 "the gallery when clicked."
@@ -2376,7 +2712,7 @@ msgstr ""
 "Ko je omogočeno, se bodo izbrane slike (mini slike objav) samodejno odprle "
 "v galeriji, ko jih kliknete."
 
-#: class-ml-slider-lightbox.php:3320
+#: class-ml-slider-lightbox.php:3555
 msgid ""
 "Automatically open all MetaSlider slideshows in the gallery, overriding the "
 "per-slider setting."
@@ -2384,11 +2720,11 @@ msgstr ""
 "Samodejno odpri vse MetaSlider diaprojekcije v galeriji, kar nadomesti "
 "nastavitev za posamezne drsnike."
 
-#: class-ml-slider-lightbox.php:3334
+#: class-ml-slider-lightbox.php:3569
 msgid "MetaSlider slideshows"
 msgstr "MetaSlider diaprojekcije"
 
-#: class-ml-slider-lightbox.php:3335
+#: class-ml-slider-lightbox.php:3570
 msgid ""
 "When enabled, all MetaSlider slideshows will open slides in the gallery "
 "window, overriding the per-slider setting."
@@ -2396,11 +2732,11 @@ msgstr ""
 "Ko je omogočeno, se bodo vse MetaSlider diaprojekcije odprle diapozitive v "
 "oknu galerije, kar nadomesti nastavitev za posamezne drsnike."
 
-#: class-ml-slider-lightbox.php:3351
+#: class-ml-slider-lightbox.php:3586
 msgid "Videos in post content"
 msgstr "Videi v vsebini objav"
 
-#: class-ml-slider-lightbox.php:3352
+#: class-ml-slider-lightbox.php:3587
 msgid ""
 "When enabled, standalone video blocks (HTML5 videos, YouTube embeds, Vimeo "
 "embeds) in post/page content will automatically open in the gallery."
@@ -2408,7 +2744,7 @@ msgstr ""
 "Ko je omogočeno, se bodo samostojni video bloki (HTML5 videi, YouTube "
 "vdelave, Vimeo vdelave) v vsebini objav/strani samodejno odprli v galeriji."
 
-#: class-ml-slider-lightbox.php:3387
+#: class-ml-slider-lightbox.php:3623
 msgid ""
 "Background color for the gallery overlay. Dark colors work best for image "
 "viewing."
@@ -2416,7 +2752,7 @@ msgstr ""
 "Barva ozadja za prekrivanje galerije. Temne barve najbolje delujejo za "
 "ogled slik."
 
-#: class-ml-slider-lightbox.php:3392
+#: class-ml-slider-lightbox.php:3628
 msgid ""
 "Background color for \"Open in Gallery\" buttons that appear on slides, "
 "images and videos."
@@ -2424,7 +2760,7 @@ msgstr ""
 "Barva ozadja za \"Odpri v galeriji\" gumbe, ki se pojavljajo na "
 "diapozitivih, slikah in videih."
 
-#: class-ml-slider-lightbox.php:3397
+#: class-ml-slider-lightbox.php:3633
 msgid ""
 "Text color for \"Open in Gallery\" buttons that appear on slides, images "
 "and videos."
@@ -2432,15 +2768,15 @@ msgstr ""
 "Barva besedila za \"Odpri v galeriji\" gumbe, ki se pojavljajo na "
 "diapozitivih, slikah in videih."
 
-#: class-ml-slider-lightbox.php:3402
+#: class-ml-slider-lightbox.php:3638
 msgid "Background color when hovering over \"Open in Gallery\" buttons."
 msgstr "Barva ozadja, ko preletite \"Odpri v galeriji\" gumbe."
 
-#: class-ml-slider-lightbox.php:3407
+#: class-ml-slider-lightbox.php:3643
 msgid "Text color when hovering over \"Open in Gallery\" buttons."
 msgstr "Barva besedila, ko preletite \"Odpri v galeriji\" gumbe."
 
-#: class-ml-slider-lightbox.php:3420
+#: class-ml-slider-lightbox.php:3656
 msgid ""
 "Custom text for gallery buttons. This text will appear on all \"Open in "
 "Gallery\" buttons throughout the site."
@@ -2448,15 +2784,16 @@ msgstr ""
 "Po meri besedilo za gumbe galerije. To besedilo se bo pojavilo na vseh "
 "\"Odpri v galeriji\" gumbih po celotnem spletnem mestu."
 
-#: class-ml-slider-lightbox.php:3433 class-ml-slider-lightbox.php:3459
+#: class-ml-slider-lightbox.php:3669
+#: class-ml-slider-lightbox.php:3695
 msgid "Top Right (Default)"
 msgstr "Zgoraj desno (privzeto)"
 
-#: class-ml-slider-lightbox.php:3446
+#: class-ml-slider-lightbox.php:3682
 msgid "Choose where to position the close button (X) in the gallery overlay."
 msgstr "Izberite, kje postaviti gumb za zapiranje (X) v prekrivanju galerije."
 
-#: class-ml-slider-lightbox.php:3472
+#: class-ml-slider-lightbox.php:3708
 msgid ""
 "Choose where to position \"Open in Gallery\" buttons within slides, images, "
 "galleries, and videos."
@@ -2464,11 +2801,11 @@ msgstr ""
 "Izberite, kje postaviti \"Odpri v galeriji\" gumbe znotraj diapozitivov, "
 "slik, galerij in videov."
 
-#: class-ml-slider-lightbox.php:3477
+#: class-ml-slider-lightbox.php:3713
 msgid "Color for previous and next navigation arrows in the gallery."
 msgstr "Barva za prejšnje in naslednje navigacijske puščice v galeriji."
 
-#: class-ml-slider-lightbox.php:3482
+#: class-ml-slider-lightbox.php:3718
 msgid ""
 "Arrow color when hovering. Creates visual feedback when users move their "
 "mouse over the navigation arrows."
@@ -2476,11 +2813,11 @@ msgstr ""
 "Barva puščice pri preletu. Ustvari vizualno povratno informacijo, ko "
 "uporabniki premikajo miško nad navigacijskimi puščicami."
 
-#: class-ml-slider-lightbox.php:3487
+#: class-ml-slider-lightbox.php:3723
 msgid "Color for the close button (X) in the gallery."
 msgstr "Barva za gumb za zapiranje (X) v galeriji."
 
-#: class-ml-slider-lightbox.php:3492
+#: class-ml-slider-lightbox.php:3728
 msgid ""
 "Close button color when hovering. Creates visual feedback when users move "
 "their mouse over the close button."
@@ -2488,7 +2825,7 @@ msgstr ""
 "Barva gumba za zapiranje, ko se pomikate. Ustvari vizualni povratni signal, "
 "ko uporabniki premikajo miško nad gumbom za zapiranje."
 
-#: class-ml-slider-lightbox.php:3497
+#: class-ml-slider-lightbox.php:3733
 msgid ""
 "Color for toolbar icons and counter text in the lightbox. Affects zoom, "
 "fullscreen icons (Pro), and image counter display."
@@ -2496,7 +2833,7 @@ msgstr ""
 "Barva za ikone orodne vrstice in besedilo števca v lightboxu. Vpliva na "
 "ikone za povečavo, celozaslonske ikone (Pro) in prikaz števca slik."
 
-#: class-ml-slider-lightbox.php:3502
+#: class-ml-slider-lightbox.php:3738
 msgid ""
 "Toolbar icon color when hovering. Creates visual feedback when users move "
 "their mouse over toolbar icons and counter."
@@ -2504,11 +2841,11 @@ msgstr ""
 "Barva ikone orodne vrstice, ko se pomikate. Ustvari vizualni povratni "
 "signal, ko uporabniki premikajo miško nad ikonami orodne vrstice in števcem."
 
-#: class-ml-slider-lightbox.php:3507
+#: class-ml-slider-lightbox.php:3743
 msgid "Background color for previous and next navigation arrow buttons."
 msgstr "Barva ozadja za gumb prejšnjega in naslednjega navigacijskega puščice."
 
-#: class-ml-slider-lightbox.php:3512
+#: class-ml-slider-lightbox.php:3748
 msgid ""
 "Background color for arrow buttons when hovering. Creates visual feedback "
 "when users move their mouse over the arrows."
@@ -2516,11 +2853,11 @@ msgstr ""
 "Barva ozadja za puščice, ko se pomikate. Ustvari vizualni povratni signal, "
 "ko uporabniki premikajo miško nad puščicami."
 
-#: class-ml-slider-lightbox.php:3517
+#: class-ml-slider-lightbox.php:3753
 msgid "Background color for the close button (X) in the gallery."
 msgstr "Barva ozadja za gumb za zapiranje (X) v galeriji."
 
-#: class-ml-slider-lightbox.php:3522
+#: class-ml-slider-lightbox.php:3758
 msgid ""
 "Background color for the close button when hovering. Creates visual "
 "feedback when users move their mouse over the close button."
@@ -2528,11 +2865,11 @@ msgstr ""
 "Barva ozadja za gumb za zapiranje, ko se pomikate. Ustvari vizualni "
 "povratni signal, ko uporabniki premikajo miško nad gumbom za zapiranje."
 
-#: class-ml-slider-lightbox.php:3527
+#: class-ml-slider-lightbox.php:3763
 msgid "Background color for toolbar icons in the lightbox."
 msgstr "Barva ozadja za ikone orodne vrstice v lightboxu."
 
-#: class-ml-slider-lightbox.php:3532
+#: class-ml-slider-lightbox.php:3768
 msgid ""
 "Background color for toolbar icons when hovering. Creates visual feedback "
 "when users move their mouse over toolbar icons."
@@ -2540,44 +2877,50 @@ msgstr ""
 "Barva ozadja za ikone orodne vrstice, ko se pomikate. Ustvari vizualni "
 "povratni signal, ko uporabniki premikajo miško nad ikonami orodne vrstice."
 
-#: class-ml-slider-lightbox.php:3577 class-ml-slider-lightbox.php:3590
-#: class-ml-slider-lightbox.php:3603 class-ml-slider-lightbox.php:3701
+#: class-ml-slider-lightbox.php:3816
+#: class-ml-slider-lightbox.php:3829
+#: class-ml-slider-lightbox.php:3842
+#: class-ml-slider-lightbox.php:3940
 msgid "Icon Hover"
 msgstr "Ikona ob prehodu"
 
-#: class-ml-slider-lightbox.php:3578 class-ml-slider-lightbox.php:3591
-#: class-ml-slider-lightbox.php:3604 class-ml-slider-lightbox.php:3685
-#: class-ml-slider-lightbox.php:3702
+#: class-ml-slider-lightbox.php:3817
+#: class-ml-slider-lightbox.php:3830
+#: class-ml-slider-lightbox.php:3843
+#: class-ml-slider-lightbox.php:3924
+#: class-ml-slider-lightbox.php:3941
 msgid "Background"
 msgstr "Ozadje"
 
-#: class-ml-slider-lightbox.php:3579 class-ml-slider-lightbox.php:3592
-#: class-ml-slider-lightbox.php:3605 class-ml-slider-lightbox.php:3686
-#: class-ml-slider-lightbox.php:3703
+#: class-ml-slider-lightbox.php:3818
+#: class-ml-slider-lightbox.php:3831
+#: class-ml-slider-lightbox.php:3844
+#: class-ml-slider-lightbox.php:3925
+#: class-ml-slider-lightbox.php:3942
 msgid "Background Hover"
 msgstr "Ozadje ob prehodu"
 
-#: class-ml-slider-lightbox.php:3622
+#: class-ml-slider-lightbox.php:3861
 msgid "Set the opacity of the gallery background (0 = transparent, 1 = opaque)."
 msgstr "Nastavite prosojnost ozadja galerije (0 = prozorno, 1 = neprozorno)."
 
-#: class-ml-slider-lightbox.php:3631
+#: class-ml-slider-lightbox.php:3870
 msgid "Color of the progress bar shown during autoplay slideshows."
 msgstr "Barva napredka, prikazana med samodejnimi predstavitvami."
 
-#: class-ml-slider-lightbox.php:3637
+#: class-ml-slider-lightbox.php:3876
 msgid "Border"
 msgstr "Rob"
 
-#: class-ml-slider-lightbox.php:3638
+#: class-ml-slider-lightbox.php:3877
 msgid "Border Active and Hover"
 msgstr "Aktivni rob in ob prehodu"
 
-#: class-ml-slider-lightbox.php:3650
+#: class-ml-slider-lightbox.php:3889
 msgid "Show navigation arrows in gallery"
 msgstr "Prikaži navigacijske puščice v galeriji"
 
-#: class-ml-slider-lightbox.php:3651
+#: class-ml-slider-lightbox.php:3890
 msgid ""
 "Display left/right arrows for navigation. Also enables keyboard navigation "
 "(← → keys, ESC to close). This is available for slideshows and image "
@@ -2587,17 +2930,17 @@ msgstr ""
 "tipkovnico (← → tipke, ESC za zapiranje). To je na voljo za predstavitve in "
 "galerije slik."
 
-#: class-ml-slider-lightbox.php:3660
+#: class-ml-slider-lightbox.php:3899
 msgid "Customize the gallery background and overlay appearance."
 msgstr "Prilagodite ozadje galerije in videz prekrivanja."
 
-#: class-ml-slider-lightbox.php:3665
+#: class-ml-slider-lightbox.php:3904
 msgid "Customize navigation icons (close, previous, next arrows) for gallery."
 msgstr ""
 "Prilagodite ikone za navigacijo (zapri, prejšnja, naslednja puščica) za "
 "galerijo."
 
-#: class-ml-slider-lightbox.php:3670
+#: class-ml-slider-lightbox.php:3909
 msgid ""
 "Customize the \"Open in Gallery\" buttons that can be added to slides, "
 "images, galleries, and videos."
@@ -2605,15 +2948,15 @@ msgstr ""
 "Prilagodite gumbe \"Odpri v galeriji\", ki jih lahko dodate na diapozitive, "
 "slike, galerije in videe."
 
-#: class-ml-slider-lightbox.php:3683
+#: class-ml-slider-lightbox.php:3922
 msgid "Text"
 msgstr "Besedilo"
 
-#: class-ml-slider-lightbox.php:3684
+#: class-ml-slider-lightbox.php:3923
 msgid "Text Hover"
 msgstr "Besedilo ob prehodu"
 
-#: class-ml-slider-lightbox.php:3709
+#: class-ml-slider-lightbox.php:3948
 msgid ""
 "Configure navigation and control options that apply to all MetaSlider "
 "galleries."
@@ -2621,15 +2964,15 @@ msgstr ""
 "Konfigurirajte možnosti navigacije in nadzora, ki se uporabljajo za vse "
 "galerije MetaSlider."
 
-#: class-ml-slider-lightbox.php:3714
+#: class-ml-slider-lightbox.php:3953
 msgid "Help search engines understand the images in your galleries."
 msgstr "Pomagajte iskalnikom razumeti slike v vaših galerijah."
 
-#: class-ml-slider-lightbox.php:3725
+#: class-ml-slider-lightbox.php:3964
 msgid "Output SEO structured data for galleries"
 msgstr "Izvozi strukturirane podatke SEO za galerije"
 
-#: class-ml-slider-lightbox.php:3726
+#: class-ml-slider-lightbox.php:3965
 msgid ""
 "Adds Schema.org ImageGallery markup so search engines can index your "
 "gallery images. Turn this off if your SEO plugin already outputs gallery "
@@ -2639,15 +2982,15 @@ msgstr ""
 "vaše slike iz galerije. Izklopite to, če vaš SEO vtičnik že izvozi "
 "strukturirane podatke galerije."
 
-#: class-ml-slider-lightbox.php:3733
+#: class-ml-slider-lightbox.php:3971
 msgid "Hear about new features and security releases for MetaSlider Gallery."
 msgstr "Slišite o novih funkcijah in varnostnih izdajah za MetaSlider Gallery."
 
-#: class-ml-slider-lightbox.php:3745
+#: class-ml-slider-lightbox.php:3984
 msgid "Email me about updates"
 msgstr "Pošljite mi e-pošto o posodobitvah"
 
-#: class-ml-slider-lightbox.php:3747
+#: class-ml-slider-lightbox.php:3985
 msgid ""
 "Occasional emails about new features and security releases. Unsubscribe at "
 "any time."
@@ -2655,19 +2998,15 @@ msgstr ""
 "Občasna e-sporočila o novih funkcijah in varnostnih izdajah. Odjavite se "
 "kadarkoli."
 
-#: class-ml-slider-lightbox.php:3759, fuzzy
-msgid "you@example.com"
-msgstr "you@example.com"
-
-#: class-ml-slider-lightbox.php:3805
+#: class-ml-slider-lightbox.php:4047
 msgid "Please enter a valid email address to receive updates."
 msgstr "Prosimo, vnesite veljaven e-poštni naslov za prejemanje posodobitev."
 
-#: class-ml-slider-lightbox.php:3829
+#: class-ml-slider-lightbox.php:4071
 msgid "You are subscribed. Check your inbox to confirm."
 msgstr "Ste naročeni. Preverite svoj nabiralnik, da potrdite."
 
-#: class-ml-slider-lightbox.php:3840
+#: class-ml-slider-lightbox.php:4081
 msgid ""
 "Your preference was saved, but we could not add your address to the mailing "
 "list. Please check it and save again."
@@ -2675,11 +3014,11 @@ msgstr ""
 "Vaša izbira je bila shranjena, vendar vašega naslova nismo mogli dodati na "
 "seznam prejemnikov. Prosimo, preverite in shranite znova."
 
-#: class-ml-slider-lightbox.php:3854
+#: class-ml-slider-lightbox.php:4096
 msgid "Show thumbnails"
 msgstr "Prikaži sličice"
 
-#: class-ml-slider-lightbox.php:3855
+#: class-ml-slider-lightbox.php:4097
 msgid ""
 "Display thumbnail images at the bottom of the gallery for easy navigation. "
 "This is available for slideshows and image galleries."
@@ -2687,15 +3026,16 @@ msgstr ""
 "Prikazuje sličice slik na dnu galerije za enostavno navigacijo. To je na "
 "voljo za diaprojekcije in galerije slik."
 
-#: class-ml-slider-lightbox.php:3868
+#: class-ml-slider-lightbox.php:4110
+#: class-ml-trigger-control.php:81
 msgid "How visitors open images"
 msgstr "Kako obiskovalci odpirajo slike"
 
-#: class-ml-slider-lightbox.php:3889
+#: class-ml-slider-lightbox.php:4133
 msgid "Show captions"
 msgstr "Prikaži napise"
 
-#: class-ml-slider-lightbox.php:3890
+#: class-ml-slider-lightbox.php:4134
 msgid ""
 "When enabled, display captions in the gallery window. This is available for "
 "slideshows, images, and image galleries."
@@ -2703,17 +3043,17 @@ msgstr ""
 "Ko je omogočeno, prikaže napise v oknu galerije. To je na voljo za "
 "diaprojekcije, slike in galerije slik."
 
-#: class-ml-slider-lightbox.php:3897
+#: class-ml-slider-lightbox.php:4141
 msgid "Advanced lightbox features are available through MetaSlider Gallery Pro."
 msgstr "Napredne funkcije lightboxa so na voljo preko MetaSlider Gallery Pro."
 
-#: class-ml-slider-lightbox.php:3899
+#: class-ml-slider-lightbox.php:4143
 msgid "Get a preview of the advanced features available in MetaSlider Gallery Pro."
 msgstr ""
 "Pridobite predogled naprednih funkcij, ki so na voljo v MetaSlider Gallery "
 "Pro."
 
-#: class-ml-slider-lightbox.php:3902
+#: class-ml-slider-lightbox.php:4146
 msgid ""
 "These advanced LightGallery.js plugins are available in the Pro version "
 "with additional customization options."
@@ -2721,11 +3061,12 @@ msgstr ""
 "Ti napredni dodatki za LightGallery.js so na voljo v Pro različici z "
 "dodatnimi možnostmi prilagoditve."
 
-#: class-ml-slider-lightbox.php:3930 class-ml-slider-lightbox.php:3931
+#: class-ml-slider-lightbox.php:4174
+#: class-ml-slider-lightbox.php:4175
 msgid "specific Pages"
 msgstr "specifične strani"
 
-#: class-ml-slider-lightbox.php:3933
+#: class-ml-slider-lightbox.php:4177
 msgid ""
 "Select pages where gallery should be disabled. Shows up to 100 most recent "
 "pages. Type to search."
@@ -2733,7 +3074,8 @@ msgstr ""
 "Izberite strani, kjer naj bo galerija onemogočena. Prikazuje do 100 "
 "najnovejših strani. Vtipkajte za iskanje."
 
-#: class-ml-slider-lightbox.php:3933 class-ml-slider-lightbox.php:3934
+#: class-ml-slider-lightbox.php:4177
+#: class-ml-slider-lightbox.php:4178
 msgid ""
 "Select pages where gallery should be enabled. Shows up to 100 most recent "
 "pages. Type to search."
@@ -2741,11 +3083,12 @@ msgstr ""
 "Izberite strani, kjer naj bo galerija omogočena. Prikazuje do 100 "
 "najnovejših strani. Vtipkajte za iskanje."
 
-#: class-ml-slider-lightbox.php:3978 class-ml-slider-lightbox.php:3979
+#: class-ml-slider-lightbox.php:4222
+#: class-ml-slider-lightbox.php:4223
 msgid "specific Posts"
 msgstr "specifične objave"
 
-#: class-ml-slider-lightbox.php:3981
+#: class-ml-slider-lightbox.php:4225
 msgid ""
 "Select posts where gallery should be disabled. Shows up to 100 most recent "
 "posts. Type to search."
@@ -2753,7 +3096,8 @@ msgstr ""
 "Izberite objave, kjer naj bo galerija onemogočena. Prikaže do 100 "
 "najnovejših objav. Vnesite za iskanje."
 
-#: class-ml-slider-lightbox.php:3981 class-ml-slider-lightbox.php:3982
+#: class-ml-slider-lightbox.php:4225
+#: class-ml-slider-lightbox.php:4226
 msgid ""
 "Select posts where gallery should be enabled. Shows up to 100 most recent "
 "posts. Type to search."
@@ -2761,46 +3105,45 @@ msgstr ""
 "Izberite objave, kjer naj bo galerija omogočena. Prikaže do 100 najnovejših "
 "objav. Vnesite za iskanje."
 
-#: class-ml-slider-lightbox.php:4009
+#: class-ml-slider-lightbox.php:4253
 msgid "include"
 msgstr "vključi"
 
-#: class-ml-slider-lightbox.php:4009
+#: class-ml-slider-lightbox.php:4253
 msgid "exclude"
 msgstr "izključi"
 
-#: class-ml-slider-lightbox.php:4049
+#: class-ml-slider-lightbox.php:4293
 #, php-format
 msgid "specific %s"
 msgstr "specifičen %s"
 
-#: class-ml-slider-lightbox.php:4050
+#: class-ml-slider-lightbox.php:4294
 #, php-format
 msgid "%s specific %s"
 msgstr "%s specifičen %s"
 
-#: class-ml-slider-lightbox.php:4052 class-ml-slider-lightbox.php:4053
+#: class-ml-slider-lightbox.php:4296
+#: class-ml-slider-lightbox.php:4297
 #, php-format
 msgid "Shows up to 100 most recent %s. Type to search."
 msgstr "Prikaže do 100 najnovejših %s. Vnesite za iskanje."
 
-#: class-ml-slider-lightbox.php:4101 class-ml-slider-lightbox.php:4102
+#: class-ml-slider-lightbox.php:4345
+#: class-ml-slider-lightbox.php:4346
 msgid "specific post types"
 msgstr "specifične vrste objav"
 
-#: class-ml-slider-lightbox.php:4104
+#: class-ml-slider-lightbox.php:4348
 msgid "Select post types where gallery should be disabled entirely."
 msgstr "Izberite vrste objav, kjer naj bo galerija popolnoma onemogočena."
 
-#: class-ml-slider-lightbox.php:4104 class-ml-slider-lightbox.php:4105
+#: class-ml-slider-lightbox.php:4348
+#: class-ml-slider-lightbox.php:4349
 msgid "Select post types where gallery should be enabled entirely."
 msgstr "Izberite vrste objav, kjer naj bo galerija popolnoma omogočena."
 
-#: class-ml-slider-lightbox.php:4139
-msgid "Exclude by CSS selector"
-msgstr "Izključi po CSS selektorju"
-
-#: class-ml-slider-lightbox.php:4142
+#: class-ml-slider-lightbox.php:4386
 msgid ""
 "CSS selectors for elements to exclude from gallery window (one per line). "
 "Examples:<br>.no-lightbox<br>.custom-gallery img<br>#sidebar .widget-area"
@@ -2809,11 +3152,11 @@ msgstr ""
 "(eno na vrstico). Primeri:<br>.no-lightbox<br>.custom-gallery "
 "img<br>#sidebar .widget-area"
 
-#: class-ml-slider-lightbox.php:4165
+#: class-ml-slider-lightbox.php:4409
 msgid "Minimum Image Width"
 msgstr "Minimalna širina slike"
 
-#: class-ml-slider-lightbox.php:4168
+#: class-ml-slider-lightbox.php:4412
 msgid ""
 "Skip images narrower than this width (in pixels). Uses the displayed width, "
 "not the actual image file size. This is helpful for excluding small icons, "
@@ -2823,11 +3166,11 @@ msgstr ""
 "širino, ne dejanske velikosti datoteke slike. To je koristno za izključitev "
 "majhnih ikon, značk in gumbov."
 
-#: class-ml-slider-lightbox.php:4191
+#: class-ml-slider-lightbox.php:4435
 msgid "Minimum Image Height"
 msgstr "Minimalna višina slike"
 
-#: class-ml-slider-lightbox.php:4194
+#: class-ml-slider-lightbox.php:4438
 msgid ""
 "Skip images shorter than this height (in pixels). Uses the displayed "
 "height, not the actual image file size. This is helpful for excluding small "
@@ -2837,7 +3180,8 @@ msgstr ""
 "prikazano višino, ne dejanske velikosti datoteke slike. To je koristno za "
 "izključitev majhnih ikon, značk in gumbov."
 
-#: class-ml-slider-lightbox.php:4210 class-ml-slider-lightbox.php:4367
+#: class-ml-slider-lightbox.php:4454
+#: class-ml-slider-lightbox.php:4611
 msgid ""
 "Enhanced media handling and video playback features for professional "
 "galleries."
@@ -2845,15 +3189,16 @@ msgstr ""
 "Izboljšano upravljanje medijev in funkcije predvajanja videoposnetkov za "
 "profesionalne galerije."
 
-#: class-ml-slider-lightbox.php:4217
+#: class-ml-slider-lightbox.php:4461
 msgid "Advanced features for professional lightbox implementations."
 msgstr "Napredne funkcije za profesionalne implementacije lightboxa."
 
-#: class-ml-slider-lightbox.php:4228 class-ml-slider-lightbox.php:4440
+#: class-ml-slider-lightbox.php:4472
+#: class-ml-slider-lightbox.php:4685
 msgid "Enable Zoom"
 msgstr "Omogoči povečavo"
 
-#: class-ml-slider-lightbox.php:4229
+#: class-ml-slider-lightbox.php:4473
 msgid ""
 "Double-click to zoom, zoom controls, mouse wheel zoom, and zoom-to-fit "
 "options."
@@ -2861,11 +3206,12 @@ msgstr ""
 "Dvakrat kliknite za povečavo, kontrole za povečavo, povečava s kolesom "
 "miške in možnosti za prilagoditev povečave."
 
-#: class-ml-slider-lightbox.php:4239 class-ml-slider-lightbox.php:4447
+#: class-ml-slider-lightbox.php:4483
+#: class-ml-slider-lightbox.php:4692
 msgid "Enable Fullscreen"
 msgstr "Omogoči celozaslonski način"
 
-#: class-ml-slider-lightbox.php:4240
+#: class-ml-slider-lightbox.php:4484
 msgid ""
 "Native HTML5 fullscreen support with keyboard shortcuts (F key) for "
 "immersive viewing."
@@ -2873,11 +3219,12 @@ msgstr ""
 "Nativna podpora za celozaslonski način HTML5 s bližnjicami na tipkovnici "
 "(tipka F) za potopno gledanje."
 
-#: class-ml-slider-lightbox.php:4250 class-ml-slider-lightbox.php:4454
+#: class-ml-slider-lightbox.php:4494
+#: class-ml-slider-lightbox.php:4699
 msgid "Enable Rotate"
 msgstr "Omogoči vrtenje"
 
-#: class-ml-slider-lightbox.php:4251
+#: class-ml-slider-lightbox.php:4495
 msgid ""
 "Rotate images clockwise/anticlockwise, flip horizontal/vertical with "
 "toolbar controls."
@@ -2885,11 +3232,11 @@ msgstr ""
 "Zavrtite slike v smeri urinega kazalca/obratno, obrnite "
 "horizontalno/vertikalno s kontrolami na orodni vrstici."
 
-#: class-ml-slider-lightbox.php:4261
+#: class-ml-slider-lightbox.php:4505
 msgid "Enable Video"
 msgstr "Omogoči video"
 
-#: class-ml-slider-lightbox.php:4262
+#: class-ml-slider-lightbox.php:4506
 msgid ""
 "Enhanced video support for YouTube, Vimeo, HTML5 videos with autoplay and "
 "quality controls."
@@ -2897,12 +3244,13 @@ msgstr ""
 "Izboljšana podpora za video za YouTube, Vimeo, HTML5 videe z samodejnim "
 "predvajanjem in kontrolami kakovosti."
 
-#: class-ml-slider-lightbox.php:4272 class-ml-slider-lightbox.php:4489
-#: class-ml-slider-lightbox.php:4644
+#: class-ml-slider-lightbox.php:4516
+#: class-ml-slider-lightbox.php:4734
+#: class-ml-slider-lightbox.php:4889
 msgid "Enable Unique Image URLs"
 msgstr "Omogoči edinstvene URL slike"
 
-#: class-ml-slider-lightbox.php:4273
+#: class-ml-slider-lightbox.php:4517
 msgid ""
 "Unique URLs for each gallery image with browser back/forward navigation "
 "support."
@@ -2910,19 +3258,21 @@ msgstr ""
 "Edinstveni URL-ji za vsako sliko v galeriji s podporo za navigacijo "
 "nazaj/premik naprej v brskalniku."
 
-#: class-ml-slider-lightbox.php:4283 class-ml-slider-lightbox.php:4496
+#: class-ml-slider-lightbox.php:4527
+#: class-ml-slider-lightbox.php:4741
 msgid "Enable Autoplay"
 msgstr "Omogoči samodejno predvajanje"
 
-#: class-ml-slider-lightbox.php:4284
-msgid "Automatically advance through images in the gallery."
-msgstr "Samodejno napredujte skozi slike v galeriji."
+#: class-ml-slider-lightbox.php:4528
+msgid "Automatically advance through media in the gallery."
+msgstr "Samodejno napredovanje skozi medije v galeriji."
 
-#: class-ml-slider-lightbox.php:4294 class-ml-slider-lightbox.php:4468
+#: class-ml-slider-lightbox.php:4538
+#: class-ml-slider-lightbox.php:4713
 msgid "Enable Share"
 msgstr "Omogoči deljenje"
 
-#: class-ml-slider-lightbox.php:4295
+#: class-ml-slider-lightbox.php:4539
 msgid ""
 "Social media sharing buttons for Facebook, Twitter, Pinterest, and direct "
 "URL sharing."
@@ -2930,15 +3280,17 @@ msgstr ""
 "Gumbi za deljenje na družbenih omrežjih za Facebook, Twitter, Pinterest in "
 "neposredno deljenje URL-jev."
 
-#: class-ml-slider-lightbox.php:4305 class-ml-slider-lightbox.php:4475
+#: class-ml-slider-lightbox.php:4549
+#: class-ml-slider-lightbox.php:4720
 msgid "Enable Pager"
 msgstr "Omogoči pager"
 
-#: class-ml-slider-lightbox.php:4306
+#: class-ml-slider-lightbox.php:4550
 msgid "Minimal pagination dots for clean navigation without thumbnail previews."
 msgstr "Minimalne pike za paginacijo za čisto navigacijo brez predogledov sličic."
 
-#: class-ml-slider-lightbox.php:4362 class-ml-slider-lightbox.php:4436
+#: class-ml-slider-lightbox.php:4606
+#: class-ml-slider-lightbox.php:4681
 msgid ""
 "Professional zoom and image interaction controls for enhanced user "
 "experience."
@@ -2946,21 +3298,24 @@ msgstr ""
 "Profesionalne kontrole za povečavo in interakcijo s slikami za izboljšano "
 "uporabniško izkušnjo."
 
-#: class-ml-slider-lightbox.php:4372 class-ml-slider-lightbox.php:4464
+#: class-ml-slider-lightbox.php:4616
+#: class-ml-slider-lightbox.php:4709
 msgid "Social sharing and navigation enhancements to increase engagement."
 msgstr "Izboljšave za družbeno deljenje in navigacijo za povečanje angažiranosti."
 
-#: class-ml-slider-lightbox.php:4377 class-ml-slider-lightbox.php:4485
+#: class-ml-slider-lightbox.php:4621
+#: class-ml-slider-lightbox.php:4730
 msgid "Advanced functionality including URL management and automation features."
 msgstr ""
 "Napredne funkcionalnosti, vključno z upravljanjem URL-jev in "
 "avtomatizacijskimi funkcijami."
 
-#: class-ml-slider-lightbox.php:4389
+#: class-ml-slider-lightbox.php:4633
 msgid "This feature is available in MetaSlider Gallery Pro"
 msgstr "Ta funkcija je na voljo v MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:4441 class-ml-slider-lightbox.php:4613
+#: class-ml-slider-lightbox.php:4686
+#: class-ml-slider-lightbox.php:4858
 msgid ""
 "Allow users to zoom in and out with double-click, mouse wheel, and zoom "
 "controls."
@@ -2968,45 +3323,48 @@ msgstr ""
 "Dovolite uporabnikom, da povečajo in zmanjšajo s dvakratnim klikom, kolesom "
 "miške in kontrolami za povečavo."
 
-#: class-ml-slider-lightbox.php:4443
+#: class-ml-slider-lightbox.php:4688
 msgid "Zoom controls are available in MetaSlider Gallery Pro"
 msgstr "Kontrole za zoom so na voljo v MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:4448
+#: class-ml-slider-lightbox.php:4693
 msgid "Native HTML5 fullscreen mode for immersive image viewing."
 msgstr "Prvotna HTML5 način celozaslonsko za poglobljeno ogledovanje slik."
 
-#: class-ml-slider-lightbox.php:4450
+#: class-ml-slider-lightbox.php:4695
 msgid "Fullscreen mode is available in MetaSlider Gallery Pro"
 msgstr "Način celozaslonsko je na voljo v MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:4455 class-ml-slider-lightbox.php:4629
+#: class-ml-slider-lightbox.php:4700
+#: class-ml-slider-lightbox.php:4874
 msgid "Rotate images clockwise/anticlockwise and flip horizontal/vertical."
 msgstr ""
 "Zavrtite slike v smeri urinega kazalca/proti smeri urinega kazalca in "
 "obrnite horizontalno/vertikalno."
 
-#: class-ml-slider-lightbox.php:4457
+#: class-ml-slider-lightbox.php:4702
 msgid "Image rotation is available in MetaSlider Gallery Pro"
 msgstr "Rotacija slik je na voljo v MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:4469
+#: class-ml-slider-lightbox.php:4714
 msgid "Built-in social media sharing for Facebook, Twitter, and Pinterest."
 msgstr "Vgrajeno deljenje na družbenih omrežjih za Facebook, Twitter in Pinterest."
 
-#: class-ml-slider-lightbox.php:4471
+#: class-ml-slider-lightbox.php:4716
 msgid "Social sharing is available in MetaSlider Gallery Pro"
 msgstr "Družbeno deljenje je na voljo v MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:4476 class-ml-slider-lightbox.php:4661
+#: class-ml-slider-lightbox.php:4721
+#: class-ml-slider-lightbox.php:4906
 msgid "Minimal pagination dots instead of thumbnails for a cleaner interface."
 msgstr "Minimalne pike za paginacijo namesto sličic za čistejši vmesnik."
 
-#: class-ml-slider-lightbox.php:4478
+#: class-ml-slider-lightbox.php:4723
 msgid "Pager pagination is available in MetaSlider Gallery Pro"
 msgstr "Paginacija pager je na voljo v MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:4490 class-ml-slider-lightbox.php:4645
+#: class-ml-slider-lightbox.php:4735
+#: class-ml-slider-lightbox.php:4890
 msgid ""
 "Generate unique URLs for each gallery image with browser back/forward "
 "navigation."
@@ -3014,83 +3372,86 @@ msgstr ""
 "Ustvarite edinstvene URL-je za vsako sliko v galeriji z navigacijo "
 "nazaj/predaj v brskalniku."
 
-#: class-ml-slider-lightbox.php:4492
+#: class-ml-slider-lightbox.php:4737
 msgid "Unique Image URLs are available in MetaSlider Gallery Pro"
 msgstr "Edinstveni URL-ji slik so na voljo v MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:4497 class-ml-slider-lightbox.php:4653
+#: class-ml-slider-lightbox.php:4742
+#: class-ml-slider-lightbox.php:4898
 msgid "Automatic slideshow with timing controls and progress bar."
 msgstr "Samodejni diapozitiv z nadzornimi elementi za čas in napredovanje."
 
-#: class-ml-slider-lightbox.php:4499
+#: class-ml-slider-lightbox.php:4744
 msgid "Autoplay is available in MetaSlider Gallery Pro"
 msgstr "Samodejno predvajanje je na voljo v MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:4503
+#: class-ml-slider-lightbox.php:4748
 msgid "Enable Image Protection"
 msgstr "Omogoči zaščito slik"
 
-#: class-ml-slider-lightbox.php:4506
+#: class-ml-slider-lightbox.php:4751
 msgid "Image protection is available in MetaSlider Gallery Pro"
 msgstr "Zaščita slik je na voljo v MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:4523
+#: class-ml-slider-lightbox.php:4768
 msgid "Features"
 msgstr "Značilnosti"
 
-#: class-ml-slider-lightbox.php:4524
+#: class-ml-slider-lightbox.php:4769
 msgid "Free"
 msgstr "Brezplačno"
 
-#: class-ml-slider-lightbox.php:4525, fuzzy
+#: class-ml-slider-lightbox.php:4770, fuzzy
 msgid "Pro"
 msgstr "Pro"
 
-#: class-ml-slider-lightbox.php:4531 class-ml-slider-lightbox.php:4726
+#: class-ml-slider-lightbox.php:4776
+#: class-ml-slider-lightbox.php:4971
 msgid "Installed"
 msgstr "Nameščeno"
 
-#: class-ml-slider-lightbox.php:4534 class-ml-slider-lightbox.php:4729
+#: class-ml-slider-lightbox.php:4779
+#: class-ml-slider-lightbox.php:4974
 msgid "Upgrade now"
 msgstr "Nadgradite zdaj"
 
-#: class-ml-slider-lightbox.php:4540
+#: class-ml-slider-lightbox.php:4785
 msgid "Automatic lightbox for images"
 msgstr "Samodejna svetlobna škatla za slike"
 
-#: class-ml-slider-lightbox.php:4541
+#: class-ml-slider-lightbox.php:4786
 msgid "Automatically enable lightbox for all images on your site."
 msgstr "Samodejno omogočite svetlobno škatlo za vse slike na vaši strani."
 
-#: class-ml-slider-lightbox.php:4548
+#: class-ml-slider-lightbox.php:4793
 msgid "MetaSlider integration"
 msgstr "Integracija MetaSlider"
 
-#: class-ml-slider-lightbox.php:4549
+#: class-ml-slider-lightbox.php:4794
 msgid "Seamless integration with MetaSlider slideshows."
 msgstr "Brezšivna integracija s predvajanji MetaSlider."
 
-#: class-ml-slider-lightbox.php:4556
+#: class-ml-slider-lightbox.php:4801
 msgid "WordPress gallery support"
 msgstr "Podpora za WordPress galerije"
 
-#: class-ml-slider-lightbox.php:4557
+#: class-ml-slider-lightbox.php:4802
 msgid "Support for WordPress native galleries and blocks."
 msgstr "Podpora za domače galerije in bloke WordPress."
 
-#: class-ml-slider-lightbox.php:4564
+#: class-ml-slider-lightbox.php:4809
 msgid "Appearance customization"
 msgstr "Prilagoditev videza"
 
-#: class-ml-slider-lightbox.php:4565
+#: class-ml-slider-lightbox.php:4810
 msgid "Customize colors, opacity, and button styles."
 msgstr "Prilagodite barve, prosojnost in stile gumbov."
 
-#: class-ml-slider-lightbox.php:4572
+#: class-ml-slider-lightbox.php:4817
 msgid "Gallery builder &amp; layouts"
 msgstr "Graditelj galerij &amp; postavitve"
 
-#: class-ml-slider-lightbox.php:4573
+#: class-ml-slider-lightbox.php:4818
 msgid ""
 "Build galleries with Grid, Masonry, Justified, Carousel, and Showcase "
 "layouts."
@@ -3098,11 +3459,11 @@ msgstr ""
 "Ustvarite galerije s postavitvami Grid, Masonry, Justified, Carousel in "
 "Showcase."
 
-#: class-ml-slider-lightbox.php:4580
+#: class-ml-slider-lightbox.php:4825
 msgid "Responsive columns"
 msgstr "Odgovorni stolpci"
 
-#: class-ml-slider-lightbox.php:4581
+#: class-ml-slider-lightbox.php:4826
 msgid ""
 "Set the number of columns for desktop, laptop, tablet and mobile, with "
 "adjustable spacing."
@@ -3110,19 +3471,19 @@ msgstr ""
 "Nastavite število stolpcev za namizje, prenosne računalnike, tablice in "
 "mobilne naprave z nastavljivimi razmiki."
 
-#: class-ml-slider-lightbox.php:4588
+#: class-ml-slider-lightbox.php:4833
 msgid "Image captions"
 msgstr "Podnapisi slik"
 
-#: class-ml-slider-lightbox.php:4589
+#: class-ml-slider-lightbox.php:4834
 msgid "Show image captions in the gallery grid and the gallery window."
 msgstr "Prikažite podnapise slik v mreži galerije in oknu galerije."
 
-#: class-ml-slider-lightbox.php:4596
+#: class-ml-slider-lightbox.php:4841
 msgid "Video galleries"
 msgstr "Video galerije"
 
-#: class-ml-slider-lightbox.php:4597
+#: class-ml-slider-lightbox.php:4842
 msgid ""
 "Add uploaded videos and Livid.com links alongside images, with poster "
 "images and playback controls."
@@ -3130,35 +3491,35 @@ msgstr ""
 "Dodajte naložene videoposnetke in povezave Livid.com ob slikah, skupaj s "
 "poster slikami in kontrolami predvajanja."
 
-#: class-ml-slider-lightbox.php:4604
+#: class-ml-slider-lightbox.php:4849
 msgid "Thumbnail navigation"
 msgstr "Navigacija s sličicami"
 
-#: class-ml-slider-lightbox.php:4605
-msgid "Display a strip of thumbnails for quick navigation between images."
-msgstr "Prikažite trak s sličicami za hitro navigacijo med slikami."
+#: class-ml-slider-lightbox.php:4850
+msgid "Display a strip of thumbnails for quick navigation between media items."
+msgstr "Prikaži trak s sličicami za hitro navigacijo med medijskimi elementi."
 
-#: class-ml-slider-lightbox.php:4612
+#: class-ml-slider-lightbox.php:4857
 msgid "Zoom controls"
 msgstr "Nadzor zooma"
 
-#: class-ml-slider-lightbox.php:4620
+#: class-ml-slider-lightbox.php:4865
 msgid "Fullscreen mode"
 msgstr "Način celozaslonske slike"
 
-#: class-ml-slider-lightbox.php:4621
+#: class-ml-slider-lightbox.php:4866
 msgid "Native HTML5 fullscreen for immersive image viewing."
 msgstr "Domači HTML5 celozaslonski način za potopno ogledovanje slik."
 
-#: class-ml-slider-lightbox.php:4628
+#: class-ml-slider-lightbox.php:4873
 msgid "Rotate and flip images"
 msgstr "Zavrtite in obrnite slike"
 
-#: class-ml-slider-lightbox.php:4636
+#: class-ml-slider-lightbox.php:4881
 msgid "Social media sharing"
 msgstr "Deljenje na družbenih omrežjih"
 
-#: class-ml-slider-lightbox.php:4637
+#: class-ml-slider-lightbox.php:4882
 msgid ""
 "Built-in sharing for Facebook, Twitter / X, Pinterest, LinkedIn, email, or "
 "a copied link."
@@ -3166,27 +3527,23 @@ msgstr ""
 "Vgrajeno deljenje za Facebook, Twitter / X, Pinterest, LinkedIn, e-pošto "
 "ali kopirano povezavo."
 
-#: class-ml-slider-lightbox.php:4652
+#: class-ml-slider-lightbox.php:4897
 msgid "Autoplay slideshow"
 msgstr "Samodejno predvajanje diaprojekcije"
 
-#: class-ml-slider-lightbox.php:4660
+#: class-ml-slider-lightbox.php:4905
 msgid "Pager navigation"
 msgstr "Navigacija po straneh"
 
-#: class-ml-slider-lightbox.php:4668
+#: class-ml-slider-lightbox.php:4913
 msgid "Before &amp; After layout"
 msgstr "Postavitev Pred &amp; Po"
 
-#: class-ml-slider-lightbox.php:4669
-msgid ""
-"Compare two images with a divider visitors drag, side by side or top and "
-"bottom."
-msgstr ""
-"Primerjajte dve sliki z razdelilnikom, ki ga obiskovalci povlečejo, ena ob "
-"drugi ali zgoraj in spodaj."
+#: class-ml-slider-lightbox.php:4914
+msgid "Drag a divider to compare two images, side by side or top and bottom."
+msgstr "Povleci delilec za primerjavo dveh slik, ena ob drugi ali zgoraj in spodaj."
 
-#: class-ml-slider-lightbox.php:4677
+#: class-ml-slider-lightbox.php:4922
 msgid ""
 "Let visitors heart images, with the count shared across every gallery using "
 "that image."
@@ -3194,33 +3551,33 @@ msgstr ""
 "Dovolite obiskovalcem, da označijo slike, s številom, ki se deli po vseh "
 "galerijah, ki uporabljajo to sliko."
 
-#: class-ml-slider-lightbox.php:4684
+#: class-ml-slider-lightbox.php:4929
 msgid "Download sizes"
 msgstr "Velikosti prenosa"
 
-#: class-ml-slider-lightbox.php:4685
+#: class-ml-slider-lightbox.php:4930
 msgid "Offer visitors a choice of image sizes to download."
 msgstr "Obiskovalcem ponudite izbiro velikosti slik za prenos."
 
-#: class-ml-slider-lightbox.php:4692
+#: class-ml-slider-lightbox.php:4937
 msgid "Photo metadata"
 msgstr "Metapodatki fotografij"
 
-#: class-ml-slider-lightbox.php:4693
+#: class-ml-slider-lightbox.php:4938
 msgid "Show the camera settings a photo was taken with beneath its caption."
 msgstr ""
 "Prikažite nastavitve kamere, s katero je bila fotografija posneta, pod "
 "njenim opisom."
 
-#: class-ml-slider-lightbox.php:4700
+#: class-ml-slider-lightbox.php:4945
 msgid "Image protection"
 msgstr "Zaščita slik"
 
-#: class-ml-slider-lightbox.php:4708
+#: class-ml-slider-lightbox.php:4953
 msgid "Watermarking"
 msgstr "Označevanje z vodnim žigom"
 
-#: class-ml-slider-lightbox.php:4709
+#: class-ml-slider-lightbox.php:4954
 msgid ""
 "Overlay your logo on lightbox images, with position, size and opacity "
 "controls."
@@ -3228,25 +3585,25 @@ msgstr ""
 "Prekrivajte svoje logotip na slikah v svetlobni škatli, z nadzorom "
 "položaja, velikosti in prosojnosti."
 
-#: class-ml-slider-lightbox.php:4716
+#: class-ml-slider-lightbox.php:4961
 msgid "Premium support"
 msgstr "Premium podpora"
 
-#: class-ml-slider-lightbox.php:4717
+#: class-ml-slider-lightbox.php:4962
 msgid "Have your specific queries addressed directly by our experts."
 msgstr "Vaša specifična vprašanja naj obravnavajo naši strokovnjaki neposredno."
 
-#: class-ml-slider-lightbox.php:6504
+#: class-ml-slider-lightbox.php:6759
 msgid "Configure how the lightbox interacts with WordPress built-in features."
 msgstr ""
 "Konfigurirajte, kako se lightbox interagira z vgrajenimi funkcijami "
 "WordPress."
 
-#: class-ml-slider-lightbox.php:6519
+#: class-ml-slider-lightbox.php:6774
 msgid "Override WordPress \"Enlarge on Click\" Setting"
 msgstr "Prekliči nastavitev \"Povečaj ob klikovanju\" WordPress"
 
-#: class-ml-slider-lightbox.php:6520
+#: class-ml-slider-lightbox.php:6775
 msgid ""
 "When enabled, disables WordPress built-in gallery window and uses "
 "MetaSlider Gallery for images set to \"Enlarge on Click\". When disabled, "
@@ -3257,11 +3614,11 @@ msgstr ""
 "je onemogočeno, spoštuje nastavitev WordPress in preskoči slike, "
 "nastavljene na \"Povečaj ob klikovanju\"."
 
-#: class-ml-slider-lightbox.php:6536
+#: class-ml-slider-lightbox.php:6791
 msgid "Override \"Link to Image File\" Setting"
 msgstr "Prekliči nastavitev \"Povezava do slikovne datoteke\""
 
-#: class-ml-slider-lightbox.php:6537
+#: class-ml-slider-lightbox.php:6792
 msgid ""
 "When enabled, uses MetaSlider Gallery for images linked to their full-size "
 "image file (commonly set via \"Link to Image File\" in the block editor). "
@@ -3272,11 +3629,11 @@ msgstr ""
 "slikovne datoteke\" v urejevalniku blokov). Ko je onemogočeno, spoštuje "
 "izvorno obnašanje povezave."
 
-#: class-ml-slider-lightbox.php:6568
+#: class-ml-slider-lightbox.php:6823
 msgid "Exclude Post Types from Manual Processing"
 msgstr "Izključi vrste objav iz ročnega obdelovanja"
 
-#: class-ml-slider-lightbox.php:6571
+#: class-ml-slider-lightbox.php:6826
 msgid ""
 "Select post types where Manual options should NOT work. For example, select "
 "\"Products (product)\" to disable the gallery on WooCommerce product pages "
@@ -3286,11 +3643,11 @@ msgstr ""
 "izberite \"Izdelki (product)\" za onemogočanje galerije na straneh izdelkov "
 "WooCommerce, medtem ko jo obdržite aktivno drugje."
 
-#: class-ml-slider-lightbox.php:6595
+#: class-ml-slider-lightbox.php:6850
 msgid "How to use: WordPress \"Enlarge on Click\""
 msgstr "Kako uporabiti: WordPress \"Povečaj ob klikovanju\""
 
-#: class-ml-slider-lightbox.php:6597
+#: class-ml-slider-lightbox.php:6852
 msgid ""
 "WordPress has a built-in \"Enlarge on Click\" feature for images. Here's "
 "how to enable it:"
@@ -3298,57 +3655,59 @@ msgstr ""
 "WordPress ima vgrajeno funkcijo \"Povečaj ob klikovanju\" za slike. Tukaj "
 "je, kako jo omogočiti:"
 
-#: class-ml-slider-lightbox.php:6599 class-ml-slider-lightbox.php:6612
+#: class-ml-slider-lightbox.php:6854
+#: class-ml-slider-lightbox.php:6867
 msgid "Select an image in the block editor."
 msgstr "Izberite sliko v urejevalniku blokov."
 
-#: class-ml-slider-lightbox.php:6600 class-ml-slider-lightbox.php:6613
+#: class-ml-slider-lightbox.php:6855
+#: class-ml-slider-lightbox.php:6868
 msgid "In the block toolbar, click on the Link icon."
 msgstr "V orodni vrstici bloka kliknite na ikono povezave."
 
-#: class-ml-slider-lightbox.php:6601
+#: class-ml-slider-lightbox.php:6856
 msgid "Select \"Enlarge on click\"."
 msgstr "Izberite \"Povečaj ob klikovanju\"."
 
-#: class-ml-slider-lightbox.php:6607
+#: class-ml-slider-lightbox.php:6862
 msgid "How to use: \"Link to Image File\""
 msgstr "Kako uporabiti: \"Povezava do slikovne datoteke\""
 
-#: class-ml-slider-lightbox.php:6609
+#: class-ml-slider-lightbox.php:6864
 msgid "You can link images directly to their full-size media file. Here's how:"
 msgstr ""
 "Slike lahko neposredno povežete na njihovo datoteko v polni velikosti. "
 "Tukaj je, kako:"
 
-#: class-ml-slider-lightbox.php:6610
+#: class-ml-slider-lightbox.php:6865
 msgid "For the Block Editor:"
 msgstr "Za urejevalnik blokov:"
 
-#: class-ml-slider-lightbox.php:6614
+#: class-ml-slider-lightbox.php:6869
 msgid "Choose \"Link to image file\"."
 msgstr "Izberite \"Povezava do slikovne datoteke\"."
 
-#: class-ml-slider-lightbox.php:6616
+#: class-ml-slider-lightbox.php:6871
 msgid "For the Classic Editor:"
 msgstr "Za klasičnega urednika:"
 
-#: class-ml-slider-lightbox.php:6618
+#: class-ml-slider-lightbox.php:6873
 msgid "Select an image."
 msgstr "Izberite sliko."
 
-#: class-ml-slider-lightbox.php:6619
+#: class-ml-slider-lightbox.php:6874
 msgid "In the image toolbar, click on the Edit icon."
 msgstr "V orodni vrstici za slike kliknite na ikono za urejanje."
 
-#: class-ml-slider-lightbox.php:6620
+#: class-ml-slider-lightbox.php:6875
 msgid "Choose \"Media File\" on the \"Link To\" dropdown."
 msgstr "Izberite \"Datoteka medija\" v spustnem meniju \"Povezava na\"."
 
-#: class-ml-slider-lightbox.php:6626
+#: class-ml-slider-lightbox.php:6881
 msgid "How to use: CSS Class Method (Advanced)"
 msgstr "Kako uporabiti: metoda CSS razred (napredno)"
 
-#: class-ml-slider-lightbox.php:6628
+#: class-ml-slider-lightbox.php:6883
 msgid ""
 "For developers: Add the <code>ml-lightbox-enabled</code> class to enable "
 "MetaSlider Gallery on any element containing images."
@@ -3356,32 +3715,72 @@ msgstr ""
 "Za razvijalce: dodajte <code>ml-lightbox-enabled</code> razred, da "
 "omogočite MetaSlider galerijo na katerem koli elementu, ki vsebuje slike."
 
-#: class-ml-slider-lightbox.php:6629
+#: class-ml-slider-lightbox.php:6884
 msgid "Method 1: Block Editor Additional CSS Classes"
 msgstr "Metoda 1: Dodatni CSS razredi za blok urednik"
 
-#: class-ml-slider-lightbox.php:6631
+#: class-ml-slider-lightbox.php:6886
 msgid "Select an image or gallery block."
 msgstr "Izberite sliko ali blok galerije."
 
-#: class-ml-slider-lightbox.php:6632
+#: class-ml-slider-lightbox.php:6887
 msgid "In the block settings sidebar, scroll to \"Advanced\"."
 msgstr "V stranski vrstici nastavitev bloka pomaknite do \"Napredno\"."
 
-#: class-ml-slider-lightbox.php:6633
+#: class-ml-slider-lightbox.php:6888
 msgid "Add <code>ml-lightbox-enabled</code> to \"Additional CSS class(es)\"."
 msgstr "Dodajte <code>ml-lightbox-enabled</code> v \"Dodatni CSS razred(e)\"."
 
-#: class-ml-slider-lightbox.php:6635
+#: class-ml-slider-lightbox.php:6890
 msgid "Method 2: HTML/Code"
 msgstr "Metoda 2: HTML/koda"
 
-#: class-ml-slider-lightbox.php:6636
+#: class-ml-slider-lightbox.php:6891
 msgid "For custom HTML or theme developers, add the class directly:"
 msgstr "Za razvijalce po meri HTML ali teme, razred dodajte neposredno:"
 
-#: class-ml-slider-lightbox.php:1314
+#: blocks/ml-gallery/build/index.js:1
+#: blocks/ml-gallery/src/preview.js:38
+msgid "Loading gallery preview…"
+msgstr "Nalagam predogled galerije…"
+
+#: blocks/ml-gallery/build/index.js:1
+#: blocks/ml-gallery/src/edit.js:36
+msgid "Select a gallery to display"
+msgstr "Izberi galerijo za prikaz"
+
+#: blocks/ml-gallery/build/index.js:1
+#: blocks/ml-gallery/src/edit.js:55
+msgid "Change Gallery"
+msgstr "Spremeni galerijo"
+
+#: blocks/ml-gallery/build/index.js:1
+#: blocks/ml-gallery/src/edit.js:61
+msgid "Gallery Settings"
+msgstr "Nastavitve galerije"
+
+#: blocks/ml-gallery/build/index.js:1
+#: blocks/ml-gallery/src/edit.js:77
+msgid "Full Width"
+msgstr "Polna širina"
+
+#: blocks/ml-gallery/build/index.js:1
+#: blocks/ml-gallery/src/edit.js:78
+msgid "Stretch the gallery to the full viewport width."
+msgstr "Razširi galerijo na polno širino pogleda."
+
+#: class-ml-slider-lightbox.php:1513
 #, php-format
 msgctxt "Name of a plugin"
 msgid "All slides will open in a gallery, using %s"
 msgstr "Vse diapozitive se bodo odprle v galeriji, z uporabo %s"
+
+#: blocks/ml-gallery/block.json, fuzzy
+msgctxt "block title"
+msgid "MetaSlider Gallery"
+msgstr "MetaSlider Gallery"
+
+#: blocks/ml-gallery/block.json
+msgctxt "block description"
+msgid "Display a MetaSlider Gallery."
+msgstr "Prikaži galerijo MetaSlider."

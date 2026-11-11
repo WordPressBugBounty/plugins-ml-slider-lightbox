@@ -61,47 +61,142 @@
             /^(https?:|mailto:|tel:)/i.test(value);
     }
 
-    function sanitizeCaptionHtml(html) {
-        var allowedTags = {
-            a: ['href', 'title', 'target', 'rel'],
-            b: [],
-            br: [],
-            em: [],
-            i: [],
-            p: [],
-            span: [],
-            strong: []
-        };
-        var $root = $('<div>').html(html || '');
+    // Caption tags kept in the lightbox, with the attributes each may keep.
+    var CAPTION_ALLOWED_TAGS = {
+        a: ['href', 'title', 'target', 'rel'],
+        b: [],
+        br: [],
+        em: [],
+        i: [],
+        p: [],
+        span: [],
+        strong: []
+    };
 
-        $root.find('*').each(function() {
-            var element = this;
-            var tag = element.nodeName.toLowerCase();
+    // Removed together with their content. 'template' must stay: its content
+    // lives in a separate fragment that the walk below never visits.
+    var CAPTION_DROPPED_TAGS = {
+        script: true, style: true, template: true, noscript: true,
+        iframe: true, object: true, embed: true, textarea: true, title: true
+    };
 
-            if (!Object.prototype.hasOwnProperty.call(allowedTags, tag)) {
-                $(element).replaceWith(document.createTextNode($(element).text()));
-                return;
-            }
+    // Unwrapped tags that start a new line, so "<div>A</div><div>B</div>" reads "A<br>B".
+    var CAPTION_BLOCK_TAGS = {
+        address: true, article: true, aside: true, blockquote: true, dd: true, div: true,
+        dl: true, dt: true, figcaption: true, figure: true, footer: true, h1: true,
+        h2: true, h3: true, h4: true, h5: true, h6: true, header: true, hr: true,
+        li: true, main: true, nav: true, ol: true, pre: true, section: true,
+        table: true, td: true, th: true, tr: true, ul: true
+    };
 
-            $.each($.makeArray(element.attributes), function(index, attribute) {
-                var name = attribute.name.toLowerCase();
+    var HTML_NAMESPACE = 'http://www.w3.org/1999/xhtml';
 
-                if (allowedTags[tag].indexOf(name) === -1) {
-                    element.removeAttribute(attribute.name);
-                    return;
-                }
+    /**
+     * Whether a caption node is visible content (text or an element other than <br>).
+     *
+     * @since 2.39.0
+     */
+    function isCaptionContent(node) {
+        return node.nodeType === 1
+            ? node.nodeName.toLowerCase() !== 'br'
+            : node.nodeType === 3 && /\S/.test(node.nodeValue);
+    }
 
-                if ('href' === name && !isSafeCaptionUrl(attribute.value)) {
-                    element.removeAttribute(attribute.name);
-                }
-            });
+    /**
+     * Remove attributes a caption tag may not keep, and unsafe link targets.
+     *
+     * @since 2.39.0
+     */
+    function cleanCaptionAttributes(element, tag) {
+        $.each($.makeArray(element.attributes), function(index, attribute) {
+            var name = attribute.name.toLowerCase();
 
-            if ('a' === tag && '_blank' === (element.getAttribute('target') || '').toLowerCase()) {
-                element.setAttribute('rel', 'noopener noreferrer');
+            if (CAPTION_ALLOWED_TAGS[tag].indexOf(name) === -1 ||
+                ('href' === name && !isSafeCaptionUrl(attribute.value))) {
+                element.removeAttribute(attribute.name);
             }
         });
 
-        return $.trim($root.html());
+        if ('a' === tag && '_blank' === (element.getAttribute('target') || '').toLowerCase()) {
+            element.setAttribute('rel', 'noopener noreferrer');
+        }
+    }
+
+    /**
+     * Sanitise the children of a caption node in place.
+     *
+     * @since 2.39.0
+     */
+    function sanitizeCaptionChildren(parent) {
+        var lineHasContent = false;
+        var breakPending = false;
+
+        $.each($.makeArray(parent.childNodes), function(index, node) {
+            var doc = parent.ownerDocument;
+            var tag = node.nodeType === 1 ? node.nodeName.toLowerCase() : '';
+            var isBlock = false;
+            var nodes = [node];
+
+            // Comments, foreign content (svg, math) and dropped tags go entirely.
+            if ((node.nodeType !== 1 && node.nodeType !== 3) ||
+                (tag && (node.namespaceURI !== HTML_NAMESPACE || CAPTION_DROPPED_TAGS[tag]))) {
+                parent.removeChild(node);
+                return;
+            }
+
+            if (tag) {
+                sanitizeCaptionChildren(node);
+
+                if (Object.prototype.hasOwnProperty.call(CAPTION_ALLOWED_TAGS, tag)) {
+                    cleanCaptionAttributes(node, tag);
+                } else {
+                    isBlock = !!CAPTION_BLOCK_TAGS[tag];
+                    nodes = $.makeArray(node.childNodes);
+                    if (isBlock && lineHasContent) {
+                        parent.insertBefore(doc.createElement('br'), node);
+                        lineHasContent = false;
+                    }
+                    $.each(nodes, function(i, child) {
+                        parent.insertBefore(child, node);
+                    });
+                    parent.removeChild(node);
+                }
+            }
+
+            if ('br' === tag) {
+                lineHasContent = false;
+                breakPending = false;
+                return;
+            }
+
+            $.each(nodes, function(i, child) {
+                if (child.nodeName.toLowerCase() === 'br') {
+                    lineHasContent = false;
+                    breakPending = false;
+                } else if (isCaptionContent(child)) {
+                    if (breakPending) {
+                        parent.insertBefore(doc.createElement('br'), child);
+                        breakPending = false;
+                    }
+                    lineHasContent = true;
+                }
+            });
+
+            if (isBlock) {
+                breakPending = lineHasContent;
+                lineHasContent = false;
+            }
+        });
+    }
+
+    function sanitizeCaptionHtml(html) {
+        // Parse in a detached document so nothing loads or runs (e.g. <img onerror>).
+        var root = document.implementation.createHTMLDocument('').createElement('div');
+
+        root.innerHTML = html || '';
+        sanitizeCaptionChildren(root);
+
+        return $.trim(root.innerHTML);
     }
 
     function getButtonText(sliderId) {
@@ -169,45 +264,267 @@
                 .appendTo('body');
         }
 
+        // Must run before any lightGallery() call so every instance is enhanced.
+        // lightGallery's events are non-bubbling CustomEvents, so the a11y wiring
+        // binds per instance rather than on document.
+        installLightGalleryA11y();
+
         initLightboxes();
         removeConflictingAttributes();
         ensureAccessibleNames();
-
-        $(document).on('lgAfterOpen.lg', function(event) {
-            var $lgContainer = $(event.target).find('.lg-container');
-
-            if ($lgContainer.length > 0) {
-                var totalItems = $(event.target).find('[data-lg-item-id]').length;
-                var ariaLabel = totalItems > 1
-                    ? 'Image gallery with ' + totalItems + ' images'
-                    : 'Image gallery';
-                $lgContainer.attr('aria-label', ariaLabel);
-            }
-
-            announceToScreenReader('Gallery opened');
-        });
-
-        $(document).on('lgAfterSlide.lg', function(event, prevIndex, index) {
-            var $container = $(event.target);
-            var $items = $container.find('[data-lg-item-id="' + index + '"]');
-            if ($items.length > 0) {
-                var $item = $items.first();
-                var alt = $item.find('img').attr('alt') || '';
-                var caption = $item.attr('data-sub-html') || '';
-                var totalItems = $container.find('[data-lg-item-id]').length;
-
-                var announcement = 'Image ' + (index + 1) + ' of ' + totalItems;
-                if (alt) announcement += ', ' + alt;
-                if (caption) announcement += ', ' + $('<div>').html(caption).text();
-
-                announceToScreenReader(announcement);
-            }
-        });
-
-        $(document).on('lgBeforeClose.lg', function() {
-            announceToScreenReader('Gallery closed');
-        });
     });
+
+    /**
+     * Translated screen-reader string, with an English fallback.
+     */
+    function mlA11yString(key, fallback) {
+        var strings = (typeof mlLightboxSettings !== 'undefined' && mlLightboxSettings.a11y_strings) || {};
+        return strings[key] || fallback;
+    }
+
+    function mlFormat(template, a, b) {
+        return String(template).replace('%1$d', a).replace('%2$d', b).replace('%d', a);
+    }
+
+    var ML_FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), ' +
+        'textarea:not([disabled]), iframe, video[controls], [tabindex]:not([tabindex="-1"])';
+
+    function mlVisibleFocusables(root) {
+        return Array.prototype.filter.call(root.querySelectorAll(ML_FOCUSABLE), function(node) {
+            if (node.disabled || node.hidden) { return false; }
+            var cs = window.getComputedStyle(node);
+            if (cs.display === 'none' || cs.visibility === 'hidden') { return false; }
+            return node.getClientRects().length > 0;
+        });
+    }
+
+    function mlPlainText(html) {
+        if (!html || typeof html !== 'string') { return ''; }
+        // lightGallery also accepts a selector as subHtml; that is not caption text.
+        if (html.charAt(0) === '.' || html.charAt(0) === '#') { return ''; }
+        return $.trim($('<div>').html(html).text());
+    }
+
+    /**
+     * Wrap the global lightGallery() factory so every instance, from any init
+     * path (galleries, WordPress images, MetaSlider, Pro), gets the same
+     * accessibility layer. The vendor library itself is left untouched.
+     */
+    function installLightGalleryA11y() {
+        if (typeof window.lightGallery !== 'function' || window.lightGallery._mlA11y) {
+            return;
+        }
+        var original = window.lightGallery;
+        var wrapped = function(el) {
+            var instance = original.apply(this, arguments);
+            try {
+                enhanceLightGalleryA11y(el, instance);
+            } catch (e) {
+                // Never let the a11y layer break the gallery itself.
+            }
+            return instance;
+        };
+        Object.keys(original).forEach(function(key) { wrapped[key] = original[key]; });
+        wrapped._mlA11y = true;
+        window.lightGallery = wrapped;
+    }
+
+    /**
+     * Dialog name and semantics, focus return, a complete focus trap, keyboard
+     * thumbnails, slide announcements and alt text for one lightGallery instance.
+     * WCAG 1.1.1, 1.3.1, 2.1.1, 2.4.3, 4.1.2, 4.1.3.
+     */
+    function enhanceLightGalleryA11y(el, instance) {
+        if (!el || !instance || !instance.$container || el._mlA11yInstance === instance) { return; }
+        var container = instance.$container.get();
+        var outer     = instance.outer ? instance.outer.get() : null;
+        if (!container || !outer) { return; }
+
+        // A gallery can be destroyed and rebuilt on the same element (WooCommerce
+        // does this). Drop the previous instance's listeners and bind to the new one.
+        if (typeof el._mlA11yCleanup === 'function') { el._mlA11yCleanup(); }
+        el._mlA11yInstance = instance;
+        var bound = [];
+        var on = function(type, fn, capture) {
+            el.addEventListener(type, fn, capture);
+            bound.push([type, fn, capture]);
+        };
+        el._mlA11yCleanup = function() {
+            bound.forEach(function(b) { el.removeEventListener(b[0], b[1], b[2]); });
+            bound = [];
+            el._mlA11yInstance = null;
+        };
+
+        var settings = instance.settings || {};
+        var isInline = !!(settings.container && settings.container !== document.body);
+        var opener   = null;
+        var clicked  = null;
+
+        // An inline carousel sits in the page, so it is a labelled region, not a modal.
+        // aria-modal there would hide the rest of the page from screen readers.
+        if (isInline) {
+            container.removeAttribute('aria-modal');
+            container.setAttribute('role', 'region');
+            container.setAttribute('aria-roledescription', 'carousel');
+            if (!container.hasAttribute('aria-labelledby')) {
+                container.setAttribute('aria-label', mlA11yString('carouselLabel', 'Gallery'));
+            }
+        } else if (!container.hasAttribute('aria-labelledby') && !container.hasAttribute('aria-label')) {
+            container.setAttribute('aria-label', mlA11yString('dialogLabel', 'Image gallery'));
+        }
+
+        // One combined announcement replaces lightGallery's own counter and caption
+        // live regions, which fire separately and, inline, on every autoplay tick.
+        var status = document.createElement('div');
+        status.className = 'ml-sr-only';
+        status.setAttribute('role', 'status');
+        status.setAttribute('aria-live', 'polite');
+        status.setAttribute('aria-atomic', 'true');
+        outer.appendChild(status);
+
+        var quietNativeLiveRegions = function() {
+            Array.prototype.forEach.call(outer.querySelectorAll('.lg-counter, .lg-sub-html'), function(node) {
+                node.removeAttribute('role');
+                node.setAttribute('aria-live', 'off');
+            });
+        };
+
+        var announce = function(index) {
+            if (isInline && !container.contains(document.activeElement)) { return; }
+            var items = instance.galleryItems || [];
+            var item  = items[index] || {};
+            var parts = [];
+            if (items.length > 1) {
+                parts.push(mlFormat(mlA11yString('slideOf', 'Slide %1$d of %2$d'), index + 1, items.length));
+            }
+            if (item.alt) { parts.push(item.alt); }
+            var caption = mlPlainText(item.subHtml);
+            if (caption && caption !== item.alt) { parts.push(caption); }
+            status.textContent = '';
+            setTimeout(function() { status.textContent = parts.join('. '); }, 100);
+        };
+
+        // lightGallery writes no alt at all when the source had none.
+        var fixSlideAlt = function(index) {
+            var slide = document.getElementById('lg-item-' + instance.lgId + '-' + index);
+            if (!slide) { return; }
+            var alt = ((instance.galleryItems || [])[index] || {}).alt || '';
+            Array.prototype.forEach.call(slide.querySelectorAll('img:not([alt])'), function(img) {
+                img.setAttribute('alt', alt);
+            });
+            Array.prototype.forEach.call(slide.querySelectorAll('iframe:not([title])'), function(frame) {
+                frame.setAttribute('title', alt || mlA11yString('video', 'Video'));
+            });
+        };
+
+        // lg-thumbnail renders plain <div>s: not focusable, no name, no state.
+        var patchThumbs = function() {
+            var items = instance.galleryItems || [];
+            Array.prototype.forEach.call(outer.querySelectorAll('.lg-thumb-item'), function(thumb) {
+                var idx = parseInt(thumb.getAttribute('data-lg-item-id'), 10);
+                if (isNaN(idx)) { return; }
+                if (!thumb._mlA11y) {
+                    thumb._mlA11y = true;
+                    thumb.setAttribute('role', 'button');
+                    thumb.setAttribute('tabindex', '0');
+                    thumb.addEventListener('keydown', function(e) {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            // lg-thumbnail ignores synthetic clicks until a real mouse
+                            // or touch release, so go to the slide directly.
+                            if (!instance.lgBusy && idx !== instance.index) {
+                                instance.slide(idx, false, true, false);
+                            }
+                        }
+                    });
+                }
+                var label = mlFormat(mlA11yString('goToSlide', 'Go to slide %d'), idx + 1);
+                if (items[idx] && items[idx].alt) { label += ': ' + items[idx].alt; }
+                thumb.setAttribute('aria-label', label);
+                var img = thumb.querySelector('img');
+                if (img) { img.setAttribute('alt', ''); }
+                if (idx === instance.index) {
+                    thumb.setAttribute('aria-current', 'true');
+                } else {
+                    thumb.removeAttribute('aria-current');
+                }
+            });
+        };
+
+        // Safari does not focus a clicked link, so remember what was clicked too.
+        on('click', function(e) {
+            clicked = e.target && e.target.closest ? e.target.closest('a, button, [tabindex]') : null;
+        }, true);
+
+        on('lgBeforeOpen', function() {
+            var active = document.activeElement;
+            opener = (active && active !== document.body && !container.contains(active)) ? active : clicked;
+        });
+
+        on('lgAfterOpen', function() {
+            quietNativeLiveRegions();
+            patchThumbs();
+            fixSlideAlt(instance.index);
+            if (!isInline && !container.contains(document.activeElement)) {
+                container.focus({ preventScroll: true });
+            }
+            announce(instance.index);
+        });
+
+        on('lgUpdateSlides', patchThumbs);
+        on('lgAfterAppendSubHtml', quietNativeLiveRegions);
+        on('lgSlideItemLoad', function(e) { fixSlideAlt(e.detail ? e.detail.index : instance.index); });
+
+        on('lgAfterSlide', function(e) {
+            var index = e.detail ? e.detail.index : instance.index;
+            quietNativeLiveRegions();
+            patchThumbs();
+            fixSlideAlt(index);
+            announce(index);
+        });
+
+        on('lgAfterClose', function() {
+            var target = opener;
+            opener  = null;
+            clicked = null;
+            if (isInline || !target || !target.isConnected || typeof target.focus !== 'function') { return; }
+            target.focus({ preventScroll: true });
+        });
+
+        if (isInline) { return; }
+
+        // lightGallery's own trap only cycles a[href]/button/input, so it skips the
+        // thumbnails and the jump-to-slide counter. Handle Tab here and stop the
+        // event before it reaches lightGallery's window listener.
+        container.addEventListener('keydown', function(e) {
+            if (!instance.lgOpened) { return; }
+
+            if (e.key === 'Escape' && !settings.keyPress && settings.closable !== false) {
+                // Keyboard shortcuts off in the gallery settings must not also remove Escape.
+                e.preventDefault();
+                instance.closeGallery();
+                return;
+            }
+
+            if (e.key !== 'Tab') { return; }
+            var focusables = mlVisibleFocusables(container);
+            e.stopPropagation();
+            if (!focusables.length) {
+                e.preventDefault();
+                return;
+            }
+            var first  = focusables[0];
+            var last   = focusables[focusables.length - 1];
+            var active = document.activeElement;
+            if (e.shiftKey && (active === first || active === container || !container.contains(active))) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && (active === last || !container.contains(active))) {
+                e.preventDefault();
+                first.focus();
+            }
+        });
+    }
 
     /**
      * Announce message to screen readers via live region
@@ -279,7 +596,7 @@
      */
     function ensureImageAltAttribute($img) {
         if (typeof $img.attr('alt') === 'undefined') {
-            var src = $img.attr('src') || '';
+            var src = getImageSrc($img) || '';
             var filename = src.split('/').pop().split('?')[0];
             var altText = '';
 
@@ -536,7 +853,10 @@
                        $parentContainer.length === 0 &&
                        $wooGallery.length === 0 &&
                        $mlGallery.length === 0 &&
-                       !$link.hasClass('lg-initialized') &&
+                       // Skip links inside any container that already runs its own
+                       // lightGallery (a classic [gallery], a data-lg container...), so
+                       // one click never opens two lightboxes. closest() includes the link.
+                       !$link.closest('.lg-initialized').length &&
                        !$link.closest('.ml-lightbox-enabled').length;
             });
 
@@ -609,8 +929,15 @@
                     }
                 }
 
-                var minWidth = mlLightboxSettings.minimum_image_width || 200;
-                var minHeight = mlLightboxSettings.minimum_image_height || 200;
+                // 0 means no minimum, so only fall back to 200 when the setting is missing
+                var minWidth = parseInt(mlLightboxSettings.minimum_image_width, 10);
+                if (isNaN(minWidth)) {
+                    minWidth = 200;
+                }
+                var minHeight = parseInt(mlLightboxSettings.minimum_image_height, 10);
+                if (isNaN(minHeight)) {
+                    minHeight = 200;
+                }
 
                 // Check displayed dimensions (not actual file size) to match server-side behavior
                 var imgWidth = $img.width() || $img.attr('width') || 0;
@@ -718,6 +1045,82 @@
                 });
             }
 
+            function bindToolbarExtras(el, instance, $container) {
+                var outer = instance && instance.outer ? instance.outer.get() : null;
+                if (!outer) { return; }
+                var strings = mlLightboxSettings.toolbar_strings || {};
+
+                if ($container.attr('data-lg-back-to-start') === '1') {
+                    var $start = $('<button type="button" class="lg-icon ml-lg-back-to-start"></button>')
+                        .attr('aria-label', strings.backToStart || 'Back to start')
+                        .attr('title', strings.backToStart || 'Back to start')
+                        .html('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 5v14"/><path d="m18 17-5-5 5-5"/></svg>')
+                        .on('click', function() {
+                            if (instance.index !== 0) { instance.slide(0); }
+                        });
+                    $(outer).find('.lg-toolbar').first().append($start);
+
+                    var syncStart = function(index) { $start.prop('disabled', index === 0); };
+                    syncStart(instance.index || 0);
+                    el.addEventListener('lgBeforeSlide', function(e) { syncStart(e.detail.index); });
+                    el.addEventListener('lgAfterOpen', function() { syncStart(instance.index); });
+                }
+
+                if ($container.attr('data-lg-counter') === '1' && $container.attr('data-lg-jump-to-slide') === '1') {
+                    var $current = $(outer).find('.lg-counter-current').first();
+                    var jumpLabel = strings.jumpToSlide || 'Jump to slide';
+
+                    var openJump = function() {
+                        if ($current.prop('hidden')) { return; }
+                        var total = instance.galleryItems.length;
+                        var done  = false;
+                        var $input = $('<input type="number" class="ml-lg-jump-input" inputmode="numeric">')
+                            .attr({ min: 1, max: total, 'aria-label': jumpLabel })
+                            .val(instance.index + 1);
+
+                        var closeJump = function(go, refocus) {
+                            if (done) { return; }
+                            done = true;
+                            var n = parseInt($input.val(), 10);
+                            $input.remove();
+                            $current.prop('hidden', false);
+                            if (go && !isNaN(n) && instance.lgOpened) {
+                                n = Math.min(total, Math.max(1, n)) - 1;
+                                if (n !== instance.index) { instance.slide(n); }
+                            }
+                            if (refocus) { $current.trigger('focus'); }
+                        };
+
+                        $input.on('keydown', function(e) {
+                            e.stopPropagation();
+                            if (e.key === 'Enter') {
+                                e.preventDefault();
+                                closeJump(true, true);
+                            } else if (e.key === 'Escape') {
+                                e.preventDefault();
+                                closeJump(false, true);
+                            }
+                        }).on('blur', function() {
+                            closeJump(true, false);
+                        });
+
+                        $current.prop('hidden', true).after($input);
+                        $input.trigger('focus').trigger('select');
+                    };
+
+                    $current
+                        .addClass('ml-lg-jump')
+                        .attr({ role: 'button', tabindex: '0', title: jumpLabel, 'aria-label': jumpLabel })
+                        .on('click', openJump)
+                        .on('keydown', function(e) {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                openJump();
+                            }
+                        });
+                }
+            }
+
             function applyGallerySettings(settings, $container) {
                 var lgClass = $container.data('lg-class') || '';
                 if (lgClass) { settings.addClass = lgClass; }
@@ -752,11 +1155,16 @@
                         settings.plugins = settings.plugins.filter(function(p) { return p !== lgThumbnail; });
                     }
                 }
+                if (wantThumbs && $container.attr('data-lg-thumb-numbers') === '1') {
+                    settings.addClass = (settings.addClass ? settings.addClass + ' ' : '') + 'ml-thumb-numbers';
+                }
                 if (wantThumbs) {
                     settings.thumbWidth   = 100;
                     settings.thumbHeight  = '80px';
                     settings.thumbMargin  = 4;
                     settings.exThumbImage = 'data-thumb';
+                    // data-thumb already holds the poster; don't swap in YouTube's frame.
+                    settings.loadYouTubeThumbnail = false;
                 }
 
                 if (!!parseInt($container.data('lg-zoom'), 10) && typeof lgZoom !== 'undefined') {
@@ -851,6 +1259,7 @@
 
                         modal = lightGallery(host, modalSettings);
                         bindLividSlides(host);
+                        bindToolbarExtras(host, modal, $container);
                         $container[0]._mlModalInstance = modal;
                     }
                     modal.openGallery(index);
@@ -858,6 +1267,7 @@
 
                 var $stageButton = $container.find('.ml-gallery-stage-button');
                 if ($stageButton.length) {
+                    $stageButton.attr('aria-haspopup', 'dialog');
                     $stageButton.on('click', function(e) {
                         e.preventDefault();
                         openModalAt(inlineGallery.index || 0);
@@ -877,6 +1287,18 @@
                     e.preventDefault();
                     openModalAt(inlineGallery.index || 0);
                 });
+
+                // Keyboard path to the same action (WCAG 2.1.1): the carousel region
+                // joins the tab order and Enter opens the current slide enlarged.
+                var inlineRegion = inlineGallery.$container ? inlineGallery.$container.get() : null;
+                if (inlineRegion) {
+                    inlineRegion.setAttribute('tabindex', '0');
+                    $(inlineRegion).on('keydown.mlTrigger', function(e) {
+                        if (e.target !== inlineRegion || e.key !== 'Enter') { return; }
+                        e.preventDefault();
+                        openModalAt(inlineGallery.index || 0);
+                    });
+                }
             }
 
             $('.ml-gallery-container[data-ml-gallery]').filter(function() {
@@ -956,10 +1378,32 @@
 
                         var inlineSettings = applyGallerySettings(inlineBase, $container);
 
+                        // lightGallery binds its arrow keys on window and calls
+                        // preventDefault, so an always-open inline carousel would
+                        // swallow Left/Right everywhere on the page (text fields,
+                        // scrolling, other widgets). Scope them to the carousel.
+                        var inlineArrowKeys = inlineSettings.keyPress;
+                        inlineSettings.keyPress = false;
+
                         try {
                             var inlineGallery = lightGallery($container[0], inlineSettings);
+                            if (inlineArrowKeys) {
+                                $container.on('keydown.mlInlineKeys', function(e) {
+                                    var tag = e.target && e.target.tagName;
+                                    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') { return; }
+                                    if (inlineGallery.galleryItems.length < 2) { return; }
+                                    if (e.key === 'ArrowLeft') {
+                                        e.preventDefault();
+                                        inlineGallery.goToPrevSlide();
+                                    } else if (e.key === 'ArrowRight') {
+                                        e.preventDefault();
+                                        inlineGallery.goToNextSlide();
+                                    }
+                                });
+                            }
                             $container[0]._mlLgInstance = inlineGallery;
                             bindLividSlides($container[0]);
+                            bindToolbarExtras($container[0], inlineGallery, $container);
                             inlineGallery.openGallery();
                             $container.addClass('lg-initialized');
 
@@ -978,6 +1422,10 @@
                 }
 
                 if (!lightboxOn) {
+                    // CSS already makes these unclickable (pointer-events: none), but the
+                    // href kept them in the tab order, where Enter opened the raw file.
+                    // Drop it so keyboard and mouse get the same, non-interactive tile.
+                    $container.children('a[href]').removeAttr('href');
                     return;
                 }
 
@@ -1000,7 +1448,7 @@
                             var dataSrc   = $a.attr('data-src');
                             var dataVideo = $a.attr('data-video');
                             var $img      = $a.find('img').first();
-                            var imgSrc    = $img.attr('src') || dataSrc;
+                            var imgSrc    = getImageSrc($img) || dataSrc;
                             var alt       = $img.attr('alt') || '';
 
                             var btnLabel;
@@ -1011,9 +1459,14 @@
                             }
 
                             var $btn = $('<a class="ml-lightbox-button ml-button-wordpress ml-button-wordpress-gallery" href="#">' + btnLabel + '</a>');
+                            // A text button's accessible name must start with its visible
+                            // text (WCAG 2.5.3 Label in Name); an icon has no visible text.
+                            var visibleText = perIcon ? '' : $.trim($('<div>').html(btnLabel).text());
+                            var nameStart   = visibleText || mlLightboxSettings.view_image_label || 'View image';
                             var btnAttrs = {
                                 'data-thumb': $a.attr('data-thumb') || imgSrc,
-                                'aria-label': mlLightboxSettings.view_image_label + (alt ? ': ' + alt : ''),
+                                'aria-label': nameStart + (alt ? ': ' + alt : ''),
+                                'aria-haspopup': 'dialog',
                             };
                             if (dataVideo) {
                                 // lightGallery maps both href and data-src onto the same
@@ -1058,7 +1511,10 @@
                     // gated by the :not(.ml-item-hidden) selector below.
                     $container.find('a[data-video]').attr('data-src', '');
                     settings.selector = 'a[data-src]:not(.ml-item-hidden), a[data-video]:not(.ml-item-hidden)';
+                    // Tell assistive tech these links open a dialog, not a new page.
+                    $container.find('a[data-src], a[data-video]').attr('aria-haspopup', 'dialog');
                 }
+                $container.find('.ml-gallery-stage-button').attr('aria-haspopup', 'dialog');
 
                 var galleryCaptionTransition = $container.data('lg-caption-transition');
                 $container.find('a[data-sub-html]').each(function() {
@@ -1073,6 +1529,7 @@
                 try {
                     $container[0]._mlLgInstance = lightGallery($container[0], settings);
                     bindLividSlides($container[0]);
+                    bindToolbarExtras($container[0], $container[0]._mlLgInstance, $container);
                     $container.addClass('lg-initialized');
                 } catch (error) {
                     console.error('MetaSlider Lightbox: Error initializing gallery shortcode:', error);
@@ -1102,7 +1559,7 @@
                         return;
                     }
 
-                    var src = $img.attr('src');
+                    var src = getImageSrc($img);
                     if (!src) return;
 
                     var fullUrl = removeWordPressSizeSuffix(src);
@@ -1172,7 +1629,7 @@
         var isVideo = false;
 
         if ($element.is('img')) {
-            var src = $element.attr('src');
+            var src = getImageSrc($element);
             if (!src) return;
 
             var $wrapper = $('<div class="ml-lightbox-wrapper"></div>');
@@ -1198,7 +1655,7 @@
 
             $target = $element;
             var $img = $element.find('img').first();
-            var imgSrc = $img.length ? $img.attr('src') : href;
+            var imgSrc = $img.length ? getImageSrc($img) : href;
 
             isVideo = isVideoUrl(href);
 
@@ -1277,7 +1734,7 @@
                 var $img = $element.find('img').first();
                 if (!$img.length) return;
 
-                var src = $img.attr('src');
+                var src = getImageSrc($img);
                 if (!src) return;
 
                 var fullUrl = removeWordPressSizeSuffix(src);
@@ -1349,7 +1806,7 @@
         var $button = null;
 
         if ($element.is('img')) {
-            var src = $element.attr('src');
+            var src = getImageSrc($element);
             if (!src) return;
 
             var fullUrl = removeWordPressSizeSuffix(src);
@@ -1384,7 +1841,7 @@
             if (!href) return;
 
             var $img = $element.find('img').first();
-            var imgSrc = $img.length > 0 ? $img.attr('src') : '';
+            var imgSrc = $img.length > 0 ? getImageSrc($img) : '';
 
             var isVideo = isVideoUrl(href);
 
@@ -1443,7 +1900,7 @@
             var $video = $element.find('video').first();
 
             if ($img.length > 0) {
-                var src = $img.attr('src');
+                var src = getImageSrc($img);
                 if (src) {
                     var fullUrl = removeWordPressSizeSuffix(src);
 
@@ -1591,6 +2048,15 @@
         return url.replace(/-\d+x\d+(\.[^.]+)$/, '$1');
     }
 
+    /**
+     * Image URL, preferring MetaSlider's lazy load data-ms-src over its placeholder src
+     *
+     * @since 2.39.0
+     */
+    function getImageSrc($img) {
+        return $img.attr('data-ms-src') || $img.attr('src');
+    }
+
     function getSlideImageLink($slide) {
         return $slide.find('a').has('img').first();
     }
@@ -1676,7 +2142,7 @@
                 return;
             }
 
-            var src = $img.attr('src');
+            var src = getImageSrc($img);
             if (!src) return;
 
             var fullUrl = removeWordPressSizeSuffix(src);
@@ -1721,7 +2187,14 @@
      * Initialize a classic [gallery] shortcode gallery
      */
     function initClassicGallery($gallery) {
-        var $galleryLinks = $gallery.find('a.ml-gallery-lightbox');
+        // Only links to an image file belong in the set. With the default
+        // [gallery] link="attachment" (or link="none"), the links go to HTML
+        // attachment pages, which lightGallery cannot show as a slide.
+        var imageUrl = /\.(jpe?g|png|gif|webp|avif|bmp|svg)(\?.*)?$/i;
+        var $galleryLinks = $gallery.find('a.ml-gallery-lightbox').filter(function() {
+            var $a = $(this);
+            return imageUrl.test($a.attr('data-src') || $a.attr('href') || '');
+        });
 
         if ($galleryLinks.length <= 1) return;
 
@@ -1729,19 +2202,25 @@
             var $link = $(this);
             var $img = $link.find('img').first();
 
-            if ($link.attr('data-src')) {
-                return;
+            $link.addClass('ml-classic-gallery-item');
+
+            // "Override enlarge on click" may already have set data-src. Keep it,
+            // but still fill in the thumbnail and caption below.
+            if (!$link.attr('data-src')) {
+                var href = $link.attr('href');
+                var src = getImageSrc($img);
+                if (!href) return;
+                $link.attr({
+                    'data-src': href,
+                    'data-thumb': src || href
+                });
+            } else if (!$link.attr('data-thumb')) {
+                $link.attr('data-thumb', getImageSrc($img) || $link.attr('data-src'));
             }
 
-            var href = $link.attr('href');
-            var src = $img.attr('src');
-
-            if (!href) return;
-
-            $link.attr({
-                'data-src': href,
-                'data-thumb': src || href
-            });
+            if ($link.attr('data-sub-html')) {
+                return;
+            }
 
             var caption = escapeHtml($img.attr('alt') || $img.attr('title') || '');
             var $figcaption = $link.closest('.gallery-item').find('figcaption, .wp-caption-text');
@@ -1755,7 +2234,7 @@
         });
 
         var gallerySettings = getLightboxSettings(true);
-        gallerySettings.selector = 'a.ml-gallery-lightbox';
+        gallerySettings.selector = 'a.ml-classic-gallery-item';
 
         gallerySettings.galleryId = 'ml-gallery-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9);
 
@@ -1774,7 +2253,7 @@
     function initWordPressEnlargeOnClick($img) {
         var $figure = $img.closest('.wp-lightbox-container');
 
-        var src = $img.attr('src');
+        var src = getImageSrc($img);
         if (!src) return;
 
         var fullUrl = removeWordPressSizeSuffix(src);
@@ -1817,7 +2296,7 @@
     function initWordPressEnlargeOnClickWithButton($img) {
         var $figure = $img.closest('.wp-lightbox-container');
 
-        var src = $img.attr('src');
+        var src = getImageSrc($img);
         if (!src) return;
 
         var fullUrl = removeWordPressSizeSuffix(src);
@@ -1866,7 +2345,7 @@
                 var $link = $(this);
                 var href = $link.attr('href');
                 var $img = $link.find('img').first();
-                var imgSrc = $img.attr('src');
+                var imgSrc = getImageSrc($img);
 
                 if (!href || !imgSrc) return;
 
@@ -1892,7 +2371,7 @@
                 var $link = $(this);
                 var href = $link.attr('href');
                 var $img = $link.find('img').first();
-                var imgSrc = $img.attr('src');
+                var imgSrc = getImageSrc($img);
 
                 if (!href || !imgSrc) return;
 
@@ -1931,7 +2410,7 @@
         if (useButtonMode) {
             $images.each(function() {
                 var $img = $(this);
-                var imgSrc = $img.attr('src');
+                var imgSrc = getImageSrc($img);
 
                 if (!imgSrc) return;
 
@@ -1966,7 +2445,7 @@
         } else {
             $images.each(function() {
                 var $img = $(this);
-                var imgSrc = $img.attr('src');
+                var imgSrc = getImageSrc($img);
 
                 if (!imgSrc) return;
 
@@ -2001,7 +2480,7 @@
     function initLinkToMediaFile($link) {
         var href = $link.attr('href');
         var $img = $link.find('img').first();
-        var imgSrc = $img.attr('src');
+        var imgSrc = getImageSrc($img);
 
         if (!href || !imgSrc) return;
 
@@ -2037,7 +2516,7 @@
     function initLinkToMediaFileWithButton($link) {
         var href = $link.attr('href');
         var $img = $link.find('img').first();
-        var imgSrc = $img.attr('src');
+        var imgSrc = getImageSrc($img);
 
         if (!href || !imgSrc) return;
 
@@ -2080,7 +2559,7 @@
     function initFeaturedImageWithButton($link) {
         var dataSrc = $link.attr('data-src');
         var $img = $link.find('img').first();
-        var imgSrc = $img.attr('src');
+        var imgSrc = getImageSrc($img);
 
         if (!dataSrc || !imgSrc) return;
 
@@ -2113,7 +2592,7 @@
     function initFeaturedImage($link) {
         var dataSrc = $link.attr('data-src');
         var $img = $link.find('img').first();
-        var imgSrc = $img.attr('src');
+        var imgSrc = getImageSrc($img);
 
         if (!dataSrc || !imgSrc) return;
 
@@ -2544,7 +3023,7 @@
 
         if ($img.length === 0) return null;
 
-        var imgSrc = $img.attr('src');
+        var imgSrc = getImageSrc($img);
         var fullSizeUrl = removeWordPressSizeSuffix(imgSrc);
 
         var altText = $img.attr('alt') || 'image';
@@ -2620,7 +3099,7 @@
         var $img = $slide.find('img').first();
         if ($img.length === 0) return null;
 
-        var imgSrc = removeWordPressSizeSuffix($img.attr('src'));
+        var imgSrc = removeWordPressSizeSuffix(getImageSrc($img));
         var $button = $('<a class="ml-lightbox-button ml-button-metaslider ml-button-metaslider-postfeed" href="#">' + getButtonText() + '</a>');
 
         $button.attr({
@@ -2643,7 +3122,7 @@
         var $img = $slide.find('img').first();
         if ($img.length === 0) return null;
 
-        var imgSrc = removeWordPressSizeSuffix($img.attr('src'));
+        var imgSrc = removeWordPressSizeSuffix(getImageSrc($img));
 
         var attrs = {
             'data-src': imgSrc,
@@ -2842,7 +3321,8 @@
         if (typeof mlLightboxSettings !== 'undefined' &&
             mlLightboxSettings.metaslider_options &&
             typeof mlLightboxSettings.metaslider_options.show_captions !== 'undefined') {
-            return mlLightboxSettings.metaslider_options.show_captions === true || mlLightboxSettings.metaslider_options.show_captions === 1;
+            var showCaptions = mlLightboxSettings.metaslider_options.show_captions;
+            return showCaptions === true || showCaptions === 1 || showCaptions === '1';
         }
         return true;
     }
@@ -2908,7 +3388,7 @@
         if ($img.length === 0) return null;
         if (slideHasCustomLink($slide)) return null;
 
-        var imgSrc = $img.attr('src');
+        var imgSrc = getImageSrc($img);
         var fullSizeUrl = removeWordPressSizeSuffix(imgSrc);
         var needsOverlay = (getSlideImageLink($slide).length === 0);
 
@@ -3234,7 +3714,7 @@
                 var $wpButton = $container.find('button[data-wp-on], button.lightbox-trigger, button[data-wp-interactive]');
 
                 if ($img.length && $wpButton.length) {
-                    var imgSrc = $img.attr('src');
+                    var imgSrc = getImageSrc($img);
                     if (!imgSrc) return;
 
                     var fullUrl = removeWordPressSizeSuffix(imgSrc);
@@ -3269,7 +3749,7 @@
                 var $wpButton = $container.find('button[data-wp-on], button.lightbox-trigger, button[data-wp-interactive]');
 
                 if ($img.length && $wpButton.length) {
-                    var imgSrc = $img.attr('src');
+                    var imgSrc = getImageSrc($img);
                     if (!imgSrc) return;
 
                     var fullUrl = removeWordPressSizeSuffix(imgSrc);
@@ -3313,7 +3793,7 @@
                 var $link = $(this);
                 var href = $link.attr('href');
                 var $img = $link.find('img').first();
-                var imgSrc = $img.attr('src');
+                var imgSrc = getImageSrc($img);
 
                 if (!href || !imgSrc) return;
 
@@ -3348,7 +3828,7 @@
                 var $link = $(this);
                 var href = $link.attr('href');
                 var $img = $link.find('img').first();
-                var imgSrc = $img.attr('src');
+                var imgSrc = getImageSrc($img);
 
                 if (!href || !imgSrc) return;
 
@@ -3493,15 +3973,58 @@
 
     window.mlInitWooCommerceGallery = initWooCommerceGallery;
 
-    // Exposed for unit tests only — not a public API.
-    window.__mlLightboxTestable = {
-        CONSTANTS: CONSTANTS,
-        escapeHtml: escapeHtml,
-        ensureImageAltAttribute: ensureImageAltAttribute,
-        removeConflictingAttributes: removeConflictingAttributes,
-        slideHasCustomLink: slideHasCustomLink,
-        getImageOverlayData: getImageOverlayData,
-        createImageButton: createImageButton
-    };
+    // Exposed for unit tests only
+    if (typeof module !== 'undefined' && module.exports) {
+        window.__mlLightboxTestable = {
+            CONSTANTS: CONSTANTS,
+            escapeHtml: escapeHtml,
+            ensureImageAltAttribute: ensureImageAltAttribute,
+            removeConflictingAttributes: removeConflictingAttributes,
+            slideHasCustomLink: slideHasCustomLink,
+            getImageOverlayData: getImageOverlayData,
+            createImageButton: createImageButton,
+            isSafeCaptionUrl: isSafeCaptionUrl,
+            sanitizeCaptionHtml: sanitizeCaptionHtml,
+            getButtonText: getButtonText,
+            addOverlayAccessibility: addOverlayAccessibility,
+            addAccessibleNameToLink: addAccessibleNameToLink,
+            isInsideMetaSliderContainer: isInsideMetaSliderContainer,
+            announceToScreenReader: announceToScreenReader,
+            ensureAccessibleNames: ensureAccessibleNames,
+            initLightboxes: initLightboxes,
+            initLightboxSystems: initLightboxSystems,
+            getLightboxSettings: getLightboxSettings,
+            applyMobileSettings: applyMobileSettings,
+            removeWordPressSizeSuffix: removeWordPressSizeSuffix,
+            getImageSrc: getImageSrc,
+            isVideoUrl: isVideoUrl,
+            getVideoUrl: getVideoUrl,
+            getVideoThumbnail: getVideoThumbnail,
+            shouldShowCaptions: shouldShowCaptions,
+            resolveSliderSetting: resolveSliderSetting,
+            resolveSliderCaptions: resolveSliderCaptions,
+            resolveSliderNavigation: resolveSliderNavigation,
+            resolveSliderOpenWith: resolveSliderOpenWith,
+            resolveSliderButton: resolveSliderButton,
+            resolveSliderIcon: resolveSliderIcon,
+            extractCaption: extractCaption,
+            extractVideoId: extractVideoId,
+            createVideoButton: createVideoButton,
+            getVideoType: getVideoType,
+            getPlaceholderThumb: getPlaceholderThumb,
+            getYouTubeOverlayData: getYouTubeOverlayData,
+            getVimeoOverlayData: getVimeoOverlayData,
+            getExternalVideoOverlayData: getExternalVideoOverlayData,
+            getLocalVideoOverlayData: getLocalVideoOverlayData,
+            createPostFeedButton: createPostFeedButton,
+            getPostFeedOverlayData: getPostFeedOverlayData,
+            createLayerButton: createLayerButton,
+            getLayerOverlayData: getLayerOverlayData,
+            createCustomHtmlButton: createCustomHtmlButton,
+            getCustomHtmlOverlayData: getCustomHtmlOverlayData,
+            initMetaSlider: initMetaSlider,
+            initWooCommerceGallery: initWooCommerceGallery
+        };
+    }
 
 })(jQuery);

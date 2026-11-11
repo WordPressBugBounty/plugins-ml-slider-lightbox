@@ -56,17 +56,76 @@ function collectGalleryState() {
 ( function ( $ ) {
 	'use strict';
 
+	// ── Accessibility helpers (list + editor) ─────────────────────────────── //
+
+	/**
+	 * Announce a status message to screen readers (WCAG 4.1.3).
+	 *
+	 * @param {string} message Text to announce.
+	 * @param {string} politeness 'polite' (default) or 'assertive'.
+	 */
+	function speak( message, politeness ) {
+		if ( message && window.wp && wp.a11y && wp.a11y.speak ) {
+			wp.a11y.speak( message, politeness || 'polite' );
+		}
+	}
+
+	// The list page gets its few strings as mlGalleryAdminList, so the editor-only
+	// code below stays behind the mlGalleryAdmin check.
+	function i18n( key, fallback ) {
+		var strings = typeof mlGalleryAdmin !== 'undefined' ? mlGalleryAdmin
+			: ( typeof mlGalleryAdminList !== 'undefined' ? mlGalleryAdminList : null );
+		return ( strings && strings[ key ] ) || fallback;
+	}
+
+	/**
+	 * Keep Tab / Shift+Tab inside an open dialog (WCAG 2.4.3).
+	 */
+	function trapFocus( $dialog, e ) {
+		if ( 'Tab' !== e.key ) {
+			return;
+		}
+		var $focusable = $dialog.find( 'a[href], button, input, select, textarea, iframe, [tabindex]:not([tabindex="-1"])' )
+			.filter( ':visible' ).not( ':disabled' );
+		if ( ! $focusable.length ) {
+			e.preventDefault();
+			return;
+		}
+		var first = $focusable[ 0 ];
+		var last  = $focusable[ $focusable.length - 1 ];
+		if ( e.shiftKey && ( document.activeElement === first || ! $.contains( $dialog[ 0 ], document.activeElement ) ) ) {
+			e.preventDefault();
+			last.focus();
+		} else if ( ! e.shiftKey && ( document.activeElement === last || ! $.contains( $dialog[ 0 ], document.activeElement ) ) ) {
+			e.preventDefault();
+			first.focus();
+		}
+	}
+
 	// ── Usage modal (runs on list page) ──────────────────────────────────── //
+
+	var $usageOpener = null;
 
 	function closeUsageModal( id ) {
 		$( '#ml-usage-modal-' + id ).fadeOut( 150 );
 		$( '#ml-usage-overlay-' + id ).fadeOut( 150 );
+		if ( $usageOpener ) {
+			$usageOpener.trigger( 'focus' );
+			$usageOpener = null;
+		}
 	}
 
 	$( document ).on( 'click', '.ml-usage-btn', function () {
 		var id = $( this ).data( 'id' );
-		$( '#ml-usage-modal-' + id ).fadeIn( 200 );
+		$usageOpener = $( this );
+		$( '#ml-usage-modal-' + id ).fadeIn( 200, function () {
+			$( this ).find( '.ml-usage-modal-close' ).trigger( 'focus' );
+		} );
 		$( '#ml-usage-overlay-' + id ).fadeIn( 200 );
+	} );
+
+	$( document ).on( 'keydown', '.ml-usage-modal', function ( e ) {
+		trapFocus( $( this ), e );
 	} );
 
 	$( document ).on( 'click', '.ml-usage-modal-close, .ml-modal-overlay', function () {
@@ -114,13 +173,24 @@ function collectGalleryState() {
 		copyText( text ).then( function () {
 			var $check = $el.siblings( '.ml-shortcode-copied' );
 			$check.show();
+			speak( i18n( 'copiedLabel', 'Shortcode copied to clipboard.' ) );
 			setTimeout( function () { $check.hide(); }, 2000 );
 		} );
+	} );
+
+	// The list-table shortcode and the editor's shortcode box are click-to-copy
+	// elements; let keyboard users activate them too (WCAG 2.1.1).
+	$( document ).on( 'keydown', '.ml-shortcode-copy, .ml-gallery-shortcode-pre', function ( e ) {
+		if ( 'Enter' === e.key || ' ' === e.key ) {
+			e.preventDefault();
+			$( this ).trigger( 'click' );
+		}
 	} );
 
 	function copyShortcodeFromRow( $row ) {
 		var text = $row.find( '.ml-gallery-shortcode-pre' ).text().trim();
 		copyText( text ).then( function () {
+			speak( i18n( 'copiedLabel', 'Shortcode copied to clipboard.' ) );
 			var $icon = $row.find( '.ml-shortcode-copy-btn .dashicons' );
 			$icon.removeClass( 'dashicons-clipboard' ).addClass( 'dashicons-yes' );
 			setTimeout( function () {
@@ -309,6 +379,7 @@ function collectGalleryState() {
 					addImageToPreview( attachment, position );
 				} );
 				syncHiddenField();
+				speak( i18n( 'addedLabel', 'Media added.' ) );
 			} );
 		}
 
@@ -345,6 +416,34 @@ function collectGalleryState() {
 		const willOpen = $menu.prop( 'hidden' );
 		$menu.prop( 'hidden', ! willOpen );
 		$( this ).attr( 'aria-expanded', String( willOpen ) );
+		if ( willOpen ) {
+			$menu.find( '[role="menuitem"]' ).filter( ':visible' ).first().trigger( 'focus' );
+		}
+	} );
+
+	// role="menu" promises arrow-key navigation (WAI-ARIA menu pattern).
+	$( document ).on( 'keydown', '.ml-gallery-add-menu', function ( e ) {
+		const $items = $( this ).find( '[role="menuitem"]' ).filter( ':visible' );
+		if ( ! $items.length ) {
+			return;
+		}
+		let i = $items.index( document.activeElement );
+		if ( 'ArrowDown' === e.key ) {
+			i = ( i + 1 ) % $items.length;
+		} else if ( 'ArrowUp' === e.key ) {
+			i = ( i - 1 + $items.length ) % $items.length;
+		} else if ( 'Home' === e.key ) {
+			i = 0;
+		} else if ( 'End' === e.key ) {
+			i = $items.length - 1;
+		} else if ( 'Tab' === e.key ) {
+			closeAddMenu();
+			return;
+		} else {
+			return;
+		}
+		e.preventDefault();
+		$items.eq( i ).trigger( 'focus' );
 	} );
 
 	$( document ).on( 'click', '.ml-gallery-add-menu [role="menuitem"]', function ( e ) {
@@ -516,6 +615,7 @@ function collectGalleryState() {
 					);
 				} else {
 					closeFolderModal();
+					speak( i18n( 'importedAll', 'Imported %d image(s).' ).replace( '%d', list.length ) );
 				}
 			} else {
 				$( '#ml-folder-status' ).text( mlGalleryAdmin.folderError );
@@ -629,6 +729,7 @@ function collectGalleryState() {
 
 			if ( ! skipped && ! res.data.truncated ) {
 				closeZipModal();
+				speak( msg );
 			}
 		} ).fail( function ( jqXHR ) {
 			let m = mlGalleryAdmin.zipError;
@@ -645,8 +746,20 @@ function collectGalleryState() {
 
 	$( document ).on( 'click', '.ml-gallery-remove', function ( e ) {
 		e.preventDefault();
-		$( this ).closest( '.ml-gallery-item' ).remove();
+		const $item = $( this ).closest( '.ml-gallery-item' );
+		// Keep keyboard focus in the grid rather than dropping it to <body> (WCAG 2.4.3).
+		let $next = $item.next( '.ml-gallery-item' );
+		if ( ! $next.length ) {
+			$next = $item.prev( '.ml-gallery-item' );
+		}
+		$item.remove();
 		syncHiddenField();
+		speak( i18n( 'removedLabel', 'Media item removed.' ) );
+		if ( $next.length ) {
+			$next.find( '.ml-gallery-remove' ).trigger( 'focus' );
+		} else {
+			$( '#ml-gallery-add-images' ).trigger( 'focus' );
+		}
 	} );
 
 	// ── Livid video ───────────────────────────────────────────────────────── //
@@ -702,6 +815,7 @@ function collectGalleryState() {
 				addImageToPreview( res.data, position );
 				syncHiddenField();
 				closeLividModal();
+				speak( i18n( 'addedLabel', 'Media added.' ) );
 			} else {
 				$status.text( ( res && res.data && res.data.message ) || mlGalleryAdmin.lividError );
 			}
@@ -781,9 +895,19 @@ function collectGalleryState() {
 			const src      = $( this ).data( 'source' );
 			const isActive = src === currentSource;
 			const isShown  = src === mlGalleryAdmin.captionSource;
-			$( this ).toggleClass( 'is-active', isActive );
+			$( this ).toggleClass( 'is-active', isActive )
+				.attr( { 'aria-selected': String( isActive ), tabindex: isActive ? '0' : '-1' } );
 			$( this ).toggleClass( 'is-shown', isShown )
 				.attr( 'title', isShown ? mlGalleryAdmin.captionShownBadge : null );
+			// The badge is visual only; expose its meaning as text (WCAG 1.1.1 / 1.3.1).
+			$( this ).find( '.ml-caption-tab-badge' ).empty().append(
+				isShown ? $( '<span class="screen-reader-text"></span>' ).text( ' (' + mlGalleryAdmin.captionShownBadge + ')' ) : null
+			);
+		} );
+
+		$( '#ml-caption-editor-wrap' ).attr( {
+			role             : 'tabpanel',
+			'aria-labelledby': 'ml-caption-tab-' + currentSource,
 		} );
 
 		const field    = ( captionFields && captionFields[ currentSource ] ) || { editable: true, reason: '' };
@@ -819,8 +943,11 @@ function collectGalleryState() {
 		$( document ).trigger( 'ml-gallery:caption-item', [ $item.data( 'id' ), $item ] );
 	}
 
+	let $captionOpener = null;
+
 	function openCaptionModal( $item ) {
 		$editingItem      = $item;
+		$captionOpener    = $item.find( '.ml-gallery-caption-bar' );
 
 		$( '#ml-caption-preview-img' ).attr( 'src', captionPreviewSrc( $item ) );
 		announceCaptionItem( $item );
@@ -883,6 +1010,11 @@ function collectGalleryState() {
 		$( '#ml-caption-modal' ).removeClass( 'is-open' );
 		$( 'body' ).removeClass( 'ml-modal-open' );
 		$editingItem = null;
+		// Return focus to the caption button that opened the dialog (WCAG 2.4.3).
+		if ( $captionOpener && $captionOpener.closest( 'body' ).length ) {
+			$captionOpener.trigger( 'focus' );
+		}
+		$captionOpener = null;
 	}
 
 	function getEditorContent() {
@@ -1010,6 +1142,25 @@ function collectGalleryState() {
 		commitCurrentSource().always( closeCaptionModal );
 	} );
 
+	// Tabs pattern: arrow keys move between caption sources.
+	$( document ).on( 'keydown', '.ml-caption-tab', function ( e ) {
+		const $tabs = $( '.ml-caption-tab' );
+		let i = $tabs.index( this );
+		if ( 'ArrowRight' === e.key || 'ArrowDown' === e.key ) {
+			i = ( i + 1 ) % $tabs.length;
+		} else if ( 'ArrowLeft' === e.key || 'ArrowUp' === e.key ) {
+			i = ( i - 1 + $tabs.length ) % $tabs.length;
+		} else if ( 'Home' === e.key ) {
+			i = 0;
+		} else if ( 'End' === e.key ) {
+			i = $tabs.length - 1;
+		} else {
+			return;
+		}
+		e.preventDefault();
+		$tabs.eq( i ).trigger( 'focus' ).trigger( 'click' );
+	} );
+
 	$( document ).on( 'click', '#ml-caption-prev', function () {
 		navigateCaption( -1 );
 	} );
@@ -1034,6 +1185,16 @@ function collectGalleryState() {
 		if ( 27 === e.which && $( '#ml-caption-modal' ).hasClass( 'is-open' ) && ! linkUiOpen() ) {
 			commitCurrentSource().always( closeCaptionModal );
 		}
+	} );
+
+	// Keep Tab inside whichever editor dialog is open. The caption dialog hosts
+	// TinyMCE (an iframe) and wpLink, which manage their own focus, so it is only
+	// trapped while focus is on our own controls.
+	$( document ).on( 'keydown', '#ml-caption-modal, #ml-folder-modal, #ml-zip-modal, #ml-livid-modal', function ( e ) {
+		if ( ! $( this ).hasClass( 'is-open' ) || linkUiOpen() ) {
+			return;
+		}
+		trapFocus( $( this ), e );
 	} );
 
 	// ── Colour pickers & range sliders ────────────────────────────────────── //
@@ -1137,6 +1298,34 @@ function collectGalleryState() {
 				}
 			} );
 		}
+
+		// Restore every Media Styles control to its default. Each field carries its
+		// default in data-default (from defaultImageStyles() in PHP), so fields that
+		// add-ons register get reset too. Values are set first and the preview is
+		// refreshed once, instead of once per field.
+		$( document ).on( 'click', '#ml-gallery-reset-image-styles', function () {
+			// Filter by name in code: a "[" inside an attribute selector is not
+			// matched by every selector engine (jsdom's included).
+			var $fields = $( '[data-default]' ).filter( function () {
+				return 0 === String( this.name || '' ).indexOf( 'ml_gallery_image_styles[' );
+			} );
+			if ( ! $fields.length ) {
+				return;
+			}
+			$fields.each( function () {
+				var $field = $( this );
+				var value  = String( $field.attr( 'data-default' ) );
+				if ( $field.hasClass( 'ml-gallery-color-picker' ) && $.fn.wpColorPicker ) {
+					// Updates the swatch and the input; Iris then fires its own change.
+					$field.wpColorPicker( 'color', value );
+					return;
+				}
+				$field.val( value );
+			} );
+			// One refresh for the preview, range labels and anything else listening.
+			$fields.not( '.ml-gallery-color-picker' ).first().trigger( 'change' );
+			$fields.filter( 'input[type="range"]' ).trigger( 'input' );
+		} );
 
 		$( document ).on( 'change input', '[name^="ml_gallery_image_styles["]', applyImageStylesPreview );
 		$( document ).on( 'ml-gallery-image-added', applyImageStylesPreview );
@@ -1530,6 +1719,67 @@ function collectGalleryState() {
 		} );
 	} );
 
+	// ── Keyboard / single-pointer reorder (WCAG 2.1.1, 2.5.7) ─────────────── //
+
+	const arrowLeftSVG  = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="15 18 9 12 15 6"/></svg>';
+	const arrowRightSVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg>';
+
+	function addMoveButtons() {
+		$( '#ml-gallery-preview .ml-gallery-item' ).each( function () {
+			if ( $( this ).children( '.ml-gallery-move' ).length ) {
+				return;
+			}
+			$( '<div class="ml-gallery-move"></div>' )
+				.append( $( '<button type="button" class="ml-gallery-move-btn" data-move="-1"></button>' )
+					.attr( 'aria-label', i18n( 'moveEarlierLabel', 'Move earlier' ) ).html( arrowLeftSVG ) )
+				.append( $( '<button type="button" class="ml-gallery-move-btn" data-move="1"></button>' )
+					.attr( 'aria-label', i18n( 'moveLaterLabel', 'Move later' ) ).html( arrowRightSVG ) )
+				.appendTo( this );
+		} );
+		updateMoveButtons();
+	}
+
+	function updateMoveButtons() {
+		const $items = $( '#ml-gallery-preview .ml-gallery-item' );
+		$items.each( function ( i ) {
+			$( this ).find( '.ml-gallery-move-btn[data-move="-1"]' ).prop( 'disabled', 0 === i );
+			$( this ).find( '.ml-gallery-move-btn[data-move="1"]' ).prop( 'disabled', i === $items.length - 1 );
+		} );
+	}
+
+	$( document ).on( 'click', '.ml-gallery-move-btn', function ( e ) {
+		e.preventDefault();
+		const dir   = parseInt( $( this ).attr( 'data-move' ), 10 );
+		const $item = $( this ).closest( '.ml-gallery-item' );
+		const $to   = dir < 0 ? $item.prev( '.ml-gallery-item' ) : $item.next( '.ml-gallery-item' );
+		if ( ! $to.length ) {
+			return;
+		}
+		if ( dir < 0 ) {
+			$item.insertBefore( $to );
+		} else {
+			$item.insertAfter( $to );
+		}
+		syncHiddenField();
+
+		const $items = $( '#ml-gallery-preview .ml-gallery-item' );
+		const pos    = $items.index( $item ) + 1;
+		speak( i18n( 'movedLabel', 'Moved to position %1$d of %2$d.' )
+			.replace( '%1$d', pos ).replace( '%2$d', $items.length ) );
+
+		// Keep focus on the same control; if it is now disabled, use its sibling.
+		let $focus = $( this );
+		if ( $focus.prop( 'disabled' ) ) {
+			$focus = $item.find( '.ml-gallery-move-btn' ).not( ':disabled' ).first();
+		}
+		$focus.trigger( 'focus' );
+	} );
+
+	// Every add path ends with syncHiddenField(), which fires images-changed once per
+	// batch, so a 300-image import refreshes the buttons once rather than 300 times.
+	$( document ).on( 'ml-gallery:images-changed', addMoveButtons );
+	$( addMoveButtons );
+
 	// ── Image order ───────────────────────────────────────────────────────── //
 
 	// Add-on layouts (the ml_gallery_layouts filter) manage themselves: none of the grid,
@@ -1601,6 +1851,35 @@ function collectGalleryState() {
 		}
 		$( '.ml-image-order-notice' ).text( text ).prop( 'hidden', ! text );
 	}
+
+	// ── Colour picker button names (WCAG 4.1.2) ───────────────────────────── //
+
+	// wpColorPicker's swatch button is always named "Select Color", so every
+	// picker on the page sounds identical. Prefix it with the field's label.
+	$( function () {
+		setTimeout( function () {
+			$( '.ml-gallery-color-picker' ).each( function () {
+				const id     = this.id;
+				const $label = id ? $( 'label[for="' + id + '"]' ).first() : $();
+				const name   = $label.length ? $label.text().trim() : '';
+				const $btn   = $( this ).closest( '.wp-picker-container' ).find( '.wp-color-result' );
+				if ( name && $btn.length ) {
+					$btn.attr( 'aria-label', name + ': ' + ( $btn.find( '.wp-color-result-text' ).text().trim() || $btn.text().trim() ) );
+				}
+			} );
+		}, 0 );
+
+		// Initial pressed state for the Preview/Arrange and viewport toggles.
+		$( '.ml-mode-btn, .ml-viewport-btn' ).each( function () {
+			$( this ).attr( 'aria-pressed', String( $( this ).hasClass( 'is-active' ) ) );
+		} );
+
+		// Announce the post-redirect save result; a static notice is not read out.
+		const $saved = $( '.ml-save-notice .ml-save-notice-text, .ml-lightbox-content > .notice-success p' ).first();
+		if ( $saved.length ) {
+			setTimeout( function () { speak( $saved.text().trim() ); }, 500 );
+		}
+	} );
 
 	$( document ).on( 'change', '#ml_gallery_image_order', applyImageOrder );
 	$( document ).on( 'ml-gallery:images-changed', applyImageOrder );
@@ -1743,7 +2022,8 @@ function collectGalleryState() {
 		function setMode( mode ) {
 			$modes.attr( 'data-mode', mode );
 			$modes.find( '.ml-mode-btn' ).each( function () {
-				$( this ).toggleClass( 'is-active', $( this ).data( 'mode-target' ) === mode );
+				const on = $( this ).data( 'mode-target' ) === mode;
+				$( this ).toggleClass( 'is-active', on ).attr( 'aria-pressed', String( on ) );
 			} );
 			if ( mode === 'preview' ) {
 				renderPreview();
@@ -1760,7 +2040,8 @@ function collectGalleryState() {
 			const viewport = $( this ).data( 'viewport-target' );
 			$modes.attr( 'data-viewport', viewport );
 			$modes.find( '.ml-viewport-btn' ).each( function () {
-				$( this ).toggleClass( 'is-active', $( this ).data( 'viewport-target' ) === viewport );
+				const on = $( this ).data( 'viewport-target' ) === viewport;
+				$( this ).toggleClass( 'is-active', on ).attr( 'aria-pressed', String( on ) );
 			} );
 			if ( $modes.attr( 'data-mode' ) === 'preview' ) { renderPreview(); }
 		} );
@@ -1801,6 +2082,13 @@ function collectGalleryState() {
 	}
 
 	$( document ).on( 'change', '#ml_gallery_video_autoplay, #ml_gallery_video_autoplay_each', toggleMuteNote );
+
+	$( document ).on( 'change', '#ml_gallery_counter', function() {
+		$( '.ml-jump-to-slide-row' ).toggleClass( 'is-hidden', ! this.checked );
+	} );
+	$( document ).on( 'change', '#ml_gallery_thumbnails', function() {
+		$( '.ml-thumb-numbers-row' ).toggleClass( 'is-hidden', ! this.checked );
+	} );
 	$( document ).on( 'ml-gallery:images-changed ml-gallery-image-added', toggleVideoSettings );
 
 	// Poster picker. Every video tile carries one, and the caption modal hosts a

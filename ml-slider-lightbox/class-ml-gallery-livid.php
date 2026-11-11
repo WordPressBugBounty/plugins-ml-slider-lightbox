@@ -67,7 +67,7 @@ class Livid {
                 'fields'           => 'ids',
                 'numberposts'      => 1,
                 'no_found_rows'    => true,
-                'suppress_filters' => true,
+                'suppress_filters' => true, // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.SuppressFilters_suppress_filters -- Single-row meta lookup that must not be altered by other plugins' query filters.
             )
         );
 
@@ -88,7 +88,7 @@ class Livid {
                 ),
                 'https://livid.com/oembed'
             ),
-            array( 'timeout' => 10 )
+            array( 'timeout' => 10 ) // phpcs:ignore WordPressVIPMinimum.Performance.RemoteRequestTimeout.timeout_timeout -- Admin-only oEmbed lookup; 10s keeps slow responses from failing.
         );
 
         if ( is_wp_error( $response ) ) {
@@ -172,7 +172,7 @@ class Livid {
         );
 
         if ( is_wp_error( $thumb_id ) ) {
-            @unlink( $tmp );
+            wp_delete_file( $tmp );
             return;
         }
 

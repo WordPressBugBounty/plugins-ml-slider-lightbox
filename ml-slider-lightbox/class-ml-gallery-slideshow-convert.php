@@ -115,7 +115,7 @@ class MetaSliderLightboxSlideshowConverter {
                 'post_type'             => array( 'attachment', 'ml-slide' ),
                 'post_status'           => array( 'inherit', 'publish' ),
                 'lang'                  => '',
-                'posts_per_page'        => -1,
+                'posts_per_page'        => -1, // phpcs:ignore WordPressVIPMinimum.Performance.NoPaging.posts_per_page_posts_per_page -- Converts every slide of one slideshow.
                 'fields'                => 'ids',
                 'tax_query'             => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
                     array(

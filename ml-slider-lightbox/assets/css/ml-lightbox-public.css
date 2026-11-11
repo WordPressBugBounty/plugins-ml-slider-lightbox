@@ -46,6 +46,10 @@
     display: none !important;
 }
 
+.lg-outer[data-lg-slide-type='video'] .lg-download {
+    display: none;
+}
+
 /* ==========================================================================
    ACCESSIBILITY IMPROVEMENTS
    ========================================================================== */
@@ -297,6 +301,62 @@
 
 .lg-toolbar {
     z-index: 1083 !important;
+}
+
+.lg-toolbar .ml-lg-back-to-start svg {
+    width: 22px;
+    height: 22px;
+    vertical-align: middle;
+}
+
+.lg-toolbar .ml-lg-back-to-start:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.lg-counter .ml-lg-jump {
+    cursor: pointer;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+}
+
+.lg-counter .ml-lg-jump[hidden] {
+    display: none;
+}
+
+.lg-counter .ml-lg-jump-input {
+    width: 4.5em;
+    padding: 0 4px;
+    font: inherit;
+    color: #000;
+    background: #fff;
+    border: 0;
+    border-radius: 3px;
+}
+
+.lg-container.ml-thumb-numbers .lg-thumb {
+    counter-reset: ml-thumb;
+}
+
+.lg-container.ml-thumb-numbers .lg-thumb-item {
+    position: relative;
+    counter-increment: ml-thumb;
+}
+
+.lg-container.ml-thumb-numbers .lg-thumb-item::after {
+    content: counter(ml-thumb);
+    position: absolute;
+    left: 3px;
+    bottom: 3px;
+    min-width: 18px;
+    padding: 1px 4px;
+    font-size: 11px;
+    line-height: 14px;
+    text-align: center;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 3px;
+    pointer-events: none;
 }
 
 @supports not selector(:has(*)) {
@@ -840,4 +900,43 @@ img.ml-lightbox-enabled {
     .lg-backdrop {
         display: none !important;
     }
+}
+/* ==========================================================================
+   ACCESSIBILITY - KEYBOARD FOCUS (keyboard only; no change for mouse users)
+   ========================================================================== */
+
+/* lightGallery's own ring is a 1px dashed, 60% white line that disappears on
+   a light toolbar. currentColor follows the configured icon colour, which is
+   chosen to contrast with its own background. */
+.lg-container .lg-icon:focus-visible,
+.lg-container .lg-counter-current:focus-visible,
+.lg-container .ml-lg-back-to-start:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+}
+
+/* Thumbnails are made focusable by ml-lightgallery-init.js. */
+.lg-outer .lg-thumb-item:focus-visible {
+    opacity: 1;
+    outline: 2px solid #ffffff;
+    outline-offset: -2px;
+    box-shadow: inset 0 0 0 4px #000000;
+}
+
+.ml-sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* lightgallery.min.css uses ../images/loading.gif as the slide spinner, but the
+   file is not shipped. This stylesheet loads wherever lightGallery's does. */
+.lg-container .lg-outer .lg-item:not(.lg-start-end-progress) {
+	background-image: none;
 }

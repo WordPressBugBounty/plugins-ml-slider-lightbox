@@ -18,10 +18,12 @@ export default function Edit( { attributes, setAttributes } ) {
         } );
     }, [] );
 
-    const galleryOptions = ( galleries || [] ).map( ( gallery ) => ( {
-        value: gallery.id,
-        label: gallery.title?.rendered || __( '(no title)', 'ml-slider-lightbox' ),
-    } ) );
+    const galleryOptions = ( galleries || [] )
+        .filter( ( gallery ) => 'publish' === gallery.status )
+        .map( ( gallery ) => ( {
+            value: gallery.id,
+            label: gallery.title?.rendered || __( '(no title)', 'ml-slider-lightbox' ),
+        } ) );
 
     if ( ! galleryId || isSelecting ) {
         return (

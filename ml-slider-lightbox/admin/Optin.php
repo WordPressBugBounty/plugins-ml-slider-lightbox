@@ -79,7 +79,7 @@ class MLSliderLightbox_Optin
         wp_enqueue_script(
             'ml-lightbox-optin',
             ML_SLIDER_LIGHTBOX_URL . 'assets/js/ml-optin-modal.js',
-            array(),
+            array('wp-a11y'),
             $this->version,
             true
         );
@@ -135,7 +135,7 @@ class MLSliderLightbox_Optin
         // otherwise be stored and then fail validation on the way out.
         if (!is_email($email)) {
             wp_send_json_error(
-                array('message' => __('Please enter a valid email address.', 'ml-slider-lightbox')),
+                array('message' => __('Please enter a valid email address.', 'ml-slider-lightbox'), 'field' => 'email'),
                 400
             );
         }

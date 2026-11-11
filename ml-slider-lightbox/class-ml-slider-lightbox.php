@@ -12,7 +12,12 @@ if (!defined('ML_LIGHTGALLERY_LICENSE_KEY')) {
 
 class MetaSliderLightboxPlugin
 {
-    public $version = '2.38.0';
+    /**
+     * assets/images/gallery-white.svg as a data URI, so WordPress paints it with the admin color scheme.
+     */
+    const MENU_ICON = 'data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyBmaWxsPSIjZmZmZmZmIiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMTUgMjEgMTYyIDEwOSI+PGc+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNTIgMzEuMjc3MzQ0TDEzMi41IDMxLjI3NzM0NEExMS41IDExLjUgMCAwIDAgMTQ0IDQyLjc3NzM0NEwxNDQgMTIxLjI3NzM0NEMxNDQgMTIyLjMzOTg0NCAxNDMuNTc4MTI1IDEyMy4zNTU0NjkgMTQyLjgyODEyNSAxMjQuMTA1NDY5QzE0Mi4wNzgxMjUgMTI0Ljg1NTQ2OSAxNDEuMDYyNSAxMjUuMjc3MzQ0IDE0MCAxMjUuMjc3MzQ0TDUyIDEyNS4yNzczNDRDNTAuOTM3NSAxMjUuMjc3MzQ0IDQ5LjkyMTg3NSAxMjQuODU1NDY5IDQ5LjE3MTg3NSAxMjQuMTA1NDY5QzQ4LjQyMTg3NSAxMjMuMzU1NDY5IDQ4IDEyMi4zMzk4NDQgNDggMTIxLjI3NzM0NEw0OCAzNS4yNzczNDRDNDggMzQuMjE4NzUgNDguNDIxODc1IDMzLjE5OTIxOSA0OS4xNzE4NzUgMzIuNDQ5MjE5QzQ5LjkyMTg3NSAzMS42OTkyMTkgNTAuOTM3NSAzMS4yNzczNDQgNTIgMzEuMjc3MzQ0WiBNNTguMDMxMjUgOTcuOTY4NzVMODkuNDE3OTY5IDU4LjIxODc1TDk0LjU4OTg0NCA2NC43OTY4NzVMNjguMzc4OTA2IDk3Ljk2ODc1WiBNMTEwLjMxNjQwNiA5Ny45Njg3NUw5Ny4xMDkzNzUgODEuMjgxMjVMMTAyLjM1MTU2MiA3NC42MzY3MTlMMTIwLjgwMDc4MSA5Ny45Njg3NVogTTEyMy4xODM1OTQgOTcuOTY4NzVMMTAyLjI4MTI1IDcxLjUxNTYyNUw4MS4zODI4MTIgOTcuOTY4NzVMNzAuODk4NDM4IDk3Ljk2ODc1TDEwMi4yODEyNSA1OC4yMTg3NUwxMzMuNjY3OTY5IDk3Ljk2ODc1WiIvPjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTE0My44NDM3NSA0MC41MDc4MTJDMTQ4Ljg1NTQ2OSA0MC41MDc4MTIgMTUyLjkxNzk2OSAzNi40NDUzMTIgMTUyLjkxNzk2OSAzMS40MzM1OTRDMTUyLjkxNzk2OSAyNi40MjE4NzUgMTQ4Ljg1NTQ2OSAyMi4zNTkzNzUgMTQzLjg0Mzc1IDIyLjM1OTM3NUMxMzguODMyMDMxIDIyLjM1OTM3NSAxMzQuNzY5NTMxIDI2LjQyMTg3NSAxMzQuNzY5NTMxIDMxLjQzMzU5NEMxMzQuNzY5NTMxIDM2LjQ0NTMxMiAxMzguODMyMDMxIDQwLjUwNzgxMiAxNDMuODQzNzUgNDAuNTA3ODEyWiBNMTQwLjY4NzUgMjguMjc3MzQ0QzE0MS4wMjM0MzggMjcuOTQ1MzEyIDE0MS41NjI1IDI3Ljk0NTMxMiAxNDEuODkwNjI1IDI4LjI3NzM0NEwxNDMuODM5ODQ0IDMwLjIzMDQ2OUwxNDUuNzg5MDYyIDI4LjI3NzM0NEMxNDYuMTI1IDI3Ljk0NTMxMiAxNDYuNjYwMTU2IDI3Ljk0NTMxMiAxNDYuOTkyMTg4IDI4LjI3NzM0NEMxNDcuMzIwMzEyIDI4LjYxMzI4MSAxNDcuMzI0MjE5IDI5LjE1MjM0NCAxNDYuOTkyMTg4IDI5LjQ4MDQ2OUwxNDUuMDQyOTY5IDMxLjQyOTY4OEwxNDYuOTkyMTg4IDMzLjM3ODkwNkMxNDcuMzI0MjE5IDMzLjcxNDg0NCAxNDcuMzI0MjE5IDM0LjI1MzkwNiAxNDYuOTkyMTg4IDM0LjU4MjAzMUMxNDYuNjYwMTU2IDM0LjkxMDE1NiAxNDYuMTIxMDk0IDM0LjkxNDA2MiAxNDUuNzg5MDYyIDM0LjU4MjAzMUwxNDMuODM5ODQ0IDMyLjYzMjgxMkwxNDEuODkwNjI1IDM0LjU4MjAzMUMxNDEuNTU4NTk0IDM0LjkxNDA2MiAxNDEuMDE5NTMxIDM0LjkxNDA2MiAxNDAuNjg3NSAzNC41ODIwMzFDMTQwLjM1OTM3NSAzNC4yNSAxNDAuMzU1NDY5IDMzLjcxMDkzOCAxNDAuNjg3NSAzMy4zNzg5MDZMMTQyLjYzNjcxOSAzMS40Mjk2ODhMMTQwLjY4NzUgMjkuNDgwNDY5QzE0MC4zNTU0NjkgMjkuMTQ4NDM4IDE0MC4zNTU0NjkgMjguNjA5Mzc1IDE0MC42ODc1IDI4LjI3NzM0NFoiLz48L2c+PC9zdmc+Cg==';
+
+    public $version = '2.39.0';
     protected static $instance = null;
     private $supported_plugins = array();
 
@@ -80,6 +85,8 @@ class MetaSliderLightboxPlugin
         add_action('all_admin_notices', array($this, 'renderWelcomeBanner'), 11);
         add_filter('body_class', array($this, 'addContentFilteringBodyClass'));
         add_action( 'init', array( $this, 'store_plugin_data' ) );
+        add_filter( 'wp_privacy_personal_data_exporters', array( $this, 'registerPrivacyExporter' ) );
+        add_filter( 'wp_privacy_personal_data_erasers', array( $this, 'registerPrivacyEraser' ) );
     }
 
     public function addContentFilteringBodyClass($classes)
@@ -90,6 +97,146 @@ class MetaSliderLightboxPlugin
             $classes[] = 'ml-lightbox-included';
         }
         return $classes;
+    }
+
+    /**
+     * Register the personal data exporter with WordPress.
+     *
+     * @since 2.39.0
+     *
+     * @param array $exporters Registered exporters.
+     * @return array Exporters including this plugin's.
+     */
+    public function registerPrivacyExporter( $exporters )
+    {
+        $exporters['metaslider-lightbox'] = array(
+            'exporter_friendly_name' => __( 'MetaSlider Gallery', 'ml-slider-lightbox' ),
+            'callback'               => array( $this, 'exportPersonalData' ),
+        );
+
+        return $exporters;
+    }
+
+    /**
+     * Register the personal data eraser with WordPress.
+     *
+     * @since 2.39.0
+     *
+     * @param array $erasers Registered erasers.
+     * @return array Erasers including this plugin's.
+     */
+    public function registerPrivacyEraser( $erasers )
+    {
+        $erasers['metaslider-lightbox'] = array(
+            'eraser_friendly_name' => __( 'MetaSlider Gallery', 'ml-slider-lightbox' ),
+            'callback'             => array( $this, 'erasePersonalData' ),
+        );
+
+        return $erasers;
+    }
+
+    /**
+     * Export the opt-in email address and the site's opt-in status (when the
+     * address matches the stored opt-in email), and the matching user's opt-in
+     * answer.
+     *
+     * @since 2.39.0
+     *
+     * @param string $email_address Email address being exported.
+     * @param int    $page          Batch number (unused, everything fits in one).
+     * @return array Export data and done flag.
+     */
+    public function exportPersonalData( $email_address, $page = 1 )
+    {
+        $data = array();
+
+        if ( $this->isOptinEmail( $email_address ) ) {
+            $data[] = array(
+                'group_id'    => 'metaslider-lightbox',
+                'group_label' => __( 'MetaSlider Gallery', 'ml-slider-lightbox' ),
+                'item_id'     => 'metaslider-lightbox-optin-email',
+                'data'        => array(
+                    array(
+                        'name'  => __( 'Opt-in email address', 'ml-slider-lightbox' ),
+                        // The stored address, as held; the match ignores letter case.
+                        'value' => (string) get_option( \MLSliderLightbox_EmailCollection::OPTION_EMAIL, '' ),
+                    ),
+                    array(
+                        'name'  => __( 'Opt-in status', 'ml-slider-lightbox' ),
+                        'value' => get_option( \MLSliderLightbox_EmailCollection::OPTION_OPTIN ) ? __( 'Enabled', 'ml-slider-lightbox' ) : __( 'Disabled', 'ml-slider-lightbox' ),
+                    ),
+                ),
+            );
+        }
+
+        $user   = get_user_by( 'email', $email_address );
+        $status = $user ? get_user_option( \MLSliderLightbox_Optin::USER_STATUS, $user->ID ) : '';
+        if ( $status ) {
+            $data[] = array(
+                'group_id'    => 'metaslider-lightbox',
+                'group_label' => __( 'MetaSlider Gallery', 'ml-slider-lightbox' ),
+                'item_id'     => 'metaslider-lightbox-user-optin-status',
+                'data'        => array(
+                    array(
+                        'name'  => __( 'Opt-in answer', 'ml-slider-lightbox' ),
+                        'value' => (string) $status,
+                    ),
+                ),
+            );
+        }
+
+        return array(
+            'data' => $data,
+            'done' => true,
+        );
+    }
+
+    /**
+     * Whether $email_address is the stored opt-in email. Emails compare case-insensitively.
+     *
+     * @since 2.39.0
+     *
+     * @param string $email_address Email address to check.
+     * @return bool
+     */
+    private function isOptinEmail( $email_address )
+    {
+        $stored = (string) get_option( \MLSliderLightbox_EmailCollection::OPTION_EMAIL, '' );
+
+        return is_email( $email_address ) && '' !== $stored && 0 === strcasecmp( $stored, $email_address );
+    }
+
+    /**
+     * Erase the opt-in email and opt-in answer stored for an email address.
+     *
+     * @since 2.39.0
+     *
+     * @param string $email_address Email address being erased.
+     * @param int    $page          Batch number (unused, everything fits in one).
+     * @return array Eraser result with removed and retained flags.
+     */
+    public function erasePersonalData( $email_address, $page = 1 )
+    {
+        $removed = false;
+
+        if ( $this->isOptinEmail( $email_address ) ) {
+            delete_option( \MLSliderLightbox_EmailCollection::OPTION_EMAIL );
+            delete_option( \MLSliderLightbox_EmailCollection::OPTION_OPTIN );
+            delete_option( \MLSliderLightbox_EmailCollection::OPTION_SENT );
+            $removed = true;
+        }
+
+        $user = get_user_by( 'email', $email_address );
+        if ( $user && get_user_option( \MLSliderLightbox_Optin::USER_STATUS, $user->ID ) ) {
+            $removed = delete_user_option( $user->ID, \MLSliderLightbox_Optin::USER_STATUS, true ) || $removed;
+        }
+
+        return array(
+            'items_removed'  => $removed,
+            'items_retained' => false,
+            'messages'       => array(),
+            'done'           => true,
+        );
     }
 
     public function activationRedirect()
@@ -179,6 +326,11 @@ class MetaSliderLightboxPlugin
                 background: #f0f0f1;
                 color: #1d2327;
             }
+            .ml-welcome-banner__dismiss:focus-visible {
+                outline: 2px solid #2271b1;
+                outline-offset: 1px;
+                color: #1d2327;
+            }
             .ml-welcome-confetti {
                 position: absolute;
                 top: -16px;
@@ -211,16 +363,16 @@ class MetaSliderLightboxPlugin
                 $is_dot = (0 === $i % 3);
                 printf(
                     '<span class="ml-welcome-confetti" style="left:%d%%;width:%dpx;height:%dpx;border-radius:%s;background:%s;--drift:%dpx;--fall:%dpx;--spin:%ddeg;animation-duration:%ss;animation-delay:%dms"></span>',
-                    wp_rand(1, 97),
-                    $size,
-                    $is_dot ? $size : $size + wp_rand(3, 8),
+                    absint(wp_rand(1, 97)),
+                    absint($size),
+                    absint($is_dot ? $size : $size + wp_rand(3, 8)),
                     $is_dot ? '50%' : '1px',
                     esc_attr($confetti[$i % $palette]),
-                    wp_rand(-55, 55),
-                    wp_rand(120, 190),
-                    wp_rand(120, 900),
-                    wp_rand(110, 190) / 100,
-                    wp_rand(0, 650)
+                    intval(wp_rand(-55, 55)),
+                    absint(wp_rand(120, 190)),
+                    absint(wp_rand(120, 900)),
+                    floatval(wp_rand(110, 190) / 100),
+                    absint(wp_rand(0, 650))
                 );
             }
             ?>
@@ -232,8 +384,8 @@ class MetaSliderLightboxPlugin
                     <?php esc_html_e('You\'re all set. Create your first gallery to get started.', 'ml-slider-lightbox'); ?>
                 </p>
             </div>
-            <button type="button" class="ml-welcome-banner__dismiss" aria-label="<?php esc_attr_e('Dismiss', 'ml-slider-lightbox'); ?>" onclick="this.closest('.ml-welcome-banner').remove()">
-                <span class="dashicons dashicons-no-alt"></span>
+            <button type="button" class="ml-welcome-banner__dismiss" aria-label="<?php esc_attr_e('Dismiss this notice', 'ml-slider-lightbox'); ?>" onclick="var h=document.querySelector('.wrap h1');this.closest('.ml-welcome-banner').remove();if(h){h.setAttribute('tabindex','-1');h.focus();}">
+                <span class="dashicons dashicons-no-alt" aria-hidden="true"></span>
             </button>
         </div>
         <?php
@@ -275,7 +427,7 @@ class MetaSliderLightboxPlugin
         }
 
         $old_settings = get_option('metaslider_lightbox_general_options', array());
-        if (empty($old_settings)) {
+        if (empty($old_settings) || !is_array($old_settings)) {
             update_option('metaslider_lightbox_migration_done', true);
             return;
         }
@@ -385,7 +537,7 @@ class MetaSliderLightboxPlugin
             return;
         }
 
-        $appearance_options = get_option('metaslider_lightbox_appearance_options', array());
+        $appearance_options = self::getArrayOption('metaslider_lightbox_appearance_options');
 
         if (isset($appearance_options[$source_color_key]) || isset($appearance_options[$source_hover_key])) {
             $color = isset($appearance_options[$source_color_key]) ? $appearance_options[$source_color_key] : $default_color;
@@ -408,6 +560,40 @@ class MetaSliderLightboxPlugin
         update_option($flag_option, true);
     }
 
+    /**
+     * Read one of the plugin's settings options as an array. A stored scalar
+     * (e.g. '' or 'broken') is treated as empty instead of crashing the caller.
+     *
+     * @since 2.39.0
+     *
+     * @param string $name Option name.
+     * @return array
+     */
+    private static function getArrayOption($name)
+    {
+        $value = get_option($name, array());
+
+        return is_array($value) ? $value : array();
+    }
+
+    /**
+     * Whether WooCommerce products are excluded from manual processing. Uses the
+     * cached general options, where list settings are already normalised.
+     *
+     * @since 2.39.0
+     *
+     * @return bool
+     */
+    private function isProductExcludedFromManual()
+    {
+        $options = $this->getCachedGeneralOptions();
+        $excluded = isset($options['manual_exclude_post_types']) && is_array($options['manual_exclude_post_types'])
+            ? $options['manual_exclude_post_types']
+            : array();
+
+        return in_array('product', $excluded, true);
+    }
+
     public function migrateEnableOnAllMetaSliderSlideshows()
     {
         $flag = 'metaslider_lightbox_enable_on_all_ms_slideshows_migration_done';
@@ -415,7 +601,7 @@ class MetaSliderLightboxPlugin
             return;
         }
 
-        $options = get_option('metaslider_lightbox_content_options', array());
+        $options = self::getArrayOption('metaslider_lightbox_content_options');
         if (!isset($options['enable_on_all_metaslider_slideshows'])) {
             $options['enable_on_all_metaslider_slideshows'] = false;
             update_option('metaslider_lightbox_content_options', $options);
@@ -439,9 +625,9 @@ class MetaSliderLightboxPlugin
         if (!isset(self::$cached_options['general'])) {
             self::$cache_recursion_guard = true;
 
-            $content_options = get_option('metaslider_lightbox_content_options', array());
-            $manual_options = get_option('metaslider_lightbox_manual_options', array());
-            $appearance_options = get_option('metaslider_lightbox_appearance_options', array());
+            $content_options = self::getArrayOption('metaslider_lightbox_content_options');
+            $manual_options = self::getArrayOption('metaslider_lightbox_manual_options');
+            $appearance_options = self::getArrayOption('metaslider_lightbox_appearance_options');
 
             $default_options = array(
                 'enable_on_content' => true,
@@ -461,6 +647,14 @@ class MetaSliderLightboxPlugin
 
             $merged_options = array_merge($default_options, $content_options, $manual_options, $appearance_options);
 
+            // List settings are used with in_array()/array_merge(); a stored scalar
+            // is treated as empty, the same way the settings screen shows it.
+            foreach (array('exclude_pages', 'exclude_posts', 'exclude_post_types', 'manual_exclude_post_types') as $list_key) {
+                $merged_options[$list_key] = isset($merged_options[$list_key]) && is_array($merged_options[$list_key])
+                    ? $merged_options[$list_key]
+                    : array();
+            }
+
             self::$cached_options['general'] = $merged_options;
 
             self::$cache_recursion_guard = false;
@@ -477,12 +671,12 @@ class MetaSliderLightboxPlugin
     private function getCachedMetaSliderOptions()
     {
         if (self::$cache_recursion_guard) {
-            return get_option('ml_lightbox_options', array());
+            return self::getArrayOption('ml_lightbox_options');
         }
         
         if (!isset(self::$cached_options['metaslider'])) {
             self::$cache_recursion_guard = true;
-            self::$cached_options['metaslider'] = get_option('ml_lightbox_options', array());
+            self::$cached_options['metaslider'] = self::getArrayOption('ml_lightbox_options');
             self::$cache_recursion_guard = false;
         }
         return self::$cached_options['metaslider'];
@@ -497,7 +691,7 @@ class MetaSliderLightboxPlugin
     private function initializeDefaultOptions()
     {
         $general_options = get_option('metaslider_lightbox_general_options', false);
-        if ($general_options === false) {
+        if (!is_array($general_options)) {
             $default_general_options = array(
                 'background_color' => '#000000',
                 'button_color' => '#000000',
@@ -534,12 +728,13 @@ class MetaSliderLightboxPlugin
                 'exclude_post_types' => array('post'),
                 'exclude_css_selectors' => '',
             );
-            add_option('metaslider_lightbox_general_options', $default_general_options);
+            // update_option(): add_option() would not replace a stored non-array value.
+            update_option('metaslider_lightbox_general_options', $default_general_options);
             self::$cached_options['general'] = $default_general_options;
         }
 
         $metaslider_options = get_option('ml_lightbox_options', false);
-        if ($metaslider_options === false) {
+        if (!is_array($metaslider_options)) {
             $default_metaslider_options = array(
                 'show_arrows' => true,
                 'show_thumbnails' => true,
@@ -548,7 +743,7 @@ class MetaSliderLightboxPlugin
                 'show_captions' => true,
                 'gallery_schema' => true,
             );
-            add_option('ml_lightbox_options', $default_metaslider_options);
+            update_option('ml_lightbox_options', $default_metaslider_options);
             self::$cached_options['metaslider'] = $default_metaslider_options;
         }
     }
@@ -1103,7 +1298,8 @@ class MetaSliderLightboxPlugin
         }
 
         foreach ($this->supported_plugins as $name => $plugin) {
-            if ($path = $this->checkIfPluginIsActive($name, $plugin['location'])) {
+            $path = $this->checkIfPluginIsActive($name, $plugin['location']);
+            if ($path) {
                 if (isset($plugin['built_in']) && $plugin['built_in']) {
                     $active_lightbox_data = array(
                         'Name' => $name,
@@ -1223,8 +1419,9 @@ class MetaSliderLightboxPlugin
                     'MetaSlider Gallery requires MetaSlider and at least one other supported lightbox plugin to be installed and activated.',
                     'ml-slider-lightbox'
                 ); ?> <a href='https://wordpress.org/plugins/ml-slider-lightbox#description-header'
-                         target='_blank'><?php
-                            _e('More info', 'ml-slider-lightbox'); ?></a></p>
+                         target='_blank' rel='noopener'><?php
+                            _e('More info', 'ml-slider-lightbox'); ?><span class="screen-reader-text"> <?php
+                            esc_html_e('(opens in a new tab)', 'ml-slider-lightbox'); ?></span></a></p>
         </div>
         <?php
     }
@@ -1261,7 +1458,8 @@ class MetaSliderLightboxPlugin
         $lightbox_name = '';
 
         foreach ($this->supported_plugins as $name => $plugin) {
-            if ($path = $this->checkIfPluginIsActive($name, $plugin['location'])) {
+            $path = $this->checkIfPluginIsActive($name, $plugin['location']);
+            if ($path) {
                 if (isset($plugin['built_in']) && $plugin['built_in']) {
                     $active_lightbox_data = array(
                         'Name' => $name,
@@ -1293,9 +1491,10 @@ class MetaSliderLightboxPlugin
             $enabled = isset($settings['lightbox']) ? $settings['lightbox'] : null;
 
             $link = ! empty($lightbox_settings_url) ? sprintf(
-                "<br><a href='%s' target='_blank'>%s</a>",
-                admin_url($lightbox_settings_url),
-                __("Edit Global Settings", "ml-slider-lightbox")
+                "<br><a href='%s' target='_blank' rel='noopener'>%s<span class='screen-reader-text'> %s</span></a>",
+                esc_url(admin_url($lightbox_settings_url)),
+                esc_html__("Edit Global Settings", "ml-slider-lightbox"),
+                esc_html__("(opens in a new tab)", "ml-slider-lightbox")
             ) : '';
 
             $captions_value    = isset($settings['lightbox_captions'])    ? $settings['lightbox_captions']    : 'global';
@@ -1342,12 +1541,19 @@ class MetaSliderLightboxPlugin
                                 switchWrap.style.opacity = "0.5";
                             }
 
+                            if (!cb.hasAttribute("data-ml-locked")) {
+                                cb.setAttribute("data-ml-locked", "1");
+                                cb.setAttribute("aria-disabled", "true");
+                                cb.setAttribute("aria-describedby", ((cb.getAttribute("aria-describedby") || "") + " ml-global-gallery-notice-text").trim());
+                                cb.addEventListener("click", function(e) { e.preventDefault(); });
+                            }
+
                             if (document.getElementById("ml-global-gallery-notice")) return;
                             var row = cb.closest("tr");
                             if (!row || !row.parentNode) return;
                             var notice = document.createElement("tr");
                             notice.id = "ml-global-gallery-notice";
-                            notice.innerHTML = \'<td colspan="2"><div class="notice notice-info ms-crop-source-notice m-0 pt-2 pb-0 pl-2 pr-2"><p>' . wp_kses( $callout_msg, array( 'a' => array( 'href' => array() ) ) ) . '</p></div></td>\';
+                            notice.innerHTML = \'<td colspan="2"><div class="notice notice-info ms-crop-source-notice m-0 pt-2 pb-0 pl-2 pr-2"><p id="ml-global-gallery-notice-text">' . wp_kses( $callout_msg, array( 'a' => array( 'href' => array() ) ) ) . '</p></div></td>\';
                             row.parentNode.insertBefore(notice, row);
                         }
                         if (document.readyState === "loading") {
@@ -1668,6 +1874,20 @@ class MetaSliderLightboxPlugin
             'page_excluded' => $this->shouldExcludePage(),
             'manual_excluded' => $this->shouldExcludeManualForPostType(),
             'view_image_label' => __( 'View image', 'ml-slider-lightbox' ),
+            'toolbar_strings' => array(
+                'backToStart' => __( 'Back to start', 'ml-slider-lightbox' ),
+                'jumpToSlide' => __( 'Jump to slide', 'ml-slider-lightbox' ),
+            ),
+            // Screen-reader-only strings for the lightbox and gallery layouts.
+            'a11y_strings' => array(
+                'dialogLabel'   => __( 'Image gallery', 'ml-slider-lightbox' ),
+                'carouselLabel' => __( 'Gallery', 'ml-slider-lightbox' ),
+                /* translators: %d: slide number. */
+                'goToSlide'     => __( 'Go to slide %d', 'ml-slider-lightbox' ),
+                /* translators: 1: current slide number, 2: total slides. */
+                'slideOf'       => __( 'Slide %1$d of %2$d', 'ml-slider-lightbox' ),
+                'video'         => __( 'Video', 'ml-slider-lightbox' ),
+            ),
             // lightGallery core UI strings. Passed to lightGallery's `strings`
             // option so its built-in controls are translatable (they default to
             // hardcoded English otherwise). Keys must match LightGalleryCoreStrings.
@@ -2149,7 +2369,7 @@ class MetaSliderLightboxPlugin
                 <div class="ml-lightbox-header-content">
                     <div class="ml-lightbox-logo-title">
                         <div class="ml-lightbox-logo">
-                            <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="white">
+                            <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="white" aria-hidden="true" focusable="false">
                                 <g>
                                     <path d="M127.9,0C57.3,0,0,57.3,0,127.9c0,70.6,57.3,127.9,127.9,127.9c70.6,0,127.9-57.3,127.9-127.9C255.8,57.3,198.5,0,127.9,0z M16.4,177.1l92.5-117.5L124.2,79l-77.3,98.1H16.4z M170.5,177.1l-38.9-49.4l15.5-19.6l54.4,69H170.5z M208.5,177.1L146.9,99 l-61.6,78.2h-31l92.5-117.5l92.5,117.5H208.5z"/>
                                 </g>
@@ -2169,6 +2389,7 @@ class MetaSliderLightboxPlugin
             </div>
             
             <div class="ml-lightbox-content">
+                <hr class="wp-header-end">
         <?php
     }
 
@@ -2220,17 +2441,21 @@ class MetaSliderLightboxPlugin
         $disabled_attr = $disabled ? ' disabled' : '';
         $checked_attr = checked($checked, true, false);
         $unique_id = str_replace(['[', ']'], ['_', ''], $name);
+        $label_id = $unique_id . '-label';
+        $description_id = $unique_id . '-description';
+        $described_by = !empty($description) ? ' aria-describedby="' . esc_attr($description_id) . '"' : '';
 
         echo '<div class="ml-toggle-card">';
         echo '<div class="ml-toggle-content">';
-        echo '<h3 class="ml-toggle-title">' . esc_html($label) . '</h3>';
+        echo '<h3 class="ml-toggle-title" id="' . esc_attr($label_id) . '">' . esc_html($label) . '</h3>';
         if (!empty($description)) {
-            echo '<div class="ml-toggle-description">' . esc_html($description) . '</div>';
+            echo '<div class="ml-toggle-description" id="' . esc_attr($description_id) . '">' . esc_html($description) . '</div>';
         }
         echo '</div>';
         echo '<div class="ml-toggle-control">';
-        echo '<input type="checkbox" name="' . esc_attr($name) . '" value="1" id="' . esc_attr($unique_id) . '"' . $checked_attr . $disabled_attr . ' />';
-        echo '<span class="ml-toggle-switch" data-target="' . esc_attr($unique_id) . '"></span>';
+        // $checked_attr comes from checked(), $disabled_attr is a fixed string and $described_by is built from esc_attr(), so all are already safe.
+        echo '<input type="checkbox" role="switch" name="' . esc_attr($name) . '" value="1" id="' . esc_attr($unique_id) . '" aria-labelledby="' . esc_attr($label_id) . '"' . $described_by . $checked_attr . $disabled_attr . ' />'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+        echo '<span class="ml-toggle-switch" data-target="' . esc_attr($unique_id) . '" aria-hidden="true"></span>';
         echo '</div>';
         echo '</div>';
     }
@@ -2271,7 +2496,7 @@ class MetaSliderLightboxPlugin
         wp_enqueue_script(
             'ml-lightbox-admin-script',
             plugin_dir_url(__FILE__) . 'assets/js/ml-lightbox-admin.js',
-            array('jquery', 'wp-color-picker', 'ml-select2', 'ml-tipsy', 'wp-i18n', 'ml-lightbox-trigger'),
+            array('jquery', 'wp-color-picker', 'ml-select2', 'ml-tipsy', 'wp-i18n', 'wp-a11y', 'ml-lightbox-trigger'),
             $this->version,
             true
         );
@@ -2290,7 +2515,11 @@ class MetaSliderLightboxPlugin
                 'select_cpt_to' => __('Select %1$s to %2$s...', 'ml-slider-lightbox'),
                 'select_post_types_to_exclude' => __('Select post types to exclude', 'ml-slider-lightbox'),
                 'include' => __('Include', 'ml-slider-lightbox'),
-                'exclude' => __('Exclude', 'ml-slider-lightbox')
+                'exclude' => __('Exclude', 'ml-slider-lightbox'),
+                'exclude_by_css_selector' => __('Exclude by CSS selector', 'ml-slider-lightbox'),
+                /* translators: 1: field group or label, e.g. "Arrows: Icon Hover". 2: button text "Select Color". */
+                'color_button' => __('%1$s: %2$s', 'ml-slider-lightbox'),
+                'select_color' => __('Select Color', 'ml-slider-lightbox')
             )
         );
     }
@@ -2311,7 +2540,7 @@ class MetaSliderLightboxPlugin
             'manage_options',
             'metaslider-lightbox',
             array($this, 'renderMainPage'),
-            'data:image/svg+xml;base64,' . base64_encode(file_get_contents(ML_SLIDER_LIGHTBOX_PATH . 'assets/images/gallery-white.svg'))
+            self::MENU_ICON
         );
 
         add_submenu_page(
@@ -2359,21 +2588,30 @@ class MetaSliderLightboxPlugin
         $current_tab = isset($_GET['tab']) ? sanitize_key($_GET['tab']) : 'detection';
 
         $tabs = array(
-            'detection' => '🎯 ' . __('Automatic Mode', 'ml-slider-lightbox'),
-            'manual' => '👆 ' . __('Manual Mode', 'ml-slider-lightbox'),
-            'appearance' => '🎨 ' . __('Appearance', 'ml-slider-lightbox'),
-            'behavior' => '⚙️ ' . __('Behavior', 'ml-slider-lightbox')
+            'detection' => __('Automatic Mode', 'ml-slider-lightbox'),
+            'manual' => __('Manual Mode', 'ml-slider-lightbox'),
+            'appearance' => __('Appearance', 'ml-slider-lightbox'),
+            'behavior' => __('Behavior', 'ml-slider-lightbox')
+        );
+
+        // Decorative; hidden from assistive technology so tab names read cleanly.
+        $tab_icons = array(
+            'detection' => '🎯',
+            'manual' => '👆',
+            'appearance' => '🎨',
+            'behavior' => '⚙️'
         );
 
         $this->renderAdminHeader('metaslider-lightbox', $tabs);
         do_action( 'metaslider_lightbox_admin_notices' );
         ?>
-        
+
         <!-- Tab Navigation -->
-        <nav class="nav-tab-wrapper">
+        <nav class="nav-tab-wrapper" aria-label="<?php esc_attr_e('Settings sections', 'ml-slider-lightbox'); ?>">
             <?php foreach ($tabs as $tab_key => $tab_name) : ?>
-                <a href="?page=metaslider-lightbox&tab=<?php echo esc_attr($tab_key); ?>" 
-                   class="nav-tab <?php echo $current_tab === $tab_key ? 'nav-tab-active' : ''; ?>">
+                <a href="?page=metaslider-lightbox&tab=<?php echo esc_attr($tab_key); ?>"
+                   class="nav-tab <?php echo $current_tab === $tab_key ? 'nav-tab-active' : ''; ?>"<?php echo $current_tab === $tab_key ? ' aria-current="page"' : ''; ?>>
+                    <span aria-hidden="true"><?php echo esc_html($tab_icons[$tab_key]); ?></span>
                     <?php echo esc_html($tab_name); ?>
                 </a>
             <?php endforeach; ?>
@@ -2383,7 +2621,7 @@ class MetaSliderLightboxPlugin
             <?php
             if (isset($_GET['settings-updated']) && $_GET['settings-updated'] === 'true') {
                 echo '<div class="notice notice-success is-dismissible ml-lightbox-notice-success">';
-                echo '<p>' . __('Settings saved successfully!', 'ml-slider-lightbox') . '</p>';
+                echo '<p>' . esc_html__('Settings saved successfully!', 'ml-slider-lightbox') . '</p>';
                 echo '</div>';
                 $this->renderOptinSaveNotice();
             }
@@ -2714,7 +2952,8 @@ class MetaSliderLightboxPlugin
             __('Background Color', 'ml-slider-lightbox'),
             array($this, 'backgroundColorCallback'),
             'metaslider_lightbox_appearance',
-            'metaslider_lightbox_appearance_background'
+            'metaslider_lightbox_appearance_background',
+            array('label_for' => 'ml-appearance-background-color')
         );
 
         add_settings_field(
@@ -2722,7 +2961,8 @@ class MetaSliderLightboxPlugin
             __('Background Opacity', 'ml-slider-lightbox'),
             array($this, 'backgroundOpacityCallback'),
             'metaslider_lightbox_appearance',
-            'metaslider_lightbox_appearance_background'
+            'metaslider_lightbox_appearance_background',
+            array('label_for' => 'ml-appearance-background-opacity')
         );
 
         add_settings_field(
@@ -2730,7 +2970,8 @@ class MetaSliderLightboxPlugin
             __('Autoplay Progress Bar Color', 'ml-slider-lightbox'),
             array($this, 'autoplayProgressBarColorCallback'),
             'metaslider_lightbox_appearance',
-            'metaslider_lightbox_appearance_background'
+            'metaslider_lightbox_appearance_background',
+            array('label_for' => 'ml-appearance-autoplay-progress-bar-color')
         );
 
         add_settings_field(
@@ -2786,7 +3027,8 @@ class MetaSliderLightboxPlugin
             __('Button Text', 'ml-slider-lightbox'),
             array($this, 'buttonTextCallback'),
             'metaslider_lightbox_appearance',
-            'metaslider_lightbox_appearance_buttons'
+            'metaslider_lightbox_appearance_buttons',
+            array('label_for' => 'ml-appearance-button-text')
         );
 
         add_settings_field(
@@ -2794,7 +3036,8 @@ class MetaSliderLightboxPlugin
             __('Button Position', 'ml-slider-lightbox'),
             array($this, 'lightboxButtonPositionCallback'),
             'metaslider_lightbox_appearance',
-            'metaslider_lightbox_appearance_buttons'
+            'metaslider_lightbox_appearance_buttons',
+            array('label_for' => 'ml-appearance-lightbox-button-position')
         );
 
         /**
@@ -2870,10 +3113,6 @@ class MetaSliderLightboxPlugin
             'metaslider_lightbox_behavior_email'
         );
 
-        if (!$this->isProPluginActive()) {
-
-        }
-
         /*
          * MANUAL OPTIONS TAB
          */
@@ -2905,15 +3144,15 @@ class MetaSliderLightboxPlugin
     public function sanitizeContentOptions($input)
     {
         if (!current_user_can('manage_options')) {
-            return get_option('metaslider_lightbox_content_options', array());
+            return self::getArrayOption('metaslider_lightbox_content_options');
         }
 
-        if (!isset($_POST['_wpnonce']) || !wp_verify_nonce($_POST['_wpnonce'], 'metaslider_lightbox_content-options')) {
-            return get_option('metaslider_lightbox_content_options', array());
+        if (!isset($_POST['_wpnonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_wpnonce'])), 'metaslider_lightbox_content-options')) {
+            return self::getArrayOption('metaslider_lightbox_content_options');
         }
 
         if (!is_array($input)) {
-            return get_option('metaslider_lightbox_content_options', array());
+            return self::getArrayOption('metaslider_lightbox_content_options');
         }
 
         $sanitized = array();
@@ -2982,11 +3221,11 @@ class MetaSliderLightboxPlugin
     {
 
         if (!current_user_can('manage_options')) {
-            return get_option('metaslider_lightbox_manual_options', array());
+            return self::getArrayOption('metaslider_lightbox_manual_options');
         }
 
-        if (!isset($_POST['_wpnonce']) || !wp_verify_nonce($_POST['_wpnonce'], 'metaslider_lightbox_manual-options')) {
-            return get_option('metaslider_lightbox_manual_options', array());
+        if (!isset($_POST['_wpnonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_wpnonce'])), 'metaslider_lightbox_manual-options')) {
+            return self::getArrayOption('metaslider_lightbox_manual_options');
         }
 
         if ($input === null) {
@@ -2994,7 +3233,7 @@ class MetaSliderLightboxPlugin
         }
 
         if (!is_array($input)) {
-            return get_option('metaslider_lightbox_manual_options', array());
+            return self::getArrayOption('metaslider_lightbox_manual_options');
         }
 
         $sanitized = array();
@@ -3007,10 +3246,6 @@ class MetaSliderLightboxPlugin
             $sanitized['manual_exclude_post_types'] = array();
         }
 
-        $current_options = get_option('metaslider_lightbox_manual_options', array());
-        if (isset($current_options['override_link_to_media'])) {
-        }
-
         if (isset(self::$cached_options['general'])) {
             unset(self::$cached_options['general']);
         }
@@ -3021,15 +3256,15 @@ class MetaSliderLightboxPlugin
     public function sanitizeAppearanceOptions($input)
     {
         if (!current_user_can('manage_options')) {
-            return get_option('metaslider_lightbox_appearance_options', array());
+            return self::getArrayOption('metaslider_lightbox_appearance_options');
         }
 
-        if (!isset($_POST['_wpnonce']) || !wp_verify_nonce($_POST['_wpnonce'], 'metaslider_lightbox_appearance-options')) {
-            return get_option('metaslider_lightbox_appearance_options', array());
+        if (!isset($_POST['_wpnonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_wpnonce'])), 'metaslider_lightbox_appearance-options')) {
+            return self::getArrayOption('metaslider_lightbox_appearance_options');
         }
 
         if (!is_array($input)) {
-            return get_option('metaslider_lightbox_appearance_options', array());
+            return self::getArrayOption('metaslider_lightbox_appearance_options');
         }
 
         $sanitized = array();
@@ -3166,7 +3401,7 @@ class MetaSliderLightboxPlugin
             return $this->getCachedMetaSliderOptions();
         }
 
-        if (!isset($_POST['_wpnonce']) || !wp_verify_nonce($_POST['_wpnonce'], 'metaslider_lightbox_settings-options')) {
+        if (!isset($_POST['_wpnonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_wpnonce'])), 'metaslider_lightbox_settings-options')) {
             return $this->getCachedMetaSliderOptions();
         }
 
@@ -3187,23 +3422,23 @@ class MetaSliderLightboxPlugin
 
     public function generalSettingsSectionCallback()
     {
-        echo '<p>' . __('Configure general gallery settings that apply site-wide.', 'ml-slider-lightbox') . '</p>';
+        echo '<p>' . esc_html__('Configure general gallery settings that apply site-wide.', 'ml-slider-lightbox') . '</p>';
     }
 
     public function metasliderSettingsSectionCallback()
     {
-        echo '<p>' . __('Configure settings specific to MetaSlider Gallery functionality.', 'ml-slider-lightbox') . '</p>';
+        echo '<p>' . esc_html__('Configure settings specific to MetaSlider Gallery functionality.', 'ml-slider-lightbox') . '</p>';
     }
 
     public function contentWhereCallback()
     {
-        echo '<p>' . __('Select where the gallery will be enabled automatically.', 'ml-slider-lightbox') . '</p>';
+        echo '<p>' . esc_html__('Select where the gallery will be enabled automatically.', 'ml-slider-lightbox') . '</p>';
     }
 
 
     public function contentExclusionsCallback()
     {
-        echo '<p>' . __('Choose how to filter content for gallery processing and specify which pages, posts, or selectors to include or exclude.', 'ml-slider-lightbox') . '</p>';
+        echo '<p>' . esc_html__('Choose how to filter content for gallery processing and specify which pages, posts, or selectors to include or exclude.', 'ml-slider-lightbox') . '</p>';
     }
 
     public function contentProcessingModeCallback()
@@ -3218,7 +3453,7 @@ class MetaSliderLightboxPlugin
         ?>
         <div class="ml-settings-field ml-processing-mode-field">
             <div class="ml-settings-field-content">
-                <h3 class="ml-settings-field-title">
+                <h3 class="ml-settings-field-title" id="ml-processing-mode-title">
                     <?php echo esc_html__('Processing Mode', 'ml-slider-lightbox'); ?>
                 </h3>
                 <div class="ml-settings-field-description ml-mode-description" id="exclude-description" style="<?php echo $mode === 'exclude' ? '' : 'display: none;'; ?>">
@@ -3229,7 +3464,7 @@ class MetaSliderLightboxPlugin
                 </div>
             </div>
             <div class="ml-settings-field-control">
-                <div class="ml-toggle-container">
+                <div class="ml-toggle-container" role="radiogroup" aria-labelledby="ml-processing-mode-title">
                     <label class="ml-toggle-button <?php echo $mode === 'include' ? 'active' : ''; ?>" data-mode="include">
                         <input type="radio" name="metaslider_lightbox_content_options[content_processing_mode]" value="include" <?php checked($mode, 'include'); ?>>
                         <strong><?php echo esc_html__('Inclusion Mode', 'ml-slider-lightbox'); ?></strong>
@@ -3378,8 +3613,9 @@ class MetaSliderLightboxPlugin
             $color = $default;
         }
 
-        echo '<input type="text" class="ml-color-picker" name="metaslider_lightbox_appearance_options[' . esc_attr($key) . ']" value="' . esc_attr($color) . '" />';
-        echo '<p class="description">' . $description . '</p>';
+        $field_id = 'ml-appearance-' . str_replace('_', '-', $key);
+        echo '<input type="text" class="ml-color-picker" id="' . esc_attr($field_id) . '" name="metaslider_lightbox_appearance_options[' . esc_attr($key) . ']" value="' . esc_attr($color) . '" aria-describedby="' . esc_attr($field_id . '-description') . '" />';
+        echo '<p class="description" id="' . esc_attr($field_id . '-description') . '">' . wp_kses_post($description) . '</p>';
     }
 
     public function backgroundColorCallback()
@@ -3416,8 +3652,8 @@ class MetaSliderLightboxPlugin
         $options = $this->getCachedGeneralOptions();
         $text = isset($options['button_text']) ? $options['button_text'] : __('Open in Gallery', 'ml-slider-lightbox');
 
-        echo '<input type="text" name="metaslider_lightbox_appearance_options[button_text]" value="' . esc_attr($text) . '" class="regular-text" />';
-        echo '<p class="description">' . __('Custom text for gallery buttons. This text will appear on all "Open in Gallery" buttons throughout the site.', 'ml-slider-lightbox') . '</p>';
+        echo '<input type="text" id="ml-appearance-button-text" name="metaslider_lightbox_appearance_options[button_text]" value="' . esc_attr($text) . '" class="regular-text" aria-describedby="ml-appearance-button-text-description" />';
+        echo '<p class="description" id="ml-appearance-button-text-description">' . esc_html__('Custom text for gallery buttons. This text will appear on all "Open in Gallery" buttons throughout the site.', 'ml-slider-lightbox') . '</p>';
     }
 
     public function closeButtonPositionCallback()
@@ -3436,14 +3672,14 @@ class MetaSliderLightboxPlugin
             'bottom-left' => __('Bottom Left', 'ml-slider-lightbox')
         );
 
-        echo '<select name="metaslider_lightbox_appearance_options[close_button_position]">';
+        echo '<select id="ml-appearance-close-button-position" name="metaslider_lightbox_appearance_options[close_button_position]" aria-describedby="ml-appearance-close-button-position-description">';
         foreach ($positions as $value => $label) {
             echo '<option value="' . esc_attr($value) . '"' . selected($position, $value, false) . '>';
             echo esc_html($label);
             echo '</option>';
         }
         echo '</select>';
-        echo '<p class="description">' . __('Choose where to position the close button (X) in the gallery overlay.', 'ml-slider-lightbox') . '</p>';
+        echo '<p class="description" id="ml-appearance-close-button-position-description">' . esc_html__('Choose where to position the close button (X) in the gallery overlay.', 'ml-slider-lightbox') . '</p>';
     }
 
     public function lightboxButtonPositionCallback()
@@ -3462,14 +3698,14 @@ class MetaSliderLightboxPlugin
             'bottom-left' => __('Bottom Left', 'ml-slider-lightbox')
         );
 
-        echo '<select name="metaslider_lightbox_appearance_options[lightbox_button_position]">';
+        echo '<select id="ml-appearance-lightbox-button-position" name="metaslider_lightbox_appearance_options[lightbox_button_position]" aria-describedby="ml-appearance-lightbox-button-position-description">';
         foreach ($positions as $value => $label) {
             echo '<option value="' . esc_attr($value) . '"' . selected($position, $value, false) . '>';
             echo esc_html($label);
             echo '</option>';
         }
         echo '</select>';
-        echo '<p class="description">' . __('Choose where to position "Open in Gallery" buttons within slides, images, galleries, and videos.', 'ml-slider-lightbox') . '</p>';
+        echo '<p class="description" id="ml-appearance-lightbox-button-position-description">' . esc_html__('Choose where to position "Open in Gallery" buttons within slides, images, galleries, and videos.', 'ml-slider-lightbox') . '</p>';
     }
 
     public function arrowColorCallback()
@@ -3547,7 +3783,7 @@ class MetaSliderLightboxPlugin
 
         $options = $this->getCachedGeneralOptions();
 
-        echo '<div class="ml-color-inline">';
+        echo '<div class="ml-color-inline" role="group">';
         foreach ($fields as $field) {
             $key = $field['key'];
             $fallback_key = isset($field['fallback']) ? $field['fallback'] : null;
@@ -3560,8 +3796,11 @@ class MetaSliderLightboxPlugin
                 $color = $field['default'];
             }
 
+            $field_id = 'ml-appearance-' . str_replace('_', '-', $key);
+
             echo '<div class="ml-color-field" data-label="' . esc_attr($field['label']) . '">';
-            echo '<input type="text" class="ml-color-picker" name="metaslider_lightbox_appearance_options[' . esc_attr($key) . ']" value="' . esc_attr($color) . '" />';
+            echo '<label for="' . esc_attr($field_id) . '" id="' . esc_attr($field_id . '-label') . '" class="screen-reader-text">' . esc_html($field['label']) . '</label>';
+            echo '<input type="text" class="ml-color-picker" id="' . esc_attr($field_id) . '" name="metaslider_lightbox_appearance_options[' . esc_attr($key) . ']" value="' . esc_attr($color) . '" />';
             echo '</div>';
         }
         echo '</div>';
@@ -3616,10 +3855,10 @@ class MetaSliderLightboxPlugin
         $opacity = isset($options['background_opacity']) ? $options['background_opacity'] : '0.9';
 
         echo '<div style="position: relative; display: inline-block;">';
-        echo '<input type="range" name="metaslider_lightbox_appearance_options[background_opacity]" min="0" max="1" step="0.1" value="' . esc_attr($opacity) . '" oninput="this.nextElementSibling.value = this.value" />';
-        echo '<output>' . esc_html($opacity) . '</output>';
+        echo '<input type="range" id="ml-appearance-background-opacity" name="metaslider_lightbox_appearance_options[background_opacity]" min="0" max="1" step="0.1" value="' . esc_attr($opacity) . '" aria-describedby="ml-appearance-background-opacity-description" oninput="this.nextElementSibling.value = this.value" />';
+        echo '<output for="ml-appearance-background-opacity" aria-hidden="true">' . esc_html($opacity) . '</output>';
         echo '</div>';
-        echo '<p class="description">' . __('Set the opacity of the gallery background (0 = transparent, 1 = opaque).', 'ml-slider-lightbox') . '</p>';
+        echo '<p class="description" id="ml-appearance-background-opacity-description">' . esc_html__('Set the opacity of the gallery background (0 = transparent, 1 = opaque).', 'ml-slider-lightbox') . '</p>';
     }
 
     public function autoplayProgressBarColorCallback()
@@ -3657,17 +3896,17 @@ class MetaSliderLightboxPlugin
 
     public function appearanceBackgroundCallback()
     {
-        echo '<p>' . __('Customize the gallery background and overlay appearance.', 'ml-slider-lightbox') . '</p>';
+        echo '<p>' . esc_html__('Customize the gallery background and overlay appearance.', 'ml-slider-lightbox') . '</p>';
     }
 
     public function appearanceIconsCallback()
     {
-        echo '<p>' . __('Customize navigation icons (close, previous, next arrows) for gallery.', 'ml-slider-lightbox') . '</p>';
+        echo '<p>' . esc_html__('Customize navigation icons (close, previous, next arrows) for gallery.', 'ml-slider-lightbox') . '</p>';
     }
 
     public function appearanceButtonsCallback()
     {
-        echo '<p>' . __('Customize the "Open in Gallery" buttons that can be added to slides, images, galleries, and videos.', 'ml-slider-lightbox') . '</p>';
+        echo '<p>' . esc_html__('Customize the "Open in Gallery" buttons that can be added to slides, images, galleries, and videos.', 'ml-slider-lightbox') . '</p>';
     }
 
     /**
@@ -3706,7 +3945,7 @@ class MetaSliderLightboxPlugin
 
     public function behaviorNavigationCallback()
     {
-        echo '<p>' . __('Configure navigation and control options that apply to all MetaSlider galleries.', 'ml-slider-lightbox') . '</p>';
+        echo '<p>' . esc_html__('Configure navigation and control options that apply to all MetaSlider galleries.', 'ml-slider-lightbox') . '</p>';
     }
 
     public function behaviorSeoCallback()
@@ -3775,9 +4014,12 @@ class MetaSliderLightboxPlugin
 
         $email_option = \MLSliderLightbox_EmailCollection::OPTION_EMAIL;
 
+        // This runs as a Settings API sanitize callback, so options.php has already checked the nonce.
+        // phpcs:disable WordPress.Security.NonceVerification.Missing
         $email = isset($_POST[$email_option])
             ? sanitize_email(wp_unslash($_POST[$email_option]))
             : get_option($email_option, '');
+        // phpcs:enable WordPress.Security.NonceVerification.Missing
 
         return is_email($email) ? '1' : '';
     }
@@ -3865,14 +4107,16 @@ class MetaSliderLightboxPlugin
 
         echo '<div class="ml-toggle-card">';
         echo '<div class="ml-toggle-content">';
-        echo '<h3 class="ml-toggle-title">' . esc_html__('How visitors open images', 'ml-slider-lightbox') . '</h3>';
-        echo '<div class="ml-toggle-description">' . esc_html__('Choose whether clicking the image, an icon, or a button opens the gallery.', 'ml-slider-lightbox') . '</div>';
+        echo '<h3 class="ml-toggle-title" id="ml-trigger-mode-title">' . esc_html__('How visitors open images', 'ml-slider-lightbox') . '</h3>';
+        echo '<div class="ml-toggle-description" id="ml-trigger-mode-description">' . esc_html__('Choose whether clicking the image, an icon, or a button opens the gallery.', 'ml-slider-lightbox') . '</div>';
         echo '</div>';
         echo '<div class="ml-toggle-control">';
         TriggerControl::render(array(
             'name_show' => 'ml_lightbox_options[show_lightbox_button]',
             'name_icon' => 'ml_lightbox_options[use_icon_instead_of_button]',
             'mode'      => $mode,
+            'labelledby'  => 'ml-trigger-mode-title',
+            'describedby' => 'ml-trigger-mode-description',
         ));
         echo '</div>';
         echo '</div>';
@@ -3940,7 +4184,7 @@ class MetaSliderLightboxPlugin
                     if (!empty($pages)) {
                         foreach ($pages as $page) {
                             $selected = in_array($page->ID, $selected_pages) ? 'selected' : '';
-                            echo '<option value="' . esc_attr($page->ID) . '" ' . $selected . '>';
+                            echo '<option value="' . esc_attr($page->ID) . '" ' . esc_attr($selected) . '>';
                             echo esc_html($page->post_title);
                             echo '</option>';
                         }
@@ -3988,7 +4232,7 @@ class MetaSliderLightboxPlugin
                     if (!empty($posts)) {
                         foreach ($posts as $post) {
                             $selected = in_array($post->ID, $selected_posts) ? 'selected' : '';
-                            echo '<option value="' . esc_attr($post->ID) . '" ' . $selected . '>';
+                            echo '<option value="' . esc_attr($post->ID) . '" ' . esc_attr($selected) . '>';
                             echo esc_html($post->post_title);
                             echo '</option>';
                         }
@@ -4047,10 +4291,10 @@ class MetaSliderLightboxPlugin
             <div class="ml-settings-field">
                 <div class="ml-settings-field-content">
                     <h3 class="ml-settings-field-title ml-mode-title" data-mode-noun="<?php echo esc_attr(sprintf(__('specific %s', 'ml-slider-lightbox'), $cpt_label)); ?>">
-                        <?php echo sprintf(esc_html__('%s specific %s', 'ml-slider-lightbox'), $action_label, esc_html($cpt_label)); ?>
+                        <?php echo sprintf(esc_html__('%s specific %s', 'ml-slider-lightbox'), esc_html($action_label), esc_html($cpt_label)); ?>
                     </h3>
                     <div class="ml-settings-field-description ml-filter-description" data-exclude-text="<?php echo esc_attr(sprintf(__('Shows up to 100 most recent %s. Type to search.', 'ml-slider-lightbox'), strtolower($cpt_label))); ?>" data-include-text="<?php echo esc_attr(sprintf(__('Shows up to 100 most recent %s. Type to search.', 'ml-slider-lightbox'), strtolower($cpt_label))); ?>">
-                        <?php echo sprintf(esc_html__('Shows up to 100 most recent %s. Type to search.', 'ml-slider-lightbox'), strtolower($cpt_label)); ?>
+                        <?php echo sprintf(esc_html__('Shows up to 100 most recent %s. Type to search.', 'ml-slider-lightbox'), esc_html(strtolower($cpt_label))); ?>
                     </div>
                 </div>
                 <div class="ml-settings-field-control">
@@ -4058,7 +4302,7 @@ class MetaSliderLightboxPlugin
                         <?php
                         foreach ($items as $item) {
                             $selected = in_array($item->ID, $selected_items) ? 'selected' : '';
-                            echo '<option value="' . esc_attr($item->ID) . '" ' . $selected . '>';
+                            echo '<option value="' . esc_attr($item->ID) . '" ' . esc_attr($selected) . '>';
                             echo esc_html($item->post_title);
                             echo '</option>';
                         }
@@ -4080,7 +4324,7 @@ class MetaSliderLightboxPlugin
             return;
         }
 
-        $content_options = get_option('metaslider_lightbox_content_options', array());
+        $content_options = self::getArrayOption('metaslider_lightbox_content_options');
         $selected_post_types = isset($content_options['exclude_post_types']) ? $content_options['exclude_post_types'] : array();
 
         $mode = isset($content_options['content_processing_mode']) ? $content_options['content_processing_mode'] : 'include';
@@ -4111,7 +4355,7 @@ class MetaSliderLightboxPlugin
                     if (!empty($post_types)) {
                         foreach ($post_types as $post_type) {
                             $selected = in_array($post_type->name, $selected_post_types) ? 'selected' : '';
-                            echo '<option value="' . esc_attr($post_type->name) . '" ' . $selected . '>';
+                            echo '<option value="' . esc_attr($post_type->name) . '" ' . esc_attr($selected) . '>';
                             echo esc_html($post_type->label . ' (' . $post_type->name . ')');
                             echo '</option>';
                         }
@@ -4207,14 +4451,14 @@ class MetaSliderLightboxPlugin
 
     public function proMediaPreviewCallback()
     {
-        echo '<p>' . __('Enhanced media handling and video playback features for professional galleries.', 'ml-slider-lightbox') . '</p>';
+        echo '<p>' . esc_html__('Enhanced media handling and video playback features for professional galleries.', 'ml-slider-lightbox') . '</p>';
         echo '<div class="ml-lightbox-notice" style="background: #fff8e5; border-left: 4px solid #ffb900; padding: 12px; margin: 15px 0;">';
         echo '<p><strong>🎆 Pro Features Preview</strong> - Enhanced video support with autoplay and quality controls.</p>';
         echo '</div>';
     }
     public function proAdvancedPreviewCallback()
     {
-        echo '<p>' . __('Advanced features for professional lightbox implementations.', 'ml-slider-lightbox') . '</p>';
+        echo '<p>' . esc_html__('Advanced features for professional lightbox implementations.', 'ml-slider-lightbox') . '</p>';
         echo '<div class="ml-lightbox-notice" style="background: #fff8e5; border-left: 4px solid #ffb900; padding: 12px; margin: 15px 0;">';
         echo '<p><strong>🎆 Pro Features Preview</strong> - Unique URLs, social sharing, and automatic slideshow progression.</p>';
         echo '</div>';
@@ -4281,7 +4525,7 @@ class MetaSliderLightboxPlugin
             'ml_lightbox_options[enable_autoplay]',
             false,
             __('Enable Autoplay', 'ml-slider-lightbox'),
-            __('Automatically advance through images in the gallery.', 'ml-slider-lightbox'),
+            __('Automatically advance through media in the gallery.', 'ml-slider-lightbox'),
             true
         );
     }
@@ -4359,22 +4603,22 @@ class MetaSliderLightboxPlugin
      */
     private function renderProZoomSection()
     {
-        echo '<p>' . __('Professional zoom and image interaction controls for enhanced user experience.', 'ml-slider-lightbox') . '</p>';
+        echo '<p>' . esc_html__('Professional zoom and image interaction controls for enhanced user experience.', 'ml-slider-lightbox') . '</p>';
     }
 
     private function renderProMediaSection()
     {
-        echo '<p>' . __('Enhanced media handling and video playback features for professional galleries.', 'ml-slider-lightbox') . '</p>';
+        echo '<p>' . esc_html__('Enhanced media handling and video playback features for professional galleries.', 'ml-slider-lightbox') . '</p>';
     }
 
     private function renderProSocialSection()
     {
-        echo '<p>' . __('Social sharing and navigation enhancements to increase engagement.', 'ml-slider-lightbox') . '</p>';
+        echo '<p>' . esc_html__('Social sharing and navigation enhancements to increase engagement.', 'ml-slider-lightbox') . '</p>';
     }
 
     private function renderProAdvancedSection()
     {
-        echo '<p>' . __('Advanced functionality including URL management and automation features.', 'ml-slider-lightbox') . '</p>';
+        echo '<p>' . esc_html__('Advanced functionality including URL management and automation features.', 'ml-slider-lightbox') . '</p>';
     }
 
     /**
@@ -4391,7 +4635,8 @@ class MetaSliderLightboxPlugin
 
         $link = 'https://www.metaslider.com/upgrade-gallery/';
         return '<a class="dashicons dashicons-lock ml-pro-setting tipsy-tooltip-top" title="' .
-            esc_attr($text) . '" href="' .
+            esc_attr($text) . '" aria-label="' .
+            esc_attr(wp_strip_all_tags($text) . ' ' . __('(opens in a new tab)', 'ml-slider-lightbox')) . '" href="' .
             esc_url($link) . '" target="_blank" rel="noopener"></a>';
     }
 
@@ -4414,7 +4659,7 @@ class MetaSliderLightboxPlugin
             <div class="ml-toggle-control">
                 <input type="checkbox" disabled />
                 <span class="ml-toggle-switch"></span>
-                <?php echo $this->renderProLockIcon($tooltip); ?>
+                <?php echo $this->renderProLockIcon($tooltip); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside renderProLockIcon(). ?>
             </div>
         </div>
         <?php
@@ -4602,7 +4847,7 @@ class MetaSliderLightboxPlugin
                     <tr>
                         <td>
                             <h4><?php _e('Thumbnail navigation', 'ml-slider-lightbox'); ?></h4>
-                            <p><?php _e('Display a strip of thumbnails for quick navigation between images.', 'ml-slider-lightbox'); ?></p>
+                            <p><?php _e('Display a strip of thumbnails for quick navigation between media items.', 'ml-slider-lightbox'); ?></p>
                         </td>
                         <td><div class="ml-dot available"></div></td>
                         <td><div class="ml-dot available"></div></td>
@@ -4666,7 +4911,7 @@ class MetaSliderLightboxPlugin
                     <tr>
                         <td>
                             <h4><?php _e('Before &amp; After layout', 'ml-slider-lightbox'); ?></h4>
-                            <p><?php _e('Compare two images with a divider visitors drag, side by side or top and bottom.', 'ml-slider-lightbox'); ?></p>
+                            <p><?php _e('Drag a divider to compare two images, side by side or top and bottom.', 'ml-slider-lightbox'); ?></p>
                         </td>
                         <td><div class="ml-dot unavailable"></div></td>
                         <td><div class="ml-dot available"></div></td>
@@ -5115,10 +5360,7 @@ class MetaSliderLightboxPlugin
             return;
         }
 
-        $manual_options = get_option('metaslider_lightbox_manual_options', array());
-        $exclude_post_types = isset($manual_options['exclude_post_types']) ? $manual_options['exclude_post_types'] : array();
-
-        if (in_array('product', $exclude_post_types)) {
+        if ($this->isProductExcludedFromManual()) {
             return;
         }
 
@@ -5143,10 +5385,7 @@ class MetaSliderLightboxPlugin
             return $html;
         }
 
-        $manual_options = get_option('metaslider_lightbox_manual_options', array());
-        $exclude_post_types = isset($manual_options['exclude_post_types']) ? $manual_options['exclude_post_types'] : array();
-
-        if (in_array('product', $exclude_post_types)) {
+        if ($this->isProductExcludedFromManual()) {
             return $html;
         }
 
@@ -5190,10 +5429,7 @@ class MetaSliderLightboxPlugin
             return;
         }
 
-        $manual_options = get_option('metaslider_lightbox_manual_options', array());
-        $exclude_post_types = isset($manual_options['exclude_post_types']) ? $manual_options['exclude_post_types'] : array();
-
-        if (in_array('product', $exclude_post_types)) {
+        if ($this->isProductExcludedFromManual()) {
             return;
         }
 
@@ -5233,7 +5469,8 @@ class MetaSliderLightboxPlugin
         
         if (isset($wp_registered_widgets[$widget_id]['callback'])) {
             $original_callback = $wp_registered_widgets[$widget_id]['callback'];
-            $wp_registered_widgets[$widget_id]['callback'] = function() use ($original_callback, $params) {
+            // Wrapping the widget callback is the only way to filter a widget's rendered HTML.
+            $wp_registered_widgets[$widget_id]['callback'] = function() use ($original_callback, $params) { // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
                 ob_start();
                 if (is_callable($original_callback)) {
                     call_user_func_array($original_callback, func_get_args());
@@ -5243,7 +5480,7 @@ class MetaSliderLightboxPlugin
                 
                 $enhanced_content = $this->enhanceWidgetImages($widget_content);
                 $enhanced_content = $this->enhanceWidgetVideos($enhanced_content);
-                echo $enhanced_content;
+                echo $enhanced_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Widget HTML already built by the widget; escaping it again would break its markup.
             };
         }
         
@@ -5440,7 +5677,7 @@ class MetaSliderLightboxPlugin
      */
     private function shouldExcludeManualForPostType()
     {
-        $manual_options = get_option('metaslider_lightbox_manual_options', array());
+        $manual_options = self::getArrayOption('metaslider_lightbox_manual_options');
         $excluded_post_types = isset($manual_options['manual_exclude_post_types']) && is_array($manual_options['manual_exclude_post_types'])
             ? $manual_options['manual_exclude_post_types']
             : array();
@@ -5802,7 +6039,7 @@ class MetaSliderLightboxPlugin
 
                             $full_url = $this->getFullSizeImageUrl($img_src, $img_tag);
 
-                            return '<a href="' . esc_attr($full_url) . '" class="ml-gallery-lightbox" data-src="' . esc_attr($full_url) . '" data-thumb="' . esc_attr($img_src) . '">' . $img_tag . '</a>';
+                            return '<a href="' . esc_url($full_url) . '" class="ml-gallery-lightbox" data-src="' . esc_url($full_url) . '" data-thumb="' . esc_attr($img_src) . '">' . $img_tag . '</a>';
                         },
                         $enhanced_content
                     );
@@ -5817,7 +6054,7 @@ class MetaSliderLightboxPlugin
 
                     $element_content = preg_replace('/(<img[^>]*class="[^"]*)\bml-lightbox-enabled\b([^"]*"[^>]*>)/i', '$1$2', $element_content);
 
-                    $enhanced_attributes = $element_attributes . ' data-src="' . esc_attr($full_url) . '" data-thumb="' . esc_attr($img_src) . '"';
+                    $enhanced_attributes = $element_attributes . ' data-src="' . esc_url($full_url) . '" data-thumb="' . esc_attr($img_src) . '"';
                     return '<' . $tag_name . $enhanced_attributes . '>' . $element_content . '</' . $tag_name . '>';
                 }
 
@@ -6090,7 +6327,7 @@ class MetaSliderLightboxPlugin
                 return $img_tag;
             }
 
-            $ui_classes = array('custom-logo', 'site-logo', 'logo', 'avatar', 'icon', 'emoji', 'thumbnail', 'thumb');
+            $ui_classes = array('custom-logo', 'site-logo', 'logo', 'avatar', 'icon', 'emoji', 'thumbnail', 'thumb', 'msDefaultImage');
             foreach ($ui_classes as $ui_class) {
                 if (preg_match('/class=["\'][^"\']*\b' . preg_quote($ui_class, '/') . '\b[^"\']*["\']/', $img_tag)) {
                     return $img_tag;
@@ -6423,7 +6660,25 @@ class MetaSliderLightboxPlugin
         $processing = false;
 
         $output = str_replace('class="gallery-item"', 'class="gallery-item ml-gallery-item"', $output);
-        $output = preg_replace('/(<a[^>]*?)>/', '$1 class="ml-gallery-lightbox">', $output);
+        $output = preg_replace_callback(
+            '/<a\s[^>]*>/i',
+            function ($matches) {
+                $tag = $matches[0];
+
+                // Merge into an existing class attribute rather than adding a second one.
+                if (preg_match('/\sclass\s*=\s*(["\'])(.*?)\1/is', $tag)) {
+                    return preg_replace(
+                        '/(\sclass\s*=\s*)(["\'])(.*?)\2/is',
+                        '$1$2$3 ml-gallery-lightbox$2',
+                        $tag,
+                        1
+                    );
+                }
+
+                return substr($tag, 0, -1) . ' class="ml-gallery-lightbox">';
+            },
+            $output
+        );
 
         return $output;
     }
@@ -6501,7 +6756,7 @@ class MetaSliderLightboxPlugin
 
     public function manualOptionsCallback()
     {
-        echo '<p>' . __('Configure how the lightbox interacts with WordPress built-in features.', 'ml-slider-lightbox') . '</p>';
+        echo '<p>' . esc_html__('Configure how the lightbox interacts with WordPress built-in features.', 'ml-slider-lightbox') . '</p>';
     }
 
     public function overrideEnlargeOnClickCallback()
@@ -6510,7 +6765,7 @@ class MetaSliderLightboxPlugin
             return;
         }
 
-        $manual_options = get_option('metaslider_lightbox_manual_options', array());
+        $manual_options = self::getArrayOption('metaslider_lightbox_manual_options');
         $enabled = isset($manual_options['override_enlarge_on_click']) ? $manual_options['override_enlarge_on_click'] : true;
 
         $this->renderToggleSwitch(
@@ -6527,7 +6782,7 @@ class MetaSliderLightboxPlugin
             return;
         }
 
-        $manual_options = get_option('metaslider_lightbox_manual_options', array());
+        $manual_options = self::getArrayOption('metaslider_lightbox_manual_options');
         $enabled = isset($manual_options['override_link_to_image_file']) ? $manual_options['override_link_to_image_file'] : true;
 
         $this->renderToggleSwitch(
@@ -6547,7 +6802,7 @@ class MetaSliderLightboxPlugin
             return;
         }
 
-        $manual_options = get_option('metaslider_lightbox_manual_options', array());
+        $manual_options = self::getArrayOption('metaslider_lightbox_manual_options');
         $selected_post_types = isset($manual_options['manual_exclude_post_types']) && is_array($manual_options['manual_exclude_post_types'])
             ? $manual_options['manual_exclude_post_types']
             : array();
@@ -6577,7 +6832,7 @@ class MetaSliderLightboxPlugin
                     if (!empty($post_types)) {
                         foreach ($post_types as $post_type) {
                             $selected = in_array($post_type->name, $selected_post_types) ? 'selected' : '';
-                            echo '<option value="' . esc_attr($post_type->name) . '" ' . $selected . '>';
+                            echo '<option value="' . esc_attr($post_type->name) . '" ' . esc_attr($selected) . '>';
                             echo esc_html($post_type->label . ' (' . $post_type->name . ')');
                             echo '</option>';
                         }
@@ -6592,48 +6847,48 @@ class MetaSliderLightboxPlugin
     public function renderManualOptionsHowTo()
     {
         echo '<details class="ml-how-to-toggle">';
-        echo '<summary><strong>' . __('How to use: WordPress "Enlarge on Click"', 'ml-slider-lightbox') . '</strong></summary>';
+        echo '<summary><strong>' . esc_html__('How to use: WordPress "Enlarge on Click"', 'ml-slider-lightbox') . '</strong></summary>';
         echo '<div class="ml-how-to-content">';
-        echo '<p>' . __('WordPress has a built-in "Enlarge on Click" feature for images. Here\'s how to enable it:', 'ml-slider-lightbox') . '</p>';
+        echo '<p>' . esc_html__('WordPress has a built-in "Enlarge on Click" feature for images. Here\'s how to enable it:', 'ml-slider-lightbox') . '</p>';
         echo '<ol>';
-        echo '<li>' . __('Select an image in the block editor.', 'ml-slider-lightbox') . '</li>';
-        echo '<li>' . __('In the block toolbar, click on the Link icon.', 'ml-slider-lightbox') . '</li>';
-        echo '<li>' . __('Select "Enlarge on click".', 'ml-slider-lightbox') . '</li>';
+        echo '<li>' . esc_html__('Select an image in the block editor.', 'ml-slider-lightbox') . '</li>';
+        echo '<li>' . esc_html__('In the block toolbar, click on the Link icon.', 'ml-slider-lightbox') . '</li>';
+        echo '<li>' . esc_html__('Select "Enlarge on click".', 'ml-slider-lightbox') . '</li>';
         echo '</ol>';
         echo '</div>';
         echo '</details>';
 
         echo '<details class="ml-how-to-toggle">';
-        echo '<summary><strong>' . __('How to use: "Link to Image File"', 'ml-slider-lightbox') . '</strong></summary>';
+        echo '<summary><strong>' . esc_html__('How to use: "Link to Image File"', 'ml-slider-lightbox') . '</strong></summary>';
         echo '<div class="ml-how-to-content">';
-        echo '<p>' . __('You can link images directly to their full-size media file. Here\'s how:', 'ml-slider-lightbox') . '</p>';
-        echo '<p>' . __('For the Block Editor:', 'ml-slider-lightbox') . '</p>';
+        echo '<p>' . esc_html__('You can link images directly to their full-size media file. Here\'s how:', 'ml-slider-lightbox') . '</p>';
+        echo '<p>' . esc_html__('For the Block Editor:', 'ml-slider-lightbox') . '</p>';
         echo '<ol>';
-        echo '<li>' . __('Select an image in the block editor.', 'ml-slider-lightbox') . '</li>';
-        echo '<li>' . __('In the block toolbar, click on the Link icon.', 'ml-slider-lightbox') . '</li>';
-        echo '<li>' . __('Choose "Link to image file".', 'ml-slider-lightbox') . '</li>';
+        echo '<li>' . esc_html__('Select an image in the block editor.', 'ml-slider-lightbox') . '</li>';
+        echo '<li>' . esc_html__('In the block toolbar, click on the Link icon.', 'ml-slider-lightbox') . '</li>';
+        echo '<li>' . esc_html__('Choose "Link to image file".', 'ml-slider-lightbox') . '</li>';
         echo '</ol>';
-        echo '<p>' . __('For the Classic Editor:', 'ml-slider-lightbox') . '</p>';
+        echo '<p>' . esc_html__('For the Classic Editor:', 'ml-slider-lightbox') . '</p>';
         echo '<ol>';
-        echo '<li>' . __('Select an image.', 'ml-slider-lightbox') . '</li>';
-        echo '<li>' . __('In the image toolbar, click on the Edit icon.', 'ml-slider-lightbox') . '</li>';
-        echo '<li>' . __('Choose "Media File" on the "Link To" dropdown.', 'ml-slider-lightbox') . '</li>';
+        echo '<li>' . esc_html__('Select an image.', 'ml-slider-lightbox') . '</li>';
+        echo '<li>' . esc_html__('In the image toolbar, click on the Edit icon.', 'ml-slider-lightbox') . '</li>';
+        echo '<li>' . esc_html__('Choose "Media File" on the "Link To" dropdown.', 'ml-slider-lightbox') . '</li>';
         echo '</ol>';
         echo '</div>';
         echo '</details>';
 
         echo '<details class="ml-how-to-toggle">';
-        echo '<summary><strong>' . __('How to use: CSS Class Method (Advanced)', 'ml-slider-lightbox') . '</strong></summary>';
+        echo '<summary><strong>' . esc_html__('How to use: CSS Class Method (Advanced)', 'ml-slider-lightbox') . '</strong></summary>';
         echo '<div class="ml-how-to-content">';
-        echo '<p>' . __('For developers: Add the <code>ml-lightbox-enabled</code> class to enable MetaSlider Gallery on any element containing images.', 'ml-slider-lightbox') . '</p>';
-        echo '<h4>' . __('Method 1: Block Editor Additional CSS Classes', 'ml-slider-lightbox') . '</h4>';
+        echo '<p>' . wp_kses(__('For developers: Add the <code>ml-lightbox-enabled</code> class to enable MetaSlider Gallery on any element containing images.', 'ml-slider-lightbox'), array('code' => array())) . '</p>';
+        echo '<h4>' . esc_html__('Method 1: Block Editor Additional CSS Classes', 'ml-slider-lightbox') . '</h4>';
         echo '<ol>';
-        echo '<li>' . __('Select an image or gallery block.', 'ml-slider-lightbox') . '</li>';
-        echo '<li>' . __('In the block settings sidebar, scroll to "Advanced".', 'ml-slider-lightbox') . '</li>';
-        echo '<li>' . __('Add <code>ml-lightbox-enabled</code> to "Additional CSS class(es)".', 'ml-slider-lightbox') . '</li>';
+        echo '<li>' . esc_html__('Select an image or gallery block.', 'ml-slider-lightbox') . '</li>';
+        echo '<li>' . esc_html__('In the block settings sidebar, scroll to "Advanced".', 'ml-slider-lightbox') . '</li>';
+        echo '<li>' . wp_kses(__('Add <code>ml-lightbox-enabled</code> to "Additional CSS class(es)".', 'ml-slider-lightbox'), array('code' => array())) . '</li>';
         echo '</ol>';
-        echo '<h4>' . __('Method 2: HTML/Code', 'ml-slider-lightbox') . '</h4>';
-        echo '<p>' . __('For custom HTML or theme developers, add the class directly:', 'ml-slider-lightbox') . '</p>';
+        echo '<h4>' . esc_html__('Method 2: HTML/Code', 'ml-slider-lightbox') . '</h4>';
+        echo '<p>' . esc_html__('For custom HTML or theme developers, add the class directly:', 'ml-slider-lightbox') . '</p>';
         echo '<pre><code>&lt;div class="ml-lightbox-enabled"&gt;<br>  &lt;img src="image.jpg" alt="Image" /&gt;<br>&lt;/div&gt;</code></pre>';
         echo '</div>';
         echo '</details>';
@@ -6706,7 +6961,7 @@ class MetaSliderLightboxPlugin
 
     private function getVideoMimeType($video_url)
     {
-        $extension = strtolower(pathinfo(parse_url($video_url, PHP_URL_PATH), PATHINFO_EXTENSION));
+        $extension = strtolower(pathinfo(wp_parse_url($video_url, PHP_URL_PATH), PATHINFO_EXTENSION));
 
         switch ($extension) {
             case 'mp4':

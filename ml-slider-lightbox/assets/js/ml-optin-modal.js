@@ -21,6 +21,13 @@
         var lastFocused = document.activeElement;
         var state = 'idle';
 
+        // WCAG 4.1.3: state changes (sending, error, subscribed) are announced.
+        function speak(message, politeness) {
+            if (message && window.wp && wp.a11y && wp.a11y.speak) {
+                wp.a11y.speak(message, politeness || 'polite');
+            }
+        }
+
         function isValidEmail(value) {
             return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((value || '').trim());
         }
@@ -112,14 +119,30 @@
             }
         }
 
-        function fail(message) {
-            panel('error').querySelector('.ml-optin-error-message').textContent =
-                message || strings.genericError || '';
+        function clearFieldError() {
+            email.removeAttribute('aria-invalid');
+            email.removeAttribute('aria-describedby');
+        }
+
+        // fieldError: the server rejected the address itself. Other failures
+        // (network, server, connect service) say nothing about the address.
+        function fail(message, fieldError) {
+            var text = message || strings.genericError || '';
+            panel('error').querySelector('.ml-optin-error-message').textContent = text;
             setState('error');
+            if (fieldError) {
+                // WCAG 3.3.1: tie the error to the field.
+                email.setAttribute('aria-invalid', 'true');
+                email.setAttribute('aria-describedby', 'ml-optin-error-message');
+            } else {
+                clearFieldError();
+            }
+            speak(text, 'assertive');
             email.focus();
         }
 
         function subscribe() {
+            clearFieldError();
             setState('sending');
             report.hidden = true;
 
@@ -137,7 +160,8 @@
                 // Errors carry the reason the server rejected the address,
                 // which happens before anything reaches the connect service.
                 if (!payload.success) {
-                    fail(payload.data && payload.data.message ? payload.data.message : strings.saveError);
+                    var err = payload.data || {};
+                    fail(err.message || strings.saveError, 'email' === err.field);
                     return;
                 }
 
@@ -150,6 +174,8 @@
                 if (['subscribed', 'duplicate'].indexOf(data.status) > -1) {
                     overlay.querySelector('.ml-optin-address').textContent = data.email || email.value.trim();
                     setState('sent');
+                    clearFieldError();
+                    speak(title.textContent + '. ' + panel('sent').textContent.replace(/\s+/g, ' ').trim());
                     finish.focus();
                     return;
                 }

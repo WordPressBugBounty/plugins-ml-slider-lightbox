@@ -16,6 +16,79 @@
                 change: function(event, ui) {
                 }
             });
+            nameColorButtons();
+        }
+
+        /**
+         * WCAG 4.1.2 / 2.5.3: wpColorPicker's swatch button is named only by its
+         * "Select Color" text, which this page hides, so every swatch had no (or
+         * the same) accessible name. Name each one after its field.
+         */
+        function nameColorButtons() {
+            $('.ml-color-picker').each(function () {
+                var $input = $(this);
+                var $btn = $input.closest('.wp-picker-container').find('.wp-color-result');
+                if (!$btn.length) {
+                    return;
+                }
+                var $label = this.id ? $('label[for="' + this.id + '"]').first() : $();
+                var name = $label.length ? $label.text().trim() : '';
+                var $row = $input.closest('tr');
+                var group = $row.length ? $row.children('th').first().text().trim() : '';
+                if (group && name && group !== name) {
+                    name = group + ': ' + name;
+                } else if (!name) {
+                    name = group;
+                }
+                if (name) {
+                    $btn.attr('aria-label', sprintf(mlLightboxText.color_button, name, mlLightboxText.select_color));
+                }
+            });
+        }
+
+        /**
+         * WCAG 1.3.1 / 4.1.2: settings rendered as a heading + description beside a
+         * control (and the select2 widgets built from those controls) had no
+         * programmatic label. Point each control at its heading and description.
+         */
+        function labelSettingsFields() {
+            $('.ml-settings-field').each(function (i) {
+                var $field = $(this);
+                var $title = $field.find('.ml-settings-field-title').first();
+                if (!$title.length) {
+                    return;
+                }
+                var titleId = $title.attr('id') || 'ml-settings-field-title-' + i;
+                $title.attr('id', titleId);
+
+                var $desc = $field.find('.ml-settings-field-description').filter(':visible').first();
+                var descId = '';
+                if ($desc.length) {
+                    descId = $desc.attr('id') || 'ml-settings-field-desc-' + i;
+                    $desc.attr('id', descId);
+                }
+
+                var $controls = $field.find('.ml-settings-field-control').find('select, textarea')
+                    .not('[aria-labelledby]').not('.select2-search__field');
+                $controls.each(function () {
+                    if (this.id && $('label[for="' + this.id + '"]').length) {
+                        return;
+                    }
+                    $(this).attr('aria-labelledby', titleId);
+                    if (descId) {
+                        $(this).attr('aria-describedby', descId);
+                    }
+                });
+
+                $field.find('.select2-selection, .select2-search__field').each(function () {
+                    $(this).attr('aria-labelledby', titleId);
+                    if (descId) {
+                        $(this).attr('aria-describedby', descId);
+                    } else {
+                        $(this).removeAttr('aria-describedby');
+                    }
+                });
+            });
         }
 
         if ($('.ml-color-inline').length > 0) {
@@ -100,6 +173,7 @@
                     });
                 }
             }
+            labelSettingsFields();
         }
 
         initializeSelect2();
@@ -116,8 +190,7 @@
                 }
             });
 
-            var $cssTh = $('th').filter(function() { return $(this).text().indexOf('by CSS selector') !== -1; });
-            if ($cssTh.length) $cssTh.text('Exclude by CSS selector');
+            $('.ml-css-selectors-textarea').closest('.ml-settings-field').find('.ml-settings-field-title').text(mlLightboxText.exclude_by_css_selector);
 
             $('.ml-mode-description').hide();
             $('#' + (isIncludeMode ? 'include' : 'exclude') + '-description').show();
@@ -140,35 +213,23 @@
                 var mode = $(this).data('mode');
                 $(this).find('input[type=radio]').prop('checked', true);
 
-                $('.ml-toggle-button').removeClass('active').css({
-                    'background': '#ddd',
-                    'color': '#646970'
-                });
-
-                $(this).addClass('active').css({
-                    'background': '#dd6923',
-                    'color': '#fff'
-                });
+                // Colours come from the stylesheet (.ml-toggle-button / .active),
+                // which meets WCAG 1.4.3; inline colours here used to override it.
+                $('.ml-toggle-button').removeClass('active').css({ background: '', color: '' });
+                $(this).addClass('active');
 
                 updateInclusionLabels();
+
+                if (window.wp && wp.a11y && wp.a11y.speak) {
+                    wp.a11y.speak($.trim($('.ml-mode-description:visible').text()));
+                }
             });
 
-            $('.ml-toggle-button').hover(
-                function() {
-                    if (!$(this).hasClass('active')) {
-                        $(this).css('background', '#c9c9c9');
-                    } else {
-                        $(this).css('background', '#c55a1e');
-                    }
-                },
-                function() {
-                    if (!$(this).hasClass('active')) {
-                        $(this).css('background', '#ddd');
-                    } else {
-                        $(this).css('background', '#dd6923');
-                    }
-                }
-            );
+            // Arrow keys move the native radio selection without a click on the
+            // label, so keep the visual state in sync on change as well.
+            $('.ml-toggle-button input[type=radio]').on('change', function () {
+                $(this).closest('.ml-toggle-button').trigger('click');
+            });
 
             updateInclusionLabels();
         }
@@ -225,6 +286,23 @@
 
             $(document).on('mouseleave', '.ml-color-inline .wp-color-result', function() {
                 hideTooltip();
+            });
+
+            $(document).on('focusin', '.ml-color-inline .wp-color-result', function() {
+                var $input = $(this).siblings('.ml-has-tooltip');
+                if ($input.length) {
+                    showTooltip($input);
+                }
+            });
+
+            $(document).on('focusout', '.ml-color-inline .wp-color-result', function() {
+                hideTooltip();
+            });
+
+            $(document).on('keydown', function(e) {
+                if ('Escape' === e.key) {
+                    hideTooltip();
+                }
             });
 
             $(document).on('click', '.ml-color-inline .wp-color-result', function() {

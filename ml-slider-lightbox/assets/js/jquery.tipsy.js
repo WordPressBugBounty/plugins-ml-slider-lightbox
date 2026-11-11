@@ -16,11 +16,39 @@
       return false;
     };
     
+    // Accessibility: tipsy moves `title` to `original-title`, which removes the
+    // text from the accessibility tree. Each tooltip's text is therefore copied
+    // into a hidden node and referenced from the element (or the form control a
+    // <label> points at) with aria-describedby. An element whose only name was
+    // the title (icon-only links) gets it back as aria-label.
+    var tipsyUid = 0;
+
+    function plainText(html) {
+        if (window.DOMParser) {
+            return (new DOMParser().parseFromString('<body>' + html, 'text/html').body.textContent || '').trim();
+        }
+        return String(html).replace(/<[^>]*>/g, '').trim();
+    }
+
+    function describedTarget($e) {
+        var el = $e[0];
+        if (el.tagName === 'LABEL') {
+            var control = el.control || (el.htmlFor ? document.getElementById(el.htmlFor) : null) || $e.find('input, select, textarea, button')[0];
+            return control ? $(control) : null;
+        }
+        return $e;
+    }
+
+    function isFocusable(el) {
+        return $(el).is('a[href], button, input, select, textarea, [tabindex]');
+    }
+
     function Tipsy(element, options) {
         this.$element = $(element);
         this.options = options;
         this.enabled = true;
         this.fixTitle();
+        this.describe();
     };
     
     Tipsy.prototype = {
@@ -31,7 +59,7 @@
                 
                 $tip.find('.tipsy-inner')[this.options.html ? 'html' : 'text'](title);
                 $tip[0].className = 'tipsy'; // reset classname in case of dynamic gravity
-                $tip.remove().css({top: 0, left: 0, visibility: 'hidden', display: 'block'}).prependTo(document.body);
+                $tip.detach().css({top: 0, left: 0, visibility: 'hidden', display: 'block'}).prependTo(document.body);
                 
                 var pos = $.extend({}, this.$element.offset(), {
                     width: this.$element[0].offsetWidth,
@@ -80,11 +108,35 @@
             }
         },
         
+        describe: function() {
+            var $e = this.$element, text = plainText(this.getTitle() || '');
+            if (!text || $e.data('tipsy-described')) return;
+            $e.data('tipsy-described', true);
+
+            var $target = describedTarget($e);
+            if (!$target || !$target.length) return;
+
+            var el = $target[0];
+            var name = (el.getAttribute('aria-label') || '').trim();
+            var hasName = name || (el.textContent || '').trim() || el.getAttribute('aria-labelledby') || (el.labels && el.labels.length);
+            if (!hasName && $target.is($e) && isFocusable(el)) {
+                el.setAttribute('aria-label', text);
+                return;
+            }
+            if ((name && name.indexOf(text) === 0) || (el.textContent || '').trim() === text) return;
+
+            var id = 'tipsy-desc-' + (++tipsyUid);
+            $('<span hidden></span>').attr('id', id).text(text).appendTo(document.body);
+            var existing = el.getAttribute('aria-describedby');
+            el.setAttribute('aria-describedby', existing ? existing + ' ' + id : id);
+            this.$focusTarget = $target;
+        },
+
         hide: function() {
             if (this.options.fade) {
-                this.tip().stop().fadeOut(function() { $(this).remove(); });
+                this.tip().stop().fadeOut(function() { $(this).detach(); });
             } else {
-                this.tip().remove();
+                this.tip().detach();
             }
         },
         
@@ -112,6 +164,13 @@
             if (!this.$tip) {
                 this.$tip = $('<div class="tipsy"></div>').html('<div class="tipsy-arrow"></div><div class="tipsy-inner"></div>');
                 this.$tip.data('tipsy-pointee', this.$element[0]);
+                this.$tip.attr('aria-hidden', 'true');
+                var self = this;
+                this.$tip.on('mouseenter', function() { self.hoverState = 'in'; })
+                    .on('mouseleave', function() {
+                        self.hoverState = 'out';
+                        setTimeout(function() { if (self.hoverState == 'out') self.hide(); }, 150);
+                    });
             }
             return this.$tip;
         },
@@ -164,11 +223,9 @@
         function leave() {
             var tipsy = get(this);
             tipsy.hoverState = 'out';
-            if (options.delayOut == 0) {
-                tipsy.hide();
-            } else {
-                setTimeout(function() { if (tipsy.hoverState == 'out') tipsy.hide(); }, options.delayOut);
-            }
+            // WCAG 1.4.13 (hoverable): a short grace period lets the pointer move
+            // onto the tooltip, which keeps it open while hovered.
+            setTimeout(function() { if (tipsy.hoverState == 'out') tipsy.hide(); }, Math.max(options.delayOut, 150));
         };
         
         if (!options.live) this.each(function() { get(this); });
@@ -178,12 +235,34 @@
                 eventIn  = options.trigger == 'hover' ? 'mouseenter' : 'focus',
                 eventOut = options.trigger == 'hover' ? 'mouseleave' : 'blur';
             this[binder](eventIn, enter)[binder](eventOut, leave);
+
+            // WCAG 1.4.13 / 2.1.1: also show on keyboard focus, whether the focus
+            // lands on the element itself or on the control its <label> names.
+            if (options.trigger == 'hover' && !options.live) {
+                this.each(function() {
+                    var self = this, $target = describedTarget($(this)) || $(this);
+                    $target.add(self).on('focusin.tipsy', function() { enter.call(self); })
+                        .on('focusout.tipsy', function() { leave.call(self); });
+                });
+            }
         }
         
         return this;
         
     };
     
+    // WCAG 1.4.13 (dismissible): Escape closes any open tooltip without moving
+    // pointer or focus.
+    $(document).on('keydown.tipsy', function(e) {
+        if ('Escape' === e.key || 27 === e.which) {
+            $('.tipsy').each(function() {
+                var pointee = $.data(this, 'tipsy-pointee'), tipsy = pointee && $.data(pointee, 'tipsy');
+                if (tipsy) { tipsy.hoverState = 'out'; }
+                $(this).stop(true, true).detach();
+            });
+        }
+    });
+
     $.fn.tipsy.defaults = {
         className: null,
         delayIn: 0,

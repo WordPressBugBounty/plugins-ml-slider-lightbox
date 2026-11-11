@@ -124,7 +124,7 @@ class MLSliderLightbox_Notices extends Updraft_Notices_1_0
         }
 
         wp_enqueue_style('ml-lightbox-notices-css', ML_SLIDER_LIGHTBOX_URL . 'assets/css/notices.css', false, $this->version);
-        wp_register_script('ml-lightbox-notices-extra-js', '', array('jquery'), $this->version, true);
+        wp_register_script('ml-lightbox-notices-extra-js', '', array('jquery', 'wp-a11y'), $this->version, true);
         wp_enqueue_script('ml-lightbox-notices-extra-js');
         $nonce = wp_create_nonce('ml_lightbox_handle_notices_nonce');
 
@@ -133,9 +133,16 @@ class MLSliderLightbox_Notices extends Updraft_Notices_1_0
         $script .= 'jQuery(function($){$(document).on("click",".ml-notice-dismiss",function(e){'
             . 'e.preventDefault();'
             . 'var $c=$(this).closest(".updraft-ad-container");'
+            // Space activates role="button" links; focus moves to the page heading
+            // once the notice is gone so it is not lost (WCAG 2.1.1 / 2.4.3).
+            . 'var $h=$(".wrap h1, #wpbody-content h1").first();'
+            . 'if($h.length){$h.attr("tabindex","-1");}'
             . '$.post(ajaxurl,{action:"ml_lightbox_notice_handler",ad_identifier:$(this).data("ad-identifier"),_wpnonce:window.ml_lightbox_notices_handle_notices_nonce})'
-            . '.always(function(){$c.slideUp();});'
-            . '});});';
+            . '.always(function(){$c.slideUp(function(){if($h.length){$h.trigger("focus");}});'
+            . 'if(window.wp&&wp.a11y&&wp.a11y.speak){wp.a11y.speak(' . wp_json_encode(__('Notice dismissed.', 'ml-slider-lightbox')) . ');}});'
+            . '});'
+            . '$(document).on("keydown",".ml-notice-dismiss",function(e){if(" "===e.key){e.preventDefault();$(this).trigger("click");}});'
+            . '});';
         $this->wp_add_inline_script('ml-lightbox-notices-extra-js', $script);
     }
 
@@ -243,7 +250,7 @@ class MLSliderLightbox_Notices extends Updraft_Notices_1_0
 
     public function dismiss_ad($ad_identifier, $weeks)
     {
-        $weeks  = is_int($weeks) ? $weeks + 1 : 9999;
+        $weeks  = is_int($weeks) ? $weeks : 9999;
         $result = update_option("mll_hide_{$ad_identifier}_ads_until", time() + $weeks * 7 * 86400);
 
         if (get_option('mll_ads_first_seen_on')) {

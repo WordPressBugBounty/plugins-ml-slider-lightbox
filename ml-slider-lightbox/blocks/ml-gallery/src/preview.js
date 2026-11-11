@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from '@wordpress/element';
 import apiFetch from '@wordpress/api-fetch';
 import { __ } from '@wordpress/i18n';
-import { Spinner } from '@wordpress/components';
+import { Spinner, VisuallyHidden } from '@wordpress/components';
 
 export default function Preview( { galleryId } ) {
 	const [ html, setHtml ]       = useState( '' );
@@ -33,8 +33,9 @@ export default function Preview( { galleryId } ) {
 
 	if ( loading ) {
 		return (
-			<div style={ { display: 'flex', justifyContent: 'center', padding: '24px' } }>
+			<div role="status" style={ { display: 'flex', justifyContent: 'center', padding: '24px' } }>
 				<Spinner />
+				<VisuallyHidden>{ __( 'Loading gallery preview…', 'ml-slider-lightbox' ) }</VisuallyHidden>
 			</div>
 		);
 	}
@@ -48,6 +49,9 @@ export default function Preview( { galleryId } ) {
 				scrolling="no"
 				style={ { width: '100%', height: `${ height }px`, border: 'none', display: 'block' } }
 				title={ __( 'Gallery preview', 'ml-slider-lightbox' ) }
+				// The preview is not interactive (the overlay below takes the
+				// clicks), so keep keyboard focus out of it too.
+				tabIndex={ -1 }
 			/>
 			{ /* Transparent overlay so editor click events reach the block, not the iframe */ }
 			<div style={ { position: 'absolute', inset: 0 } } />

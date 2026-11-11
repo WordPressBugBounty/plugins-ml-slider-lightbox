@@ -75,6 +75,24 @@ function showcaseStageMedia( link ) {
 ( function () {
 	'use strict';
 
+	/**
+	 * Translated screen-reader string, with an English fallback.
+	 */
+	function a11yString( key, fallback ) {
+		var settings = typeof window.mlLightboxSettings !== 'undefined' ? window.mlLightboxSettings : {};
+		var groups   = [ settings.a11y_strings, settings.lg_strings ];
+		for ( var i = 0; i < groups.length; i++ ) {
+			if ( groups[ i ] && groups[ i ][ key ] ) {
+				return groups[ i ][ key ];
+			}
+		}
+		return fallback;
+	}
+
+	function a11yFormat( template, a, b ) {
+		return String( template ).replace( '%1$d', a ).replace( '%2$d', b ).replace( '%d', a );
+	}
+
 	function justify( container ) {
 		var gap       = parseFloat( getComputedStyle( container ).getPropertyValue( '--ml-gap' ) ) || 8;
 		var rowHeight = parseFloat( getComputedStyle( container ).getPropertyValue( '--ml-row-height' ) ) || 220;
@@ -171,7 +189,7 @@ function showcaseStageMedia( link ) {
 			}
 
 			if ( status ) {
-				var template = status.getAttribute( 'data-ml-status-template' ) || '%1$d more images loaded, %2$d remaining';
+				var template = status.getAttribute( 'data-ml-status-template' ) || '%1$d more media items loaded, %2$d remaining';
 				status.textContent = template
 					.replace( '%1$d', result.revealed.length )
 					.replace( '%2$d', result.remaining );
@@ -219,6 +237,38 @@ function showcaseStageMedia( link ) {
 		}
 
 		var stageButton = container.querySelector( '.ml-gallery-stage-button' );
+		var opensLightbox = container.getAttribute( 'data-ml-lightbox' ) !== '0';
+
+		// Screen-reader-only announcement of the slide a control moved to (WCAG 4.1.3).
+		var liveEl = document.createElement( 'div' );
+		liveEl.className = 'ml-sr-only';
+		liveEl.setAttribute( 'role', 'status' );
+		liveEl.setAttribute( 'aria-live', 'polite' );
+		liveEl.setAttribute( 'aria-atomic', 'true' );
+
+		// Without a stage button the stage image opens the lightbox on click, so
+		// give keyboard users the same action (WCAG 2.1.1). Only focus shows it.
+		// The control is the image, not the stage, so the caption and any video
+		// player beside it keep their own semantics. A hidden image (video slide)
+		// drops out of the tab order by itself.
+		var stageIsButton = ! stageButton && opensLightbox;
+		var viewLabel     = ( window.mlLightboxSettings && window.mlLightboxSettings.view_image_label ) || 'View image';
+		function syncStageControl( alt ) {
+			if ( ! stageIsButton ) { return; }
+			stageImg.setAttribute( 'aria-label', viewLabel + ( alt ? ': ' + alt : '' ) );
+		}
+		if ( stageIsButton ) {
+			stageImg.setAttribute( 'role', 'button' );
+			stageImg.setAttribute( 'tabindex', '0' );
+			stageImg.setAttribute( 'aria-haspopup', 'dialog' );
+			stageImg.addEventListener( 'keydown', function ( e ) {
+				if ( e.key !== 'Enter' && e.key !== ' ' ) { return; }
+				e.preventDefault();
+				if ( container._mlLgInstance ) {
+					container._mlLgInstance.openGallery( current );
+				}
+			} );
+		}
 
 		// Capture phase fires before child handlers (e.g. ml-lightbox-wrapper),
 		// preventing the main plugin from opening a second single-image lightbox.
@@ -256,8 +306,11 @@ function showcaseStageMedia( link ) {
 				thumb.type    = 'button';
 				thumb.className = 'ml-showcase-thumb';
 				var t = document.createElement( 'img' );
+				var thumbAlt = sourceImg ? ( sourceImg.alt || '' ) : '';
 				t.src = sourceImg ? sourceImg.src : link.getAttribute( 'data-src' );
-				t.alt = sourceImg ? ( sourceImg.alt || '' ) : '';
+				// The button carries the name, so an empty alt can never leave it nameless.
+				t.alt = '';
+				thumb.setAttribute( 'aria-label', a11yFormat( a11yString( 'goToSlide', 'Go to slide %d' ), i + 1 ) + ( thumbAlt ? ': ' + thumbAlt : '' ) );
 				thumb.appendChild( t );
 				thumb.addEventListener( 'click', function () { goTo( i ); } );
 				thumbStrip.appendChild( thumb );
@@ -276,8 +329,8 @@ function showcaseStageMedia( link ) {
 				prevBtn = document.createElement( 'button' );
 				prevBtn.type = 'button';
 				prevBtn.className = 'ml-showcase-btn ml-showcase-prev';
-				prevBtn.setAttribute( 'aria-label', 'Previous' );
-				prevBtn.innerHTML = '&larr;';
+				prevBtn.setAttribute( 'aria-label', a11yString( 'previousSlide', 'Previous slide' ) );
+				prevBtn.innerHTML = '<span aria-hidden="true">&larr;</span>';
 				nav.appendChild( prevBtn );
 				prevBtn.addEventListener( 'click', function () { goTo( current - 1 ); } );
 			}
@@ -290,8 +343,8 @@ function showcaseStageMedia( link ) {
 				nextBtn = document.createElement( 'button' );
 				nextBtn.type = 'button';
 				nextBtn.className = 'ml-showcase-btn ml-showcase-next';
-				nextBtn.setAttribute( 'aria-label', 'Next' );
-				nextBtn.innerHTML = '&rarr;';
+				nextBtn.setAttribute( 'aria-label', a11yString( 'nextSlide', 'Next slide' ) );
+				nextBtn.innerHTML = '<span aria-hidden="true">&rarr;</span>';
 				nav.appendChild( nextBtn );
 				nextBtn.addEventListener( 'click', function () { goTo( current + 1 ); } );
 			}
@@ -306,7 +359,7 @@ function showcaseStageMedia( link ) {
 				var dot = document.createElement( 'button' );
 				dot.type = 'button';
 				dot.className = 'ml-showcase-pager-dot';
-				dot.setAttribute( 'aria-label', 'Go to slide ' + ( i + 1 ) );
+				dot.setAttribute( 'aria-label', a11yFormat( a11yString( 'goToSlide', 'Go to slide %d' ), i + 1 ) );
 				dot.addEventListener( 'click', function () { goTo( i ); } );
 				pagerEl.appendChild( dot );
 				pagerDots.push( dot );
@@ -314,6 +367,7 @@ function showcaseStageMedia( link ) {
 		}
 
 		container.insertBefore( stage, container.firstChild );
+		container.appendChild( liveEl );
 		var lastInserted = stage;
 		if ( thumbStrip ) {
 			container.insertBefore( thumbStrip, lastInserted.nextSibling );
@@ -388,6 +442,10 @@ function showcaseStageMedia( link ) {
 			}
 			player.className = 'ml-showcase-player';
 			player.src       = media.src;
+			if ( media.label ) {
+				// Name the frame or video for assistive tech (WCAG 4.1.2); no visible change.
+				player.setAttribute( 'aria-label', media.label );
+			}
 
 			stageImg.hidden = true;
 			stage.insertBefore( player, stageImg.nextSibling );
@@ -400,7 +458,9 @@ function showcaseStageMedia( link ) {
 			var media     = showcaseStageMedia( links[ current ] );
 			var newAlt    = sourceImg ? ( sourceImg.alt || '' ) : '';
 
+			media.label = newAlt || a11yString( 'video', 'Video' );
 			showPlayer( media );
+			syncStageControl( newAlt );
 
 			if ( 'image' !== media.kind ) {
 				stageImg.alt = newAlt;
@@ -414,18 +474,48 @@ function showcaseStageMedia( link ) {
 			if ( counterEl ) {
 				counterEl.textContent = ( current + 1 ) + ' / ' + links.length;
 			}
+			// State is shown by colour/opacity only, so expose it too (WCAG 1.3.1 / 4.1.2).
 			thumbItems.forEach( function ( t, i ) {
 				t.classList.toggle( 'is-active', i === current );
+				if ( i === current ) {
+					t.setAttribute( 'aria-current', 'true' );
+				} else {
+					t.removeAttribute( 'aria-current' );
+				}
 			} );
 			pagerDots.forEach( function ( dot, i ) {
 				dot.classList.toggle( 'is-active', i === current );
+				if ( i === current ) {
+					dot.setAttribute( 'aria-current', 'true' );
+				} else {
+					dot.removeAttribute( 'aria-current' );
+				}
 			} );
+			if ( initialized ) {
+				var said = a11yFormat( a11yString( 'slideOf', 'Slide %1$d of %2$d' ), current + 1, links.length );
+				liveEl.textContent = newAlt ? said + '. ' + newAlt : said;
+			}
 			if ( captionEl ) {
 				var srcCaption = links[ current ].querySelector( '.ml-gallery-caption' );
-				var capHtml    = srcCaption ? srcCaption.innerHTML : '';
-				captionEl.innerHTML     = capHtml;
-				captionEl.style.display = capHtml ? '' : 'none';
-				if ( capHtml && captionTransition !== 'none' ) {
+				var hasCaption = !! ( srcCaption && ( srcCaption.textContent.trim() || srcCaption.querySelector( 'img, svg' ) ) );
+				while ( captionEl.firstChild ) {
+					captionEl.removeChild( captionEl.firstChild );
+				}
+				if ( srcCaption ) {
+					Array.prototype.forEach.call( srcCaption.childNodes, function ( child ) {
+						var clone = child.cloneNode( true );
+						// The tile keeps the original, so a copied id would be duplicated.
+						if ( clone.nodeType === 1 ) {
+							clone.removeAttribute( 'id' );
+							Array.prototype.forEach.call( clone.querySelectorAll( '[id]' ), function ( el ) {
+								el.removeAttribute( 'id' );
+							} );
+						}
+						captionEl.appendChild( clone );
+					} );
+				}
+				captionEl.style.display = hasCaption ? '' : 'none';
+				if ( hasCaption && captionTransition !== 'none' ) {
 					captionEl.classList.remove( 'ml-showcase-cap-' + captionTransition );
 					void captionEl.offsetWidth;
 					captionEl.classList.add( 'ml-showcase-cap-' + captionTransition );

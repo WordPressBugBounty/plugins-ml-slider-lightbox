@@ -91,6 +91,11 @@
 	--ml-stage-inset-top: 52px;
 }
 
+/* Lift the container above the page while the lightbox is open (maximized, fullscreen or modal). */
+.ml-gallery-container.ml-layout-carousel:has(.lg-container.lg-show:not(.lg-inline)) {
+	z-index: 100001;
+}
+
 .ml-gallery-container.ml-layout-carousel[data-lg-thumbnails="1"] {
 	--ml-stage-inset-bottom: 90px;
 }
@@ -247,6 +252,17 @@
 	transition: opacity .15s, border-color .15s;
 }
 
+/* Centre the strip with auto margins rather than justify-content: center, so a
+   strip wider than the gallery still scrolls to its first thumbnail. Logical
+   properties keep this right on RTL sites. */
+.ml-showcase-thumb:first-child {
+	margin-inline-start: auto;
+}
+
+.ml-showcase-thumb:last-child {
+	margin-inline-end: auto;
+}
+
 .ml-showcase-thumb img {
 	display: block;
 	width: 80px;
@@ -266,6 +282,8 @@
 .ml-showcase-nav {
 	display: flex;
 	align-items: center;
+	justify-content: center;
+	gap: 6px;
 	padding: 12px 0;
 }
 
@@ -464,6 +482,14 @@
 		opacity: 1;
 	}
 
+	/* Keyboard focus on a control inside the tile (Open button, showcase stage
+	   image) reveals the caption too. Kept separate: an unsupported :has() would
+	   otherwise void the hover rule above. */
+	.ml-gallery-container.ml-caption-hover > a:has(:focus-visible) .ml-gallery-caption,
+	.ml-gallery-container.ml-caption-hover .ml-showcase-stage:has(:focus-visible) .ml-showcase-caption {
+		opacity: 1;
+	}
+
 	.ml-gallery-container.ml-caption-hover .ml-showcase-cap-fade,
 	.ml-gallery-container.ml-caption-hover .ml-showcase-cap-slide-up,
 	.ml-gallery-container.ml-caption-hover .ml-showcase-cap-slide-down {
@@ -519,4 +545,72 @@
 	clip: rect(0, 0, 0, 0);
 	white-space: nowrap;
 	border: 0;
+}
+
+/* ── Accessibility: keyboard focus and screen-reader text ───────────────── */
+
+/* Two-tone ring (black outline, white halo) stays visible on any image or
+   page background. Keyboard focus only (:focus-visible), so mouse users see
+   no change. Tiles are lifted above their neighbours so a narrow gap does not
+   hide the ring. */
+.ml-gallery-container > a:focus-visible {
+	position: relative;
+	z-index: 3;
+}
+
+.ml-gallery-container > a:focus-visible,
+.ml-gallery-container .ml-showcase-thumb:focus-visible,
+.ml-gallery-container .ml-showcase-btn:focus-visible,
+.ml-gallery-container .ml-showcase-pager-dot:focus-visible,
+.ml-load-more:focus-visible {
+	outline: 2px solid #000000;
+	outline-offset: 2px;
+	box-shadow: 0 0 0 2px #ffffff;
+}
+
+/* Full-bleed controls (showcase stage image, inline carousel) clip anything
+   drawn outside them, and an image paints over its own inset shadow, so the
+   ring is an overlay drawn inside the stage. */
+.ml-gallery-container .ml-showcase-img:focus-visible,
+.ml-gallery-container > .lg-container:focus-visible {
+	outline: none;
+}
+
+.ml-gallery-container > .lg-container:focus-visible::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1100;
+	pointer-events: none;
+	box-shadow: inset 0 0 0 2px #000000, inset 0 0 0 4px #ffffff;
+}
+
+/* Separate rule: an unsupported :has() would void the whole selector list. */
+.ml-showcase-stage:has(.ml-showcase-img:focus-visible)::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 3;
+	pointer-events: none;
+	box-shadow: inset 0 0 0 2px #000000, inset 0 0 0 4px #ffffff;
+}
+
+/* Browsers without :has() still get a visible indicator. */
+@supports not selector(:has(*)) {
+	.ml-gallery-container .ml-showcase-img:focus-visible {
+		outline: 3px solid #ffffff;
+		outline-offset: -3px;
+	}
+}
+
+.ml-sr-only {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	margin: -1px !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	white-space: nowrap !important;
+	border: 0 !important;
 }

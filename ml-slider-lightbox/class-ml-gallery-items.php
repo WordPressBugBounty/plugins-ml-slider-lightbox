@@ -152,7 +152,13 @@ class GalleryItems {
 
         $src = (string) ( $item['src'] ?? '' );
 
-        return $params ? $src . '?' . http_build_query( $params ) : $src;
+        if ( ! $params ) {
+            return $src;
+        }
+
+        $joiner = false === strpos( $src, '?' ) ? '?' : '&';
+
+        return $src . $joiner . http_build_query( $params );
     }
 
     /**

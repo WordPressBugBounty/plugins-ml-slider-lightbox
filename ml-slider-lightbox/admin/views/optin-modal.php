@@ -16,6 +16,7 @@ if (!defined('ABSPATH')) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="ml-optin-title"
+        aria-describedby="ml-optin-lead"
         data-title-idle="<?php echo esc_attr__('Thanks for using MetaSlider Gallery', 'ml-slider-lightbox'); ?>"
         data-title-sent="<?php echo esc_attr__('You are subscribed', 'ml-slider-lightbox'); ?>"
         data-title-error="<?php echo esc_attr__('We could not subscribe you', 'ml-slider-lightbox'); ?>"
@@ -26,7 +27,7 @@ if (!defined('ABSPATH')) {
 
         <div class="ml-optin-body">
             <div class="ml-optin-panel" data-panel="idle">
-                <p class="ml-optin-lead">
+                <p class="ml-optin-lead" id="ml-optin-lead">
                     <?php echo esc_html__(
                         'Get occasional emails about important MetaSlider Gallery security and feature updates.',
                         'ml-slider-lightbox'
@@ -38,7 +39,7 @@ if (!defined('ABSPATH')) {
             </div>
 
             <div class="ml-optin-panel" data-panel="error" hidden>
-                <p class="ml-optin-lead ml-optin-error-message"></p>
+                <p class="ml-optin-lead ml-optin-error-message" id="ml-optin-error-message"></p>
                 <p class="ml-optin-fineprint">
                     <?php
                     echo wp_kses_post(sprintf(
@@ -46,6 +47,7 @@ if (!defined('ABSPATH')) {
                         __('If this keeps happening, please %s.', 'ml-slider-lightbox'),
                         '<a target="_blank" rel="noopener" href="https://www.metaslider.com/support/">'
                             . esc_html__('contact support', 'ml-slider-lightbox')
+                            . '<span class="screen-reader-text"> ' . esc_html__('(opens in a new tab)', 'ml-slider-lightbox') . '</span>'
                             . '</a>'
                     ));
                     ?>
@@ -85,6 +87,7 @@ if (!defined('ABSPATH')) {
                     __('See our %s.', 'ml-slider-lightbox'),
                     '<a target="_blank" rel="noopener" href="https://www.metaslider.com/privacy-policy">'
                         . esc_html__('privacy policy', 'ml-slider-lightbox')
+                        . '<span class="screen-reader-text"> ' . esc_html__('(opens in a new tab)', 'ml-slider-lightbox') . '</span>'
                         . '</a>'
                 ));
                 ?>

@@ -573,16 +573,15 @@
 /* ── Layout icon picker ──────────────────────────────────────────────────── */
 
 .ml-layout-picker {
-	display: flex;
-	flex-wrap: wrap;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 6px;
 	padding: 4px 0 2px;
 	width: 100%;
 }
 
 .ml-layout-option {
-	flex: 1 1 30%;
-	min-width: 60px;
+	min-width: 0;
 	cursor: pointer;
 }
 
@@ -669,6 +668,8 @@
 .ml-show-in-modal-row.is-hidden,
 .ml-carousel-frame-row.is-hidden,
 .ml-expand-row.is-hidden,
+.ml-jump-to-slide-row.is-hidden,
+.ml-thumb-numbers-row.is-hidden,
 .ml-autoplay-interval-row.is-hidden,
 .ml-download-sizes-promo.is-hidden,
 .ml-caption-style-field.is-hidden,
@@ -1979,4 +1980,90 @@ a.ml-gallery-pro-lock.dashicons-lock::before {
 .ml-gallery-add-menu-promo button[disabled] {
 	opacity: 0.55;
 	cursor: default;
+}
+
+/* ==========================================================================
+   Accessibility (WCAG 2.2 AA)
+   ========================================================================== */
+
+/* 2.4.7 / 2.4.11: the toolbar links, title field, and caption/mode/viewport
+   toggles suppress or rely on a faint focus style; give them a clear ring. */
+.ml-gallery-toolbar-btn:focus-visible,
+.ml-mode-btn:focus-visible,
+.ml-viewport-btn:focus-visible,
+.ml-caption-tab:focus-visible,
+.ml-shortcode-copy:focus-visible,
+.ml-gallery-shortcode-pre:focus-visible,
+.ml-gallery-move-btn:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+.ml-gallery-title-input:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+.ml-layout-option input:focus-visible + .ml-layout-icon {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+/* 2.5.8: remove button at least 24 × 24 CSS px. */
+.ml-gallery-remove {
+	width: 24px;
+	height: 24px;
+	line-height: 24px;
+}
+
+/* 2.1.1 / 2.5.7: Move earlier / Move later buttons, a non-drag alternative to
+   dragging thumbnails. Shown on hover and keyboard focus, like the other
+   per-item controls; hidden when a sort order (not drag-and-drop) is chosen. */
+.ml-gallery-move {
+	position: absolute;
+	top: 4px;
+	right: 26px; /* clear of the remove button; the poster chip sits top-left */
+	display: flex;
+	gap: 4px;
+	opacity: 0;
+	transition: opacity .15s ease;
+	z-index: 2;
+}
+
+.ml-gallery-item:hover .ml-gallery-move,
+.ml-gallery-item:focus-within .ml-gallery-move {
+	opacity: 1;
+}
+
+.ml-gallery-move-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border: 0;
+	border-radius: 4px;
+	background: rgba(0, 0, 0, .7);
+	color: #fff;
+	cursor: pointer;
+}
+
+.ml-gallery-move-btn:hover {
+	background: #000;
+}
+
+.ml-gallery-move-btn:disabled {
+	opacity: .4;
+	cursor: default;
+}
+
+#ml-gallery-preview.is-order-locked .ml-gallery-move {
+	display: none;
+}
+
+@media (hover: none) {
+	.ml-gallery-move {
+		opacity: 1;
+	}
 }

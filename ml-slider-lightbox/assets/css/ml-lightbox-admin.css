@@ -1415,3 +1415,68 @@ td .ml-dot.unavailable {
         font-size: 16px !important;
     }
 }
+
+/* ==========================================================================
+   ACCESSIBILITY (WCAG 2.2 AA)
+   ========================================================================== */
+
+/* 2.1.1 / 4.1.2: the switch and Inclusion/Exclusion radios were display:none,
+   which removed them from the keyboard order and the accessibility tree. Keep
+   them operable but visually hidden; the styled track/label stays the visual. */
+.ml-toggle-card input[type="checkbox"],
+.ml-toggle-button input[type="radio"] {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    border: 0;
+    white-space: nowrap;
+}
+
+.ml-toggle-control,
+.ml-toggle-button {
+    position: relative;
+}
+
+/* 2.4.7 / 2.4.11 / 1.4.11: visible, 3:1 focus indicators. */
+.ml-toggle-card input[type="checkbox"]:focus-visible + .ml-toggle-switch,
+.ml-toggle-button:focus-within,
+.nav-tab:focus-visible,
+.ml-pro-setting:focus-visible,
+.ml-lightbox-content .wp-color-result:focus-visible,
+.ml-how-to-toggle summary:focus-visible {
+    outline: 2px solid #2271b1;
+    outline-offset: 2px;
+}
+
+.ml-toggle-button:focus-within {
+    z-index: 2;
+}
+
+.tab-content .form-table td select:focus,
+.ml-settings-field-control textarea.ml-css-selectors-textarea:focus {
+    outline: 2px solid #2271b1;
+    outline-offset: 0;
+}
+
+.ml-lightbox-content .select2-container--focus .select2-selection,
+.ml-lightbox-content .select2-container--open .select2-selection {
+    outline: 2px solid #2271b1;
+    outline-offset: 0;
+}
+
+/* Inactive Inclusion/Exclusion option: #646970 on #ddd was 4.1:1. */
+.ml-toggle-button,
+.ml-toggle-button:hover {
+    color: #1d2327;
+}
+
+.ml-toggle-button.active,
+.ml-toggle-button.active:hover {
+    color: #fff;
+}
