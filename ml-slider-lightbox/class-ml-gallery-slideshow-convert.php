@@ -67,7 +67,7 @@ class MetaSliderLightboxSlideshowConverter {
         $slides = $this->slideshowSlides( $slideshow_id );
 
         if ( empty( $slides ) ) {
-            wp_die( esc_html__( 'This slideshow has no saved images to convert. Save the slideshow, then try again.', 'ml-slider-lightbox' ) );
+            wp_die( esc_html__( 'This slideshow has no saved images or videos to convert. Save the slideshow, then try again.', 'ml-slider-lightbox' ) );
         }
 
         $image_ids = array_values( $slides );
@@ -161,7 +161,8 @@ class MetaSliderLightboxSlideshowConverter {
     private function imageCapableSlideTypes() {
         // '' = a legacy pre-`ml-slide` slide (the attachment itself, no
         // `ml-slider_type` meta ever set) — treated the same as 'image'.
-        return array( '', 'image', 'vimeo', 'youtube', 'tiktok', 'local_video', 'external_video', 'html_overlay' );
+        // 'livid' resolves to a Livid video item rather than a stored image.
+        return array( '', 'image', 'vimeo', 'youtube', 'tiktok', 'local_video', 'external_video', 'html_overlay', 'livid' );
     }
 
     /**
@@ -178,6 +179,12 @@ class MetaSliderLightboxSlideshowConverter {
             return false;
         }
 
+        // YouTube and Vimeo items need Pro; without it these slides would
+        // arrive as their cover images, which isn't what the slideshow showed.
+        if ( in_array( $type, array( 'youtube', 'vimeo' ), true ) && ! $this->gallery->isPro() ) {
+            return false;
+        }
+
         // A Layer slide's background is either an image or a local video
         // (`ml-slider_video_source` is 'image'/'local'); only the former has
         // a real media-library image to pull in.
@@ -189,17 +196,18 @@ class MetaSliderLightboxSlideshowConverter {
     }
 
     /**
-     * Resolve a slide's real image attachment ID.
+     * Resolve the attachment a slide becomes in the gallery.
      *
      * @since 2.35.0
      * @param int $slide_id ID returned by active_slide_ids() — an `ml-slide`
      *                      wrapper post, or (legacy) the attachment itself.
-     *                      For Pro types (vimeo/youtube/tiktok/local_video/
-     *                      external_video/layer) the image is a cover/poster/
-     *                      thumbnail image, set the same way as a plain image
-     *                      slide: via set_post_thumbnail(). Some of these
-     *                      (local_video, external_video, layer) treat the
-     *                      cover as optional, so this can legitimately return 0.
+     *                      A local video slide resolves to its video file,
+     *                      a Livid slide to its Livid video item.
+     *                      Other types resolve to their cover/poster/thumbnail
+     *                      image (set via set_post_thumbnail()), unless the
+     *                      `ml_gallery_convert_slide_item` filter swaps it
+     *                      (Pro does, for YouTube and Vimeo). The cover is
+     *                      optional on some types, so this can return 0.
      * @return int Attachment ID, or 0 if it can't be resolved.
      */
     private function resolveAttachmentId( $slide_id ) {
@@ -212,7 +220,83 @@ class MetaSliderLightboxSlideshowConverter {
             return $slide_id;
         }
 
-        return absint( get_post_thumbnail_id( $slide_id ) );
+        $type     = (string) get_post_meta( $slide_id, 'ml-slider_type', true );
+        $cover_id = absint( get_post_thumbnail_id( $slide_id ) );
+        $item_id  = 0;
+        if ( 'local_video' === $type ) {
+            $item_id = $this->localVideoId( $slide_id, $cover_id );
+        } elseif ( 'livid' === $type ) {
+            $item_id = $this->lividItemId( $slide_id );
+        }
+
+        /**
+         * The attachment a slideshow slide becomes when converted to a gallery.
+         *
+         * @since 2.39.1
+         * @param int    $item_id  Attachment ID resolved so far: the local video
+         *                         file or Livid video item, else 0.
+         * @param int    $slide_id Slide (`ml-slide`) post ID.
+         * @param string $type     The slide's `ml-slider_type`.
+         * @param int    $cover_id The slide's cover image attachment ID, or 0.
+         */
+        $item_id = absint( apply_filters( 'ml_gallery_convert_slide_item', $item_id, $slide_id, $type, $cover_id ) );
+
+        // A Livid slide whose video can't be resolved is skipped, not
+        // turned into a still image.
+        if ( $item_id || 'livid' === $type ) {
+            return $item_id;
+        }
+
+        return $cover_id;
+    }
+
+    /**
+     * The gallery's Livid video item for a Livid slide: the existing one,
+     * else a new one built from Livid's oEmbed data. 0 if the slide has no
+     * valid Livid URL or Livid can't be reached.
+     *
+     * @since 2.39.1
+     * @param int $slide_id Livid slide post ID.
+     * @return int
+     */
+    private function lividItemId( $slide_id ) {
+        $livid_id = Livid::parseId( (string) get_post_meta( $slide_id, 'ml-slider_livid_url', true ) );
+        if ( '' === $livid_id ) {
+            return 0;
+        }
+
+        $attachment_id = Livid::findAttachment( $livid_id );
+        if ( $attachment_id ) {
+            return $attachment_id;
+        }
+
+        $oembed = Livid::fetchOembed( $livid_id );
+
+        return is_wp_error( $oembed ) ? 0 : Livid::createAttachment( $livid_id, $oembed );
+    }
+
+    /**
+     * The video attachment of a Local Video slide, or 0 if it has none.
+     *
+     * The slide's cover image becomes the video's poster when the video has
+     * no poster yet, matching how the gallery stores posters.
+     *
+     * @since 2.39.1
+     * @param int $slide_id Local Video slide post ID.
+     * @param int $cover_id The slide's cover image attachment ID, or 0.
+     * @return int
+     */
+    private function localVideoId( $slide_id, $cover_id ) {
+        $video_id = absint( get_post_meta( $slide_id, 'ml-slider_video_id', true ) );
+        if ( ! $video_id || ! wp_attachment_is( 'video', $video_id ) ) {
+            return 0;
+        }
+
+        if ( $cover_id && ! get_post_thumbnail_id( $video_id ) ) {
+            set_post_thumbnail( $video_id, $cover_id );
+        }
+
+        return $video_id;
     }
 
     /**

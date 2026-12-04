@@ -4,7 +4,7 @@
  * Plugin Name: MetaSlider Gallery
  * Plugin URI: https://www.metaslider.com
  * Description: MetaSlider Gallery is the image gallery plugin for WordPress. Create a beautiful display for your photos with carousel, masonry, grid, and more views.
- * Version: 2.39.0
+ * Version: 2.39.1
  * Requires PHP: 7.0
  * Author: MetaSlider
  * Author URI: https://www.metaslider.com
@@ -24,7 +24,7 @@ if (version_compare(PHP_VERSION, '7.0', '<')) {
 }
 
 if (! defined('ML_SLIDER_LIGHTBOX_VERSION')) {
-    define('ML_SLIDER_LIGHTBOX_VERSION', '2.39.0');
+    define('ML_SLIDER_LIGHTBOX_VERSION', '2.39.1');
 }
 if (! defined('ML_SLIDER_LIGHTBOX_PATH')) {
     define('ML_SLIDER_LIGHTBOX_PATH', plugin_dir_path(__FILE__));

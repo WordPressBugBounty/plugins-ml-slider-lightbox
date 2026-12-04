@@ -729,9 +729,26 @@ img.ml-lightbox-enabled {
     position: relative;
 }
 
+/*
+ * lightGallery puts focus back on the overlay when it closes. Themes style
+ * a:focus (Twenty Twenty-One adds a 90% white background and hides the
+ * outline), which would leave a white layer over the slide, so keep the
+ * overlay's own look while focused.
+ */
 .ml-video-overlay:focus,
 .ml-image-overlay:focus {
-    outline: 2px solid #0073aa;
+    background: rgba(0, 0, 0, 0.05) !important;
+    text-decoration: none !important;
+}
+
+.ml-video-overlay:hover:focus,
+.ml-image-overlay:hover:focus {
+    background: rgba(0, 0, 0, 0.1) !important;
+}
+
+.ml-video-overlay:focus-visible,
+.ml-image-overlay:focus-visible {
+    outline: 2px solid #0073aa !important;
     outline-offset: 2px;
 }
 
@@ -745,6 +762,16 @@ img.ml-lightbox-enabled {
     .ml-video-overlay:hover,
     .ml-image-overlay:hover {
         background: rgba(0, 0, 0, 0.3);
+    }
+
+    .ml-video-overlay:focus,
+    .ml-image-overlay:focus {
+        background: rgba(0, 0, 0, 0.2) !important;
+    }
+
+    .ml-video-overlay:hover:focus,
+    .ml-image-overlay:hover:focus {
+        background: rgba(0, 0, 0, 0.3) !important;
     }
 }
 

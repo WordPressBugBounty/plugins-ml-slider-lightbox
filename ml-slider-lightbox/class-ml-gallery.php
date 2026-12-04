@@ -86,6 +86,16 @@ class MetaSliderLightboxGallery {
     }
 
     /**
+     * Whether the Pro add-on is active.
+     *
+     * @since 2.39.1
+     * @return bool
+     */
+    public function isPro() {
+        return (bool) $this->is_pro;
+    }
+
+    /**
      * Filter bridge so the Pro add-on can reuse the editor setting icons.
      *
      * Pro renders its own setting rows (share, autoplay, zoom, …) via the

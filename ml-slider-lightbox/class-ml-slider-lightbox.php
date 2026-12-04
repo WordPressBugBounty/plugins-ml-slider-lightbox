@@ -17,7 +17,7 @@ class MetaSliderLightboxPlugin
      */
     const MENU_ICON = 'data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyBmaWxsPSIjZmZmZmZmIiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMTUgMjEgMTYyIDEwOSI+PGc+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNTIgMzEuMjc3MzQ0TDEzMi41IDMxLjI3NzM0NEExMS41IDExLjUgMCAwIDAgMTQ0IDQyLjc3NzM0NEwxNDQgMTIxLjI3NzM0NEMxNDQgMTIyLjMzOTg0NCAxNDMuNTc4MTI1IDEyMy4zNTU0NjkgMTQyLjgyODEyNSAxMjQuMTA1NDY5QzE0Mi4wNzgxMjUgMTI0Ljg1NTQ2OSAxNDEuMDYyNSAxMjUuMjc3MzQ0IDE0MCAxMjUuMjc3MzQ0TDUyIDEyNS4yNzczNDRDNTAuOTM3NSAxMjUuMjc3MzQ0IDQ5LjkyMTg3NSAxMjQuODU1NDY5IDQ5LjE3MTg3NSAxMjQuMTA1NDY5QzQ4LjQyMTg3NSAxMjMuMzU1NDY5IDQ4IDEyMi4zMzk4NDQgNDggMTIxLjI3NzM0NEw0OCAzNS4yNzczNDRDNDggMzQuMjE4NzUgNDguNDIxODc1IDMzLjE5OTIxOSA0OS4xNzE4NzUgMzIuNDQ5MjE5QzQ5LjkyMTg3NSAzMS42OTkyMTkgNTAuOTM3NSAzMS4yNzczNDQgNTIgMzEuMjc3MzQ0WiBNNTguMDMxMjUgOTcuOTY4NzVMODkuNDE3OTY5IDU4LjIxODc1TDk0LjU4OTg0NCA2NC43OTY4NzVMNjguMzc4OTA2IDk3Ljk2ODc1WiBNMTEwLjMxNjQwNiA5Ny45Njg3NUw5Ny4xMDkzNzUgODEuMjgxMjVMMTAyLjM1MTU2MiA3NC42MzY3MTlMMTIwLjgwMDc4MSA5Ny45Njg3NVogTTEyMy4xODM1OTQgOTcuOTY4NzVMMTAyLjI4MTI1IDcxLjUxNTYyNUw4MS4zODI4MTIgOTcuOTY4NzVMNzAuODk4NDM4IDk3Ljk2ODc1TDEwMi4yODEyNSA1OC4yMTg3NUwxMzMuNjY3OTY5IDk3Ljk2ODc1WiIvPjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTE0My44NDM3NSA0MC41MDc4MTJDMTQ4Ljg1NTQ2OSA0MC41MDc4MTIgMTUyLjkxNzk2OSAzNi40NDUzMTIgMTUyLjkxNzk2OSAzMS40MzM1OTRDMTUyLjkxNzk2OSAyNi40MjE4NzUgMTQ4Ljg1NTQ2OSAyMi4zNTkzNzUgMTQzLjg0Mzc1IDIyLjM1OTM3NUMxMzguODMyMDMxIDIyLjM1OTM3NSAxMzQuNzY5NTMxIDI2LjQyMTg3NSAxMzQuNzY5NTMxIDMxLjQzMzU5NEMxMzQuNzY5NTMxIDM2LjQ0NTMxMiAxMzguODMyMDMxIDQwLjUwNzgxMiAxNDMuODQzNzUgNDAuNTA3ODEyWiBNMTQwLjY4NzUgMjguMjc3MzQ0QzE0MS4wMjM0MzggMjcuOTQ1MzEyIDE0MS41NjI1IDI3Ljk0NTMxMiAxNDEuODkwNjI1IDI4LjI3NzM0NEwxNDMuODM5ODQ0IDMwLjIzMDQ2OUwxNDUuNzg5MDYyIDI4LjI3NzM0NEMxNDYuMTI1IDI3Ljk0NTMxMiAxNDYuNjYwMTU2IDI3Ljk0NTMxMiAxNDYuOTkyMTg4IDI4LjI3NzM0NEMxNDcuMzIwMzEyIDI4LjYxMzI4MSAxNDcuMzI0MjE5IDI5LjE1MjM0NCAxNDYuOTkyMTg4IDI5LjQ4MDQ2OUwxNDUuMDQyOTY5IDMxLjQyOTY4OEwxNDYuOTkyMTg4IDMzLjM3ODkwNkMxNDcuMzI0MjE5IDMzLjcxNDg0NCAxNDcuMzI0MjE5IDM0LjI1MzkwNiAxNDYuOTkyMTg4IDM0LjU4MjAzMUMxNDYuNjYwMTU2IDM0LjkxMDE1NiAxNDYuMTIxMDk0IDM0LjkxNDA2MiAxNDUuNzg5MDYyIDM0LjU4MjAzMUwxNDMuODM5ODQ0IDMyLjYzMjgxMkwxNDEuODkwNjI1IDM0LjU4MjAzMUMxNDEuNTU4NTk0IDM0LjkxNDA2MiAxNDEuMDE5NTMxIDM0LjkxNDA2MiAxNDAuNjg3NSAzNC41ODIwMzFDMTQwLjM1OTM3NSAzNC4yNSAxNDAuMzU1NDY5IDMzLjcxMDkzOCAxNDAuNjg3NSAzMy4zNzg5MDZMMTQyLjYzNjcxOSAzMS40Mjk2ODhMMTQwLjY4NzUgMjkuNDgwNDY5QzE0MC4zNTU0NjkgMjkuMTQ4NDM4IDE0MC4zNTU0NjkgMjguNjA5Mzc1IDE0MC42ODc1IDI4LjI3NzM0NFoiLz48L2c+PC9zdmc+Cg==';
 
-    public $version = '2.39.0';
+    public $version = '2.39.1';
     protected static $instance = null;
     private $supported_plugins = array();
 
@@ -776,6 +776,7 @@ class MetaSliderLightboxPlugin
         add_filter('metaslider_responsive_slider_anchor_attributes', array($this, 'addLightboxAttributesToSlide'), 10, 3);
         add_filter('metaslider_coin_slider_anchor_attributes', array($this, 'addLightboxAttributesToSlide'), 10, 3);
         add_filter('metaslider_css_classes', array($this, 'addLightboxClassNamesToSlider'), 10, 3);
+        add_filter('metaslider_flex_slider_li_attributes', array($this, 'addVimeoSlideThumbnail'), 10, 3);
 
         $this->registerSlideTypeHandlers();
     }
@@ -1871,6 +1872,7 @@ class MetaSliderLightboxPlugin
             'button_text' => isset($general_options['button_text']) ? $general_options['button_text'] : __('Open in Gallery', 'ml-slider-lightbox'),
             'minimum_image_width' => isset($general_options['minimum_image_width']) ? absint($general_options['minimum_image_width']) : 200,
             'minimum_image_height' => isset($general_options['minimum_image_height']) ? absint($general_options['minimum_image_height']) : 200,
+            'exclude_css_selectors' => $this->getLinkExcludeSelectors(),
             'page_excluded' => $this->shouldExcludePage(),
             'manual_excluded' => $this->shouldExcludeManualForPostType(),
             'view_image_label' => __( 'View image', 'ml-slider-lightbox' ),
@@ -5091,6 +5093,36 @@ class MetaSliderLightboxPlugin
         return $attributes;
     }
 
+    /**
+     * Give a Vimeo slide its own image as the lightbox thumbnail. vumbnail.com
+     * can't fetch unlisted videos, but MetaSlider Pro saved the thumbnail with
+     * the privacy hash as the slide's featured image.
+     *
+     * @since 2.39.1
+     * @param array $attributes <li> attributes.
+     * @param int   $slide_id   Slide ID.
+     * @param int   $slider_id  Slideshow ID.
+     * @return array
+     */
+    public function addVimeoSlideThumbnail($attributes, $slide_id, $slider_id)
+    {
+        if (!is_array($attributes) || empty($attributes['class']) || strpos($attributes['class'], 'ms-vimeo') === false) {
+            return $attributes;
+        }
+
+        $settings = get_post_meta($slider_id, 'ml-slider_settings', true);
+        if (!$this->isLightboxEnabled(isset($settings['lightbox']) ? $settings['lightbox'] : null)) {
+            return $attributes;
+        }
+
+        $thumb = wp_get_attachment_image_url((int) get_post_thumbnail_id($slide_id), 'medium');
+        if ($thumb) {
+            $attributes['data-ml-thumb'] = $thumb;
+        }
+
+        return $attributes;
+    }
+
     public function handleVideoSlides($attributes, $slide, $slider_id)
     {
         $settings = get_post_meta($slider_id, 'ml-slider_settings', true);
@@ -5715,6 +5747,27 @@ class MetaSliderLightboxPlugin
     }
 
     /**
+     * Get the "Exclude by CSS selector" entries that name a single class or ID.
+     *
+     * Links to an image file are checked against these entries only, on the
+     * server and in the browser, so both sides skip the same links. Any other
+     * entry (descendant, compound or invalid selector) is left out.
+     *
+     * @since 2.39.1
+     *
+     * @return array Selectors such as `.no-lightbox` or `#hero`.
+     */
+    private function getLinkExcludeSelectors()
+    {
+        $options = $this->getCachedGeneralOptions();
+        $selectors = isset($options['exclude_css_selectors']) ? explode("\n", $options['exclude_css_selectors']) : array();
+
+        return array_values(array_filter(array_map('trim', $selectors), function ($selector) {
+            return (bool) preg_match('/^[.#](?:-?[A-Za-z_]|--)[A-Za-z0-9_-]*$/', $selector);
+        }));
+    }
+
+    /**
      * Filter images based on CSS selectors
      *
      * Note: CSS selectors ALWAYS work as exclusion, regardless of processing mode.
@@ -6138,9 +6191,11 @@ class MetaSliderLightboxPlugin
             $content
         );
 
+        $link_exclude_selectors = $this->getLinkExcludeSelectors();
+
         $content = preg_replace_callback(
             '/<a[^>]*href="([^"]*\.(jpg|jpeg|png|gif|webp|svg))"[^>]*>(.*?)<\/a>/is',
-            function($matches) use ($content) {
+            function($matches) use ($content, $link_exclude_selectors) {
                 $href = $matches[1];
                 $link_content = $matches[3];
 
@@ -6172,6 +6227,17 @@ class MetaSliderLightboxPlugin
                 }
 
                 $options = $this->getCachedGeneralOptions();
+
+                // A class or ID from "Exclude by CSS selector" on the link itself skips it.
+                foreach ($link_exclude_selectors as $selector) {
+                    $name = preg_quote(substr($selector, 1), '/');
+                    $pattern = '.' === $selector[0]
+                        ? '/^<a\b[^>]*\sclass="(?:[^"]*\s)?' . $name . '(?:\s[^"]*)?"/'
+                        : '/^<a\b[^>]*\sid="' . $name . '"/';
+                    if (preg_match($pattern, $matches[0])) {
+                        return $matches[0];
+                    }
+                }
 
                 if ((strpos($link_content, 'data-wp-on') !== false && strpos($link_content, 'showLightbox') !== false) ||
                     strpos($link_content, 'wp-lightbox-container') !== false) {
@@ -6604,10 +6670,10 @@ class MetaSliderLightboxPlugin
         $protected_content = preg_replace_callback($vimeo_block_pattern, function($matches) {
             $block_html = $matches[0];
             
-            if (preg_match('/player\.vimeo\.com\/video\/(\d+)/', $block_html, $id_matches)) {
+            if (preg_match('/player\.vimeo\.com\/video\/(\d+)[^"\'\s>]*/', $block_html, $id_matches)) {
                 $vimeo_id = $id_matches[1];
-                $vimeo_url = 'https://vimeo.com/' . $vimeo_id;
-                $thumbnail_url = 'https://vumbnail.com/' . $vimeo_id . '.jpg';
+                $vimeo_url = $this->vimeoWatchUrl($vimeo_id, $id_matches[0]);
+                $thumbnail_url = $this->vimeoThumbnailUrl($vimeo_url);
                 
                 return '<div class="wp-block-embed is-type-video is-provider-vimeo">' .
                        '<a href="' . esc_url($vimeo_url) . '" data-src="" data-thumb="' . esc_url($thumbnail_url) . '" data-video=\'{"source": [{"src":"' . esc_url($vimeo_url) . '", "type":"video/vimeo"}], "attributes": {"preload": false, "controls": true}}\' class="ml-content-video-lightbox" style="position: relative; display: block;">' .
@@ -6619,11 +6685,11 @@ class MetaSliderLightboxPlugin
             return $matches[0];
         }, $protected_content);
 
-        $vimeo_iframe_pattern = '/<iframe[^>]*player\.vimeo\.com\/video\/(\d+)[^>]*><\/iframe>/i';
+        $vimeo_iframe_pattern = '/<iframe[^>]*player\.vimeo\.com\/video\/(\d+)([^"\'\s>]*)[^>]*><\/iframe>/i';
         $protected_content = preg_replace_callback($vimeo_iframe_pattern, function($matches) {
             $vimeo_id = $matches[1];
-            $vimeo_url = 'https://vimeo.com/' . $vimeo_id;
-            $thumbnail_url = 'https://vumbnail.com/' . $vimeo_id . '.jpg';
+            $vimeo_url = $this->vimeoWatchUrl($vimeo_id, $matches[2]);
+            $thumbnail_url = $this->vimeoThumbnailUrl($vimeo_url);
             
             return '<a href="' . esc_url($vimeo_url) . '" data-src="" data-thumb="' . esc_url($thumbnail_url) . '" data-video=\'{"source": [{"src":"' . esc_url($vimeo_url) . '", "type":"video/vimeo"}], "attributes": {"preload": false, "controls": true}}\' class="ml-content-video-lightbox" style="position: relative; display: block;">' .
                    '<img src="' . esc_url($thumbnail_url) . '" alt="Vimeo Video" class="ml-video-poster" style="max-width: 100%; height: auto;" />' .
@@ -6744,7 +6810,8 @@ class MetaSliderLightboxPlugin
         }
 
         if ($block['blockName'] === 'core/embed') {
-            return $this->addLightboxClassToVideoBlock($block_content, 'wp-block-embed');
+            $block_content = $this->addLightboxClassToVideoBlock($block_content, 'wp-block-embed');
+            return $this->addVimeoThumbnailToEmbedBlock($block_content, $block);
         }
 
         if ($block['blockName'] === 'core/video') {
@@ -6892,6 +6959,31 @@ class MetaSliderLightboxPlugin
         echo '<pre><code>&lt;div class="ml-lightbox-enabled"&gt;<br>  &lt;img src="image.jpg" alt="Image" /&gt;<br>&lt;/div&gt;</code></pre>';
         echo '</div>';
         echo '</details>';
+    }
+
+    /**
+     * Give a Vimeo Embed block its thumbnail as data-ml-thumb, which the lightbox
+     * script uses instead of vumbnail.com. vumbnail has only a placeholder for
+     * unlisted videos; vimeoThumbnailUrl() asks Vimeo's oEmbed for those.
+     *
+     * @since 2.39.1
+     * @param string $content Rendered block HTML.
+     * @param array  $block   Parsed block.
+     * @return string
+     */
+    private function addVimeoThumbnailToEmbedBlock($content, $block)
+    {
+        $url = isset($block['attrs']['url']) && is_string($block['attrs']['url']) ? $block['attrs']['url'] : '';
+        if ('' === $url || stripos($url, 'vimeo.com') === false || strpos($content, 'data-ml-thumb') !== false) {
+            return $content;
+        }
+
+        $thumb = $this->getVideoThumbnail($url, 'vimeo');
+        if ('' === $thumb) {
+            return $content;
+        }
+
+        return preg_replace('/<figure\b/', '<figure data-ml-thumb="' . esc_url($thumb) . '"', $content, 1);
     }
 
     private function addLightboxClassToVideoBlock($content, $block_class)
@@ -7042,6 +7134,74 @@ class MetaSliderLightboxPlugin
         return $enhanced_content;
     }
 
+    /**
+     * Vimeo watch URL that lightGallery can play, keeping the privacy hash of
+     * an unlisted video so the player can load it.
+     *
+     * @since 2.39.1
+     * @param string $video_id Numeric video ID.
+     * @param string $src      Player URL or its query, which may carry h={hash}.
+     * @return string
+     */
+    private function vimeoWatchUrl($video_id, $src)
+    {
+        $url = 'https://vimeo.com/' . $video_id;
+        if (preg_match('/[?&](?:amp;|#0?38;)?h=([0-9a-f]{1,32})(?=[&#"\']|$)/i', $src, $hash)) {
+            $url .= '/' . $hash[1];
+        }
+        return $url;
+    }
+
+    /**
+     * Thumbnail for a Vimeo watch URL. Public videos use vumbnail.com. For an
+     * unlisted video (vimeo.com/{id}/{hash}) vumbnail has no image, so ask
+     * Vimeo's oEmbed, which accepts the hash, and cache the answer. Falls back
+     * to vumbnail when oEmbed fails.
+     *
+     * @since 2.39.1
+     * @param string $watch_url https://vimeo.com/{id} or https://vimeo.com/{id}/{hash}.
+     * @return string Thumbnail URL, or '' when the URL has no video ID.
+     */
+    private function vimeoThumbnailUrl($watch_url)
+    {
+        if (!preg_match('/vimeo\.com\/(\d+)(?:\/([0-9a-f]{1,32}))?/i', $watch_url, $matches)) {
+            return '';
+        }
+
+        $fallback = 'https://vumbnail.com/' . $matches[1] . '.jpg';
+        if (empty($matches[2])) {
+            return $fallback;
+        }
+
+        $cache_key = 'ml_lightbox_vimeo_thumb_' . md5($matches[1] . '/' . $matches[2]);
+        $thumb     = get_transient($cache_key);
+
+        if (false === $thumb) {
+            $thumb    = '';
+            $response = wp_remote_get(
+                // width asks for a poster-sized image; the default is 295px wide.
+                'https://vimeo.com/api/oembed.json?width=1280&url=' . rawurlencode('https://vimeo.com/' . $matches[1] . '/' . $matches[2]),
+                array(
+                    'timeout' => 3,
+                    // Domain-restricted videos only return a thumbnail to an allowed referrer.
+                    'headers' => array('Referer' => home_url('/')),
+                )
+            );
+
+            if (!is_wp_error($response) && 200 === (int) wp_remote_retrieve_response_code($response)) {
+                $data = json_decode(wp_remote_retrieve_body($response), true);
+                if (is_array($data) && !empty($data['thumbnail_url']) && is_string($data['thumbnail_url'])) {
+                    $thumb = esc_url_raw($data['thumbnail_url']);
+                }
+            }
+
+            // A failed lookup is retried after a day instead of on every page view.
+            set_transient($cache_key, $thumb, $thumb ? WEEK_IN_SECONDS : DAY_IN_SECONDS);
+        }
+
+        return '' !== $thumb ? $thumb : $fallback;
+    }
+
     private function getVideoThumbnail($video_url, $provider)
     {
         if ($provider === 'youtube') {
@@ -7050,9 +7210,11 @@ class MetaSliderLightboxPlugin
                 return "https://img.youtube.com/vi/$video_id/maxresdefault.jpg";
             }
         } elseif ($provider === 'vimeo') {
-            if (preg_match('/vimeo\.com\/(\d+)/i', $video_url, $matches)) {
-                $video_id = $matches[1];
-                return "https://vumbnail.com/$video_id.jpg";
+            if (preg_match('/vimeo\.com\/(?:video\/)?(\d+)(?:\/([0-9a-f]{1,32})(?=[\/?#&]|$))?/i', $video_url, $matches)) {
+                $watch_url = !empty($matches[2])
+                    ? 'https://vimeo.com/' . $matches[1] . '/' . $matches[2]
+                    : $this->vimeoWatchUrl($matches[1], $video_url);
+                return $this->vimeoThumbnailUrl($watch_url);
             }
         }
 

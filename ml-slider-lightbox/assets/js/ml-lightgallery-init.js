@@ -29,7 +29,7 @@
             vimeo: {
                 selector: 'div.vimeo[data-id]',
                 idAttr: 'data-id',
-                urlTemplate: (id) => `https://vimeo.com/${id}`,
+                urlTemplate: (id, hash) => getVimeoWatchUrl(id, hash),
                 thumbTemplate: (id) => `https://vumbnail.com/${id}.jpg`,
                 fallbackSelectors: ['[data-slide-id]', 'a[href*="vimeo.com"]']
             },
@@ -59,6 +59,47 @@
             value.charAt(0) === '#' ||
             value.charAt(0) === '/' ||
             /^(https?:|mailto:|tel:)/i.test(value);
+    }
+
+    // File extensions the "Link to Image File" override treats as an image.
+    var IMAGE_HREF_EXTENSION = /\.(jpe?g|png|gif|webp)$/i;
+
+    /**
+     * Return the href as a normalised http(s) image URL, or '' if it is not one.
+     *
+     * @since 2.39.1
+     * @param {string} href The anchor's raw href attribute.
+     * @returns {string} A safe, normalised image URL, or '' when the href is not one.
+     */
+    function safeImageHref(href) {
+        var raw = $.trim(href || '');
+        if (!raw) {
+            return '';
+        }
+
+        var parsed;
+        try {
+            parsed = new URL(raw, window.location.href);
+        } catch (e) {
+            return '';
+        }
+
+        if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+            return '';
+        }
+
+        var path;
+        try {
+            path = decodeURIComponent(parsed.pathname);
+        } catch (e) {
+            path = parsed.pathname;
+        }
+
+        if (!IMAGE_HREF_EXTENSION.test(path)) {
+            return '';
+        }
+
+        return parsed.href;
     }
 
     // Caption tags kept in the lightbox, with the attributes each may keep.
@@ -848,7 +889,16 @@
                 var $parentContainer = $link.closest('.wp-lightbox-container');
                 var $wooGallery = $link.closest('.woocommerce-product-gallery');
                 var $mlGallery = $link.closest('.ml-gallery-container');
+                // Skip links in comments: visitor-supplied markup (#916).
+                var $comments = $link.closest('#comments, .comments-area, .comment-list, .comment-content, .comment-body, .wp-block-comments, .wp-block-comment-template, .wp-block-post-comments');
+                // Each selector is tested on its own, so an invalid one skips only itself.
+                var excluded = (mlLightboxSettings.exclude_css_selectors || []).some(function(selector) {
+                    try { return $link.is(selector); } catch (e) { return false; }
+                });
                 return $link.find('img').length > 0 &&
+                       !excluded &&
+                       $comments.length === 0 &&
+                       safeImageHref($link.attr('href')) !== '' &&
                        $parentGallery.length === 0 &&
                        $parentContainer.length === 0 &&
                        $wooGallery.length === 0 &&
@@ -1690,7 +1740,8 @@
                 var videoUrl = getVideoUrl(iframeSrc);
                 $overlay.attr({
                     'data-src': videoUrl,
-                    'data-thumb': getVideoThumbnail(iframeSrc)
+                    // A Vimeo Embed block carries its thumbnail, which also works for unlisted videos.
+                    'data-thumb': $element.attr('data-ml-thumb') || getVideoThumbnail(iframeSrc)
                 });
 
                 var caption = extractCaption($element);
@@ -1920,7 +1971,7 @@
 
                     $button.attr({
                         'data-src': videoUrl,
-                        'data-thumb': getVideoThumbnail(iframeSrc)
+                        'data-thumb': $element.attr('data-ml-thumb') || getVideoThumbnail(iframeSrc)
                     });
                 }
             } else if ($video.length > 0) {
@@ -2090,10 +2141,60 @@
 
         var vimeoMatch = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
         if (vimeoMatch) {
-            return 'https://vimeo.com/' + vimeoMatch[1];
+            return getVimeoWatchUrl(vimeoMatch[1], getVimeoHash(url));
         }
 
         return url;
+    }
+
+    /**
+     * Privacy hash of an unlisted Vimeo video, from vimeo.com/{id}/{hash} or
+     * player.vimeo.com/video/{id}?h={hash}. The path hash wins over the query.
+     *
+     * @since 2.39.1
+     * @param {string} url Vimeo watch or player URL.
+     * @return {string} The hash, or '' for a public video.
+     */
+    function getVimeoHash(url) {
+        if (!url) return '';
+
+        var pathMatch = url.match(/vimeo\.com\/(?:video\/|videos\/)?\d+\/([0-9a-f]{1,32})(?=[\/?#&]|$)/i);
+        if (pathMatch) {
+            return pathMatch[1];
+        }
+
+        var queryMatch = url.match(/[?&](?:amp;|#0?38;)?h=([0-9a-f]{1,32})(?=[&#]|$)/i);
+        return queryMatch ? queryMatch[1] : '';
+    }
+
+    /**
+     * Vimeo watch URL that lightGallery can play. lightGallery turns the
+     * second path segment into the player's h= parameter, which unlisted
+     * videos need.
+     *
+     * @since 2.39.1
+     * @param {string} id   Numeric video ID.
+     * @param {string} hash Privacy hash, or '' for a public video.
+     * @return {string}
+     */
+    function getVimeoWatchUrl(id, hash) {
+        return 'https://vimeo.com/' + id + (hash ? '/' + hash : '');
+    }
+
+    /**
+     * Privacy hash of a MetaSlider Vimeo slide, read from the player URL in the
+     * slide's data-url, or from a vimeo.com link in the slide.
+     *
+     * @since 2.39.1
+     * @param {jQuery} $slide Slide element.
+     * @return {string}
+     */
+    function getVimeoSlideHash($slide) {
+        var hash = getVimeoHash($slide.find('div.vimeo').first().attr('data-url'));
+        if (!hash) {
+            hash = getVimeoHash($slide.find('a[href*="vimeo.com"]').first().attr('href'));
+        }
+        return hash;
     }
 
     /**
@@ -2478,7 +2579,7 @@
      * Initialize a single "Link to Media File" image
      */
     function initLinkToMediaFile($link) {
-        var href = $link.attr('href');
+        var href = safeImageHref($link.attr('href'));
         var $img = $link.find('img').first();
         var imgSrc = getImageSrc($img);
 
@@ -2514,7 +2615,7 @@
      * Initialize a single "Link to Media File" image with button approach
      */
     function initLinkToMediaFileWithButton($link) {
-        var href = $link.attr('href');
+        var href = safeImageHref($link.attr('href'));
         var $img = $link.find('img').first();
         var imgSrc = getImageSrc($img);
 
@@ -2942,8 +3043,9 @@
             if (!videoId) return null;
 
             videoData = {
-                url: handler.urlTemplate(videoId),
-                thumb: handler.thumbTemplate(videoId)
+                url: handler.urlTemplate(videoId, videoType === 'vimeo' ? getVimeoSlideHash($slide) : ''),
+                // A Vimeo slide carries its own image, which also works for unlisted videos.
+                thumb: (videoType === 'vimeo' && $slide.attr('data-ml-thumb')) || handler.thumbTemplate(videoId)
             };
         } else if (videoType === 'externalVideo' || videoType === 'localVideo') {
             var $element = $slide.find(handler.selector);
@@ -3462,8 +3564,8 @@
 
         if (!vimeoId) return null;
 
-        var vimeoUrl = 'https://vimeo.com/' + vimeoId;
-        var vimeoPoster = 'https://vumbnail.com/' + vimeoId + '.jpg';
+        var vimeoUrl = getVimeoWatchUrl(vimeoId, getVimeoSlideHash($slide));
+        var vimeoPoster = $slide.attr('data-ml-thumb') || 'https://vumbnail.com/' + vimeoId + '.jpg';
 
         var attrs = {
             'data-src': vimeoUrl,
@@ -3984,6 +4086,7 @@
             getImageOverlayData: getImageOverlayData,
             createImageButton: createImageButton,
             isSafeCaptionUrl: isSafeCaptionUrl,
+            safeImageHref: safeImageHref,
             sanitizeCaptionHtml: sanitizeCaptionHtml,
             getButtonText: getButtonText,
             addOverlayAccessibility: addOverlayAccessibility,
@@ -3992,6 +4095,8 @@
             announceToScreenReader: announceToScreenReader,
             ensureAccessibleNames: ensureAccessibleNames,
             initLightboxes: initLightboxes,
+            handleSingleElement: handleSingleElement,
+            handleSingleElementWithButton: handleSingleElementWithButton,
             initLightboxSystems: initLightboxSystems,
             getLightboxSettings: getLightboxSettings,
             applyMobileSettings: applyMobileSettings,
@@ -4000,6 +4105,8 @@
             isVideoUrl: isVideoUrl,
             getVideoUrl: getVideoUrl,
             getVideoThumbnail: getVideoThumbnail,
+            getVimeoHash: getVimeoHash,
+            getVimeoWatchUrl: getVimeoWatchUrl,
             shouldShowCaptions: shouldShowCaptions,
             resolveSliderSetting: resolveSliderSetting,
             resolveSliderCaptions: resolveSliderCaptions,
