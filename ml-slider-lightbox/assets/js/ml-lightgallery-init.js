@@ -144,6 +144,22 @@
     }
 
     /**
+     * The MetaSlider Downloads button keeps its class and its colour variables, nothing else.
+     *
+     * @since 2.40.0
+     */
+    function isDownloadButtonAttribute(name, value) {
+        value = $.trim(String(value || ''));
+        if ('class' === name) {
+            return /^ml-dl-button$/.test(value);
+        }
+        if ('style' === name) {
+            return /^--ml-dl-(bg|color|bg-hover|color-hover)\s*:\s*#[0-9a-f]{3,8}(\s*;\s*--ml-dl-(bg|color|bg-hover|color-hover)\s*:\s*#[0-9a-f]{3,8})*\s*;?$/i.test(value);
+        }
+        return false;
+    }
+
+    /**
      * Remove attributes a caption tag may not keep, and unsafe link targets.
      *
      * @since 2.39.0
@@ -151,6 +167,10 @@
     function cleanCaptionAttributes(element, tag) {
         $.each($.makeArray(element.attributes), function(index, attribute) {
             var name = attribute.name.toLowerCase();
+
+            if ('a' === tag && isDownloadButtonAttribute(name, attribute.value)) {
+                return;
+            }
 
             if (CAPTION_ALLOWED_TAGS[tag].indexOf(name) === -1 ||
                 ('href' === name && !isSafeCaptionUrl(attribute.value))) {

@@ -3,17 +3,18 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: MetaSlider Gallery\n"
-"Report-Msgid-Bugs-To: https://www.metaslider.com/contact/\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/project\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Team Updraft\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-11-11 17:33+0000\n"
+"POT-Creation-Date: 2026-12-14T18:08:09+00:00\n"
+"PO-Revision-Date: 2026-12-14 20:53+0000\n"
 "X-Generator: Poedit 3.9\n"
 "X-Domain: ml-slider-lightbox\n"
 ">= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2);\n"
+"Language: ru_RU\n"
 ">= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1: 2);\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: "
@@ -22,21 +23,20 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.js\n"
-"Language: ru_RU\n"
 "X-Poedit-SearchPathExcluded-1: builder\n"
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1: 2);\n"
 "Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2);\n"
 
 #: ml-slider-lightbox.php:4
 #: admin/views/notices/header-notice.php:8
-#: class-ml-gallery.php:1721
-#: class-ml-gallery.php:4796
+#: class-ml-gallery.php:1741
+#: class-ml-gallery.php:4862
 #: class-ml-slider-lightbox.php:113
 #: class-ml-slider-lightbox.php:131
 #: class-ml-slider-lightbox.php:156
 #: class-ml-slider-lightbox.php:177
-#: class-ml-slider-lightbox.php:2383
-#: class-ml-slider-lightbox.php:2535
+#: class-ml-slider-lightbox.php:2385
+#: class-ml-slider-lightbox.php:2537
 #: blocks/ml-gallery/build/index.js:1
 #: blocks/ml-gallery/src/edit.js:33, fuzzy
 #. Plugin Name of the plugin
@@ -189,10 +189,11 @@ msgstr "свяжитесь с поддержкой"
 
 #: admin/views/optin-modal.php:50
 #: admin/views/optin-modal.php:90
-#: class-ml-gallery.php:118
-#: class-ml-slider-lightbox.php:1424
-#: class-ml-slider-lightbox.php:1497
-#: class-ml-slider-lightbox.php:4639
+#: class-ml-gallery-convert-actions.php:211
+#: class-ml-gallery.php:136
+#: class-ml-slider-lightbox.php:1425
+#: class-ml-slider-lightbox.php:1498
+#: class-ml-slider-lightbox.php:4641
 msgid "(opens in a new tab)"
 msgstr "(открывается в новой вкладке)"
 
@@ -203,7 +204,7 @@ msgid "%s has been added to our mailing list."
 msgstr "%s был добавлен в наш список рассылки."
 
 #: admin/views/optin-modal.php:71
-#: class-ml-slider-lightbox.php:3993
+#: class-ml-slider-lightbox.php:3995
 msgid "Email address"
 msgstr "Адрес электронной почты"
 
@@ -241,16 +242,436 @@ msgstr "Попробуйте снова"
 msgid "Got it"
 msgstr "Понял"
 
+#: class-ml-gallery-convert-actions.php:32
+msgid ""
+"This creates a new slideshow from the saved gallery. The gallery is not "
+"changed."
+msgstr "Создает новое слайд-шоу из сохраненной галереи. Галерея не изменяется."
+
+#: class-ml-gallery-convert-actions.php:34
+#, fuzzy
+msgid "Convert to Slideshow"
+msgstr "Безымянное слайд-шоу"
+
+#: class-ml-gallery-convert-actions.php:46
+#, fuzzy
+msgid "Install MetaSlider Slideshow to turn this gallery into a slideshow."
+msgstr ""
+"Автоматически открывайте все слайдшоу MetaSlider в галерее, переопределяя "
+"настройку для каждого слайдера."
+
+#: class-ml-gallery-convert-actions.php:47
+#, fuzzy
+msgid "Activate MetaSlider Slideshow to turn this gallery into a slideshow."
+msgstr ""
+"Автоматически открывайте все слайдшоу MetaSlider в галерее, переопределяя "
+"настройку для каждого слайдера."
+
+#: class-ml-gallery-convert-actions.php:48
+#, fuzzy
+msgid "Install MetaSlider Slideshow"
+msgstr "Слайд-шоу MetaSlider"
+
+#: class-ml-gallery-convert-actions.php:49
+#, fuzzy
+msgid "Activate MetaSlider Slideshow"
+msgstr "Слайд-шоу MetaSlider"
+
+#: class-ml-gallery-convert-actions.php:68
+msgid "Update MetaSlider Downloads to turn this gallery into a file download."
+msgstr ""
+"Обновите MetaSlider Downloads, чтобы превратить эту галерею в загрузку "
+"файла."
+
+#: class-ml-gallery-convert-actions.php:70
+#, fuzzy
+msgid "Update MetaSlider Downloads"
+msgstr "Обновите до MetaSlider Gallery Pro"
+
+#: class-ml-gallery-convert-actions.php:78
+msgid ""
+"Your server does not support zip files, so this gallery can't be turned "
+"into a file download. Ask your host to turn on the PHP Zip extension."
+msgstr ""
+"Ваш сервер не поддерживает ZIP-файлы, поэтому эту галерею нельзя превратить "
+"в загрузку файла. Попросите хостинг-провайдера включить расширение PHP Zip."
+
+#: class-ml-gallery-convert-actions.php:88
+msgid ""
+"This puts the images and videos of the saved gallery in a zip file and "
+"creates a new file download for it. Items without a file, such as YouTube "
+"videos, are skipped. The gallery is not changed."
+msgstr ""
+"Помещает изображения и видео из сохраненной галереи в ZIP-файл и создает "
+"для него новую загрузку файла. Элементы без файла, например видео YouTube, "
+"пропускаются. Галерея не изменяется."
+
+#: class-ml-gallery-convert-actions.php:90
+msgid "Convert to File Download"
+msgstr "Преобразовать в загрузку файла"
+
+#: class-ml-gallery-convert-actions.php:100
+msgid "Install MetaSlider Downloads to turn this gallery into a file download."
+msgstr ""
+"Установите MetaSlider Downloads, чтобы превратить эту галерею в загрузку "
+"файла."
+
+#: class-ml-gallery-convert-actions.php:101
+msgid "Activate MetaSlider Downloads to turn this gallery into a file download."
+msgstr ""
+"Активируйте MetaSlider Downloads, чтобы превратить эту галерею в загрузку "
+"файла."
+
+#: class-ml-gallery-convert-actions.php:102
+#, fuzzy
+msgid "Install MetaSlider Downloads"
+msgstr "Установить MetaSlider"
+
+#: class-ml-gallery-convert-actions.php:103
+msgid "Activate MetaSlider Downloads"
+msgstr "Активировать MetaSlider Downloads"
+
+#: class-ml-gallery-convert-actions.php:165
+msgid "Convert to..."
+msgstr "Преобразовать в..."
+
+#: class-ml-gallery-convert-actions.php:199
+#: class-ml-gallery-downloads.php:1126
+#: class-ml-gallery-downloads.php:1192
+#: class-ml-gallery.php:3076
+#: class-ml-gallery.php:3136
+#: class-ml-gallery.php:3157
+#: class-ml-gallery.php:3170
+#: class-ml-gallery.php:5352
+msgid "Close"
+msgstr "Закрыть"
+
+#: class-ml-gallery-convert-actions.php:204
+msgid "Ask a site administrator to do this for you."
+msgstr "Попросите администратора сайта сделать это за вас."
+
+#: class-ml-gallery-convert-actions.php:208
+#: class-ml-gallery-downloads.php:1170
+#: class-ml-gallery-downloads.php:1214
+#: class-ml-gallery.php:3144
+#: class-ml-gallery.php:3179
+msgid "Cancel"
+msgstr "Отменить"
+
+#: class-ml-gallery-downloads.php:455
+#: class-ml-gallery.php:2703
+#: class-ml-slider-lightbox.php:1901
+msgid "Download"
+msgstr "Скачать"
+
+#: class-ml-gallery-downloads.php:483
+#, fuzzy
+msgid "File Title"
+msgstr "Название галереи"
+
+#: class-ml-gallery-downloads.php:484
+msgid "File ID"
+msgstr "ID файла"
+
+#: class-ml-gallery-downloads.php:485
+msgid "File Page Link"
+msgstr "Ссылка на страницу файла"
+
+#: class-ml-gallery-downloads.php:486
+msgid "File Date"
+msgstr "Дата файла"
+
+#: class-ml-gallery-downloads.php:487
+#, fuzzy
+msgid "Description"
+msgstr "Описание медиа"
+
+#: class-ml-gallery-downloads.php:488
+#, fuzzy
+msgid "File Categories"
+msgstr "Видеогалереи"
+
+#: class-ml-gallery-downloads.php:489
+msgid "File Tags"
+msgstr "Метки файла"
+
+#: class-ml-gallery-downloads.php:490
+#, fuzzy
+msgid "File Size"
+msgstr "Размер текста"
+
+#: class-ml-gallery-downloads.php:491
+msgid "File Version"
+msgstr "Версия файла"
+
+#: class-ml-gallery-downloads.php:492
+#, fuzzy
+msgid "Download Count"
+msgstr "Скачать"
+
+#: class-ml-gallery-downloads.php:493
+#, fuzzy
+msgid "Download URL"
+msgstr "Скачать"
+
+#: class-ml-gallery-downloads.php:494
+#: class-ml-gallery.php:2493
+#: class-ml-slider-lightbox.php:3029
+msgid "Button Text"
+msgstr "Текст кнопки"
+
+#: class-ml-gallery-downloads.php:495
+#, fuzzy
+msgid "Download Button"
+msgstr "Скачать"
+
+#: class-ml-gallery-downloads.php:691
+#. translators: %s: comma-separated category or tag names
+#, php-format
+msgid "Files: %s"
+msgstr "Файлы: %s"
+
+#: class-ml-gallery-downloads.php:692
+msgid "Files: all"
+msgstr "Файлы: все"
+
+#: class-ml-gallery-downloads.php:697
+#. translators: %d: number of files
+#, php-format
+msgid "Files: %d file"
+msgid_plural "Files: %d files"
+msgstr[0] "Файлы: %d файл"
+msgstr[1] "Файлы: %d файла"
+msgstr[2] "Файлы: %d файлов"
+
+#: class-ml-gallery-downloads.php:896
+#: class-ml-gallery-downloads.php:935
+#: class-ml-gallery.php:3589
+#: class-ml-gallery.php:3628
+#: class-ml-gallery.php:3687
+#: class-ml-gallery.php:3802
+#: class-ml-gallery.php:3846
+#: class-ml-gallery.php:5495
+#: class-ml-gallery.php:5646
+#: class-ml-gallery.php:5678
+#: import/class-ml-gallery-import.php:468
+msgid "Permission denied."
+msgstr "Доступ запрещен."
+
+#: class-ml-gallery-downloads.php:902
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid "%s is not active."
+msgstr "%s не активен."
+
+#: class-ml-gallery-downloads.php:912
+msgid "No files match these settings."
+msgstr "Нет файлов, соответствующих этим настройкам."
+
+#: class-ml-gallery-downloads.php:920
+#: class-ml-gallery-downloads.php:1270
+#, fuzzy
+msgid "Could not save these files."
+msgstr "Не удалось загрузить эту папку."
+
+#: class-ml-gallery-downloads.php:990
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid "Activate %s"
+msgstr "Активировать %s"
+
+#: class-ml-gallery-downloads.php:1002
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid "Install %s"
+msgstr "Установить %s"
+
+#: class-ml-gallery-downloads.php:1017
+#: class-ml-gallery.php:1781
+#: import/class-ml-gallery-import.php:189
+msgid "New"
+msgstr "Новый"
+
+#: class-ml-gallery-downloads.php:1051
+#: class-ml-gallery-downloads.php:1271
+msgid "Configure"
+msgstr "Настроить"
+
+#: class-ml-gallery-downloads.php:1111
+msgid "Order picked"
+msgstr "Порядок выбора"
+
+#: class-ml-gallery-downloads.php:1112
+msgid "Publish Date"
+msgstr "Дата публикации"
+
+#: class-ml-gallery-downloads.php:1113
+#, fuzzy
+msgid "Post ID"
+msgstr "Постер"
+
+#: class-ml-gallery-downloads.php:1114
+#, fuzzy
+msgid "Post Title"
+msgstr "Постер"
+
+#: class-ml-gallery-downloads.php:1115
+msgid "Post Slug"
+msgstr "Ярлык записи"
+
+#: class-ml-gallery-downloads.php:1116
+msgid "Modified Date"
+msgstr "Дата изменения"
+
+#: class-ml-gallery-downloads.php:1117
+#: class-ml-gallery.php:903
+msgid "Random"
+msgstr "Случайный"
+
+#: class-ml-gallery-downloads.php:1118
+#, fuzzy
+msgid "Menu Order"
+msgstr "Порядок медиа:"
+
+#: class-ml-gallery-downloads.php:1130
+msgid "Source files"
+msgstr "Исходные файлы"
+
+#: class-ml-gallery-downloads.php:1132
+msgid "Filter by categories and tags"
+msgstr "Фильтровать по категориям и меткам"
+
+#: class-ml-gallery-downloads.php:1133
+msgid "Pick files"
+msgstr "Выбрать файлы"
+
+#: class-ml-gallery-downloads.php:1138
+msgid "Files"
+msgstr "Файлы"
+
+#: class-ml-gallery-downloads.php:1143
+msgid "All files are included unless you pick terms below."
+msgstr "Будут включены все файлы, если ниже не выбрать термины."
+
+#: class-ml-gallery-downloads.php:1150
+#, fuzzy
+msgid "Order by"
+msgstr "Стиль границы"
+
+#: class-ml-gallery-downloads.php:1156
+msgid "Direction"
+msgstr "Направление"
+
+#: class-ml-gallery-downloads.php:1157
+#, fuzzy
+msgid "Descending"
+msgstr "Отправка…"
+
+#: class-ml-gallery-downloads.php:1158
+#, fuzzy
+msgid "Ascending"
+msgstr "Отправка…"
+
+#: class-ml-gallery-downloads.php:1163
+#, fuzzy
+msgid "Number of files"
+msgstr "Номера миниатюр"
+
+#: class-ml-gallery-downloads.php:1171
+#: class-ml-gallery-downloads.php:1266
+#, fuzzy
+msgid "Add Files"
+msgstr "Добавить видео"
+
+#: class-ml-gallery-downloads.php:1197
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid "Add your %s files to galleries"
+msgstr "Добавьте файлы %s в галереи"
+
+#: class-ml-gallery-downloads.php:1199
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid ""
+"%s lets you share files from your WordPress site and see how many times "
+"each file is downloaded."
+msgstr ""
+"%s позволяет делиться файлами с вашего сайта WordPress и видеть, сколько "
+"раз скачали каждый файл."
+
+#: class-ml-gallery-downloads.php:1202
+#. translators: %1$s, %2$s, %3$s: Dropbox, Google Drive and OneDrive, service names
+#, php-format
+msgid "Share files from your Media Library, a link, %1$s, %2$s or %3$s"
+msgstr "Делитесь файлами из медиатеки, по ссылке, через %1$s, %2$s или %3$s"
+
+#: class-ml-gallery-downloads.php:1203
+msgid "Count every download and see reports"
+msgstr "Отслеживайте каждую загрузку и просматривайте отчеты"
+
+#: class-ml-gallery-downloads.php:1204
+msgid "Protect files with a password, a login or terms to accept"
+msgstr ""
+"Защитите файлы паролем, входом в систему или условиями, которые нужно "
+"принять"
+
+#: class-ml-gallery-downloads.php:1205
+msgid "Sort files into categories and tags"
+msgstr "Сортируйте файлы по категориям и меткам"
+
+#: class-ml-gallery-downloads.php:1206
+msgid "Show files with blocks and shortcodes"
+msgstr "Показывайте файлы с помощью блоков и шорткодов"
+
+#: class-ml-gallery-downloads.php:1210
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid "Ask your site admin to install %s."
+msgstr "Попросите admin сайта установить %s."
+
+#: class-ml-gallery-downloads.php:1267
+#, fuzzy
+msgid "Update Files"
+msgstr "Обновить галерею"
+
+#: class-ml-gallery-downloads.php:1268
+#, fuzzy
+msgid "Saving…"
+msgstr "Отправка…"
+
+#: class-ml-gallery-downloads.php:1269
+#, fuzzy
+msgid "Pick at least one file."
+msgstr "Выберите хотя бы одно изображение."
+
+#: class-ml-gallery-downloads.php:1273
+#, fuzzy
+msgid "Search files…"
+msgstr "Поиск галерей"
+
+#: class-ml-gallery-downloads.php:1274
+msgid "Any"
+msgstr "Любые"
+
+#: class-ml-gallery-downloads.php:1275
+msgid "Type 2 or more characters"
+msgstr "Введите 2 или более символов"
+
+#: class-ml-gallery-downloads.php:1276
+#, fuzzy
+msgid "Insert file details…"
+msgstr "Детали подключения"
+
 #: class-ml-gallery-slideshow-convert.php:49
-#: class-ml-gallery.php:1652
-#: class-ml-slider-lightbox.php:2570
-#: class-ml-slider-lightbox.php:2585
+#: class-ml-gallery.php:1670
+#: class-ml-slider-lightbox.php:2572
+#: class-ml-slider-lightbox.php:2587
 msgid "You do not have sufficient permissions to access this page."
 msgstr "У вас недостаточно прав для доступа к этой странице."
 
 #: class-ml-gallery-slideshow-convert.php:56
-#: class-ml-gallery.php:3160
-#: class-ml-gallery.php:3382
+#: class-ml-gallery.php:3203
+#: class-ml-gallery.php:3425
 msgid "Security check failed."
 msgstr "Проверка безопасности не удалась."
 
@@ -260,8 +681,8 @@ msgstr "Слайд-шоу не найдено."
 
 #: class-ml-gallery-slideshow-convert.php:70
 msgid ""
-"This slideshow has no saved images to convert. Save the slideshow, then try "
-"again."
+"This slideshow has no saved images or videos to convert. Save the "
+"slideshow, then try again."
 msgstr ""
 "В этом слайд-шоу нет сохранённых изображений для конвертации. Сохраните "
 "слайд-шоу, а затем попробуйте снова."
@@ -270,38 +691,38 @@ msgstr ""
 msgid "Untitled Slideshow"
 msgstr "Безымянное слайд-шоу"
 
-#: class-ml-gallery.php:114
+#: class-ml-gallery.php:132
 msgid "Some of these features are available in MetaSlider Gallery Pro"
 msgstr "Некоторые из этих функций доступны в MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:138
+#: class-ml-gallery.php:156
 #. translators: %s: name of the feature, e.g. "YouTube Video".
 #, php-format
 msgid "%s requires MetaSlider Gallery Pro"
 msgstr "%s требует MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:155
+#: class-ml-gallery.php:173
 msgid "Thumbnail"
 msgstr "Эскиз"
 
-#: class-ml-gallery.php:156
-#: class-ml-gallery.php:2956
+#: class-ml-gallery.php:174
+#: class-ml-gallery.php:2996
 msgid "Medium"
 msgstr "Средняя"
 
-#: class-ml-gallery.php:157
+#: class-ml-gallery.php:175
 msgid "Medium Large"
 msgstr "Средний большой"
 
-#: class-ml-gallery.php:158
+#: class-ml-gallery.php:176
 msgid "Large"
 msgstr "Большой"
 
-#: class-ml-gallery.php:184
+#: class-ml-gallery.php:202
 msgid "Original"
 msgstr "Оригинал"
 
-#: class-ml-gallery.php:190
+#: class-ml-gallery.php:208
 msgid ""
 "Offer visitors a choice of image sizes when they download. Requires "
 "MetaSlider Gallery Pro."
@@ -309,283 +730,281 @@ msgstr ""
 "Предложите посетителям выбор размеров изображения при загрузке. Требуется "
 "MetaSlider Gallery Pro."
 
-#: class-ml-gallery.php:191
+#: class-ml-gallery.php:209
 msgid "Download Sizes"
 msgstr "Размеры загрузки"
 
-#: class-ml-gallery.php:192
+#: class-ml-gallery.php:210
 msgid "Download sizes require MetaSlider Gallery Pro"
 msgstr "Размеры загрузки требуют MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:365
-#: class-ml-gallery.php:374
-#: class-ml-gallery.php:1059
+#: class-ml-gallery.php:383
+#: class-ml-gallery.php:392
+#: class-ml-gallery.php:1077
 msgid "Fade"
 msgstr "Затемнение"
 
-#: class-ml-gallery.php:366
+#: class-ml-gallery.php:384
 msgid "Slide"
 msgstr "Слайд"
 
-#: class-ml-gallery.php:367
-#: class-ml-gallery.php:2673
+#: class-ml-gallery.php:385
+#: class-ml-gallery.php:2713
 msgid "Zoom"
 msgstr "Увеличение"
 
-#: class-ml-gallery.php:373
-#: class-ml-gallery.php:1051
-#: class-ml-gallery.php:2954
-#: class-ml-gallery.php:2980
+#: class-ml-gallery.php:391
+#: class-ml-gallery.php:1069
 #: class-ml-gallery.php:2994
+#: class-ml-gallery.php:3020
+#: class-ml-gallery.php:3034
 msgid "None"
 msgstr "Нет"
 
-#: class-ml-gallery.php:375
+#: class-ml-gallery.php:393
 msgid "Slide Up"
 msgstr "Сдвинуть вверх"
 
-#: class-ml-gallery.php:376
+#: class-ml-gallery.php:394
 msgid "Slide Down"
 msgstr "Сдвинуть вниз"
 
-#: class-ml-gallery.php:382
+#: class-ml-gallery.php:400
 msgid "Bottom"
 msgstr "Снизу"
 
-#: class-ml-gallery.php:383
+#: class-ml-gallery.php:401
 msgid "Middle"
 msgstr "Посередине"
 
-#: class-ml-gallery.php:384
+#: class-ml-gallery.php:402
 msgid "Top"
 msgstr "Сверху"
 
-#: class-ml-gallery.php:390
+#: class-ml-gallery.php:408
 msgid "Left"
 msgstr "Слева"
 
-#: class-ml-gallery.php:391
-#: class-ml-gallery.php:2469
+#: class-ml-gallery.php:409
+#: class-ml-gallery.php:2509
 msgid "Center"
 msgstr "Центр"
 
-#: class-ml-gallery.php:392
+#: class-ml-gallery.php:410
 msgid "Right"
 msgstr "Справа"
 
-#: class-ml-gallery.php:406
+#: class-ml-gallery.php:424
 msgid "Hidden"
 msgstr "Скрыто"
 
-#: class-ml-gallery.php:407
+#: class-ml-gallery.php:425
 msgid "Gallery + Window"
 msgstr "Галерея + Окно"
 
-#: class-ml-gallery.php:408
+#: class-ml-gallery.php:426
 msgid "Window Only"
 msgstr "Только окно"
 
-#: class-ml-gallery.php:409
+#: class-ml-gallery.php:427
 msgid "Gallery Only"
 msgstr "Только галерея"
 
-#: class-ml-gallery.php:428
-#: class-ml-gallery.php:3949
+#: class-ml-gallery.php:446
+#: class-ml-gallery.php:3992
 msgid "Manual entry"
 msgstr "Ручной ввод"
 
-#: class-ml-gallery.php:429
-#: class-ml-gallery.php:3950
+#: class-ml-gallery.php:447
+#: class-ml-gallery.php:3993
 msgid "Media caption"
 msgstr "Подпись к медиа"
 
-#: class-ml-gallery.php:430
-#: class-ml-gallery.php:3951
+#: class-ml-gallery.php:448
+#: class-ml-gallery.php:3994
 msgid "Media description"
 msgstr "Описание медиа"
 
-#: class-ml-gallery.php:562
+#: class-ml-gallery.php:580
 msgid "Choose poster image"
 msgstr "Выберите изображение постера"
 
-#: class-ml-gallery.php:563
+#: class-ml-gallery.php:581
 msgid "Remove poster image"
 msgstr "Удалить изображение постера"
 
-#: class-ml-gallery.php:568
+#: class-ml-gallery.php:586
 msgid "Poster"
 msgstr "Постер"
 
-#: class-ml-gallery.php:880
+#: class-ml-gallery.php:898
 msgid "Drag-and-drop"
 msgstr "Перетаскивание"
 
-#: class-ml-gallery.php:881
+#: class-ml-gallery.php:899
 msgid "Newest First"
 msgstr "Сначала новые"
 
-#: class-ml-gallery.php:882
+#: class-ml-gallery.php:900
 msgid "Oldest First"
 msgstr "Сначала старые"
 
-#: class-ml-gallery.php:883
+#: class-ml-gallery.php:901
 msgid "A to Z (by filename)"
 msgstr "A до Z (по имени файла)"
 
-#: class-ml-gallery.php:884
+#: class-ml-gallery.php:902
 msgid "Z to A (by filename)"
 msgstr "Z до A (по имени файла)"
 
-#: class-ml-gallery.php:885
-msgid "Random"
-msgstr "Случайный"
-
-#: class-ml-gallery.php:1052
+#: class-ml-gallery.php:1070
 msgid "Noir (B&W)"
 msgstr "Негатив (Ч&Б)"
 
-#: class-ml-gallery.php:1053
+#: class-ml-gallery.php:1071
 msgid "Silver (B&W)"
 msgstr "Серебро (Ч&Б)"
 
-#: class-ml-gallery.php:1054
+#: class-ml-gallery.php:1072
 msgid "Vintage"
 msgstr "Винтаж"
 
-#: class-ml-gallery.php:1055
+#: class-ml-gallery.php:1073
 msgid "Golden Hour"
 msgstr "Золотой час"
 
-#: class-ml-gallery.php:1056
+#: class-ml-gallery.php:1074
 msgid "Toaster"
 msgstr "Тостер"
 
-#: class-ml-gallery.php:1057
+#: class-ml-gallery.php:1075
 msgid "Warm"
 msgstr "Тёплый"
 
-#: class-ml-gallery.php:1058
+#: class-ml-gallery.php:1076
 msgid "Cool"
 msgstr "Холодный"
 
-#: class-ml-gallery.php:1060
+#: class-ml-gallery.php:1078
 msgid "Matte"
 msgstr "Матовый"
 
-#: class-ml-gallery.php:1061
+#: class-ml-gallery.php:1079
 msgid "Pastel"
 msgstr "Пастельный"
 
-#: class-ml-gallery.php:1062
+#: class-ml-gallery.php:1080
 msgid "Vivid"
 msgstr "Яркий"
 
-#: class-ml-gallery.php:1063
+#: class-ml-gallery.php:1081
 msgid "Crisp"
 msgstr "Чёткий"
 
-#: class-ml-gallery.php:1064
+#: class-ml-gallery.php:1082
 msgid "Dramatic"
 msgstr "Драматичный"
 
-#: class-ml-gallery.php:1065
+#: class-ml-gallery.php:1083
 msgid "Negative"
 msgstr "Негативный"
 
-#: class-ml-gallery.php:1171
-#: class-ml-gallery.php:1180
-#: class-ml-gallery.php:1731
+#: class-ml-gallery.php:1189
+#: class-ml-gallery.php:1198
+#: class-ml-gallery.php:1751
 msgid "Galleries"
 msgstr "Галереи"
 
-#: class-ml-gallery.php:1172
-#: class-ml-gallery.php:1321
-#: class-ml-gallery.php:2284
-#: class-ml-slider-lightbox.php:1884
-#: class-ml-slider-lightbox.php:2531
+#: class-ml-gallery.php:1190
+#: class-ml-gallery.php:1339
+#: class-ml-gallery.php:2324
+#: class-ml-slider-lightbox.php:1886
+#: class-ml-slider-lightbox.php:2533
+#: import/class-ml-gallery-import.php:381
 #: blocks/ml-gallery/build/index.js:1
 #: blocks/ml-gallery/src/edit.js:63
 msgid "Gallery"
 msgstr "Галерея"
 
-#: class-ml-gallery.php:1173
-#: class-ml-gallery.php:1174
-#: class-ml-gallery.php:1694
-#: class-ml-gallery.php:4790
+#: class-ml-gallery.php:1191
+#: class-ml-gallery.php:1192
+#: class-ml-gallery.php:1712
+#: class-ml-gallery.php:4856
 msgid "Add New Gallery"
 msgstr "Добавить новую галерею"
 
-#: class-ml-gallery.php:1175
-#: class-ml-gallery.php:1588
-#: class-ml-gallery.php:1589
-#: class-ml-gallery.php:1695
+#: class-ml-gallery.php:1193
+#: class-ml-gallery.php:1606
+#: class-ml-gallery.php:1607
+#: class-ml-gallery.php:1713
 #: blocks/ml-gallery/build/index.js:1
 #: blocks/ml-gallery/src/edit.js:73
 msgid "Edit Gallery"
 msgstr "Редактировать галерею"
 
-#: class-ml-gallery.php:1176
-#: class-ml-gallery.php:1667
-#: class-ml-gallery.php:3431
+#: class-ml-gallery.php:1194
+#: class-ml-gallery.php:1685
+#: class-ml-gallery.php:3474
 msgid "New Gallery"
 msgstr "Новая галерея"
 
-#: class-ml-gallery.php:1177
+#: class-ml-gallery.php:1195
 msgid "Search Galleries"
 msgstr "Поиск галерей"
 
-#: class-ml-gallery.php:1178
+#: class-ml-gallery.php:1196
+#: import/class-ml-gallery-import.php:376
 msgid "No galleries found."
 msgstr "Галерей не найдено."
 
-#: class-ml-gallery.php:1179
+#: class-ml-gallery.php:1197
 msgid "No galleries found in trash."
 msgstr "Галерей не найдено в корзине."
 
-#: class-ml-gallery.php:1328
+#: class-ml-gallery.php:1346
 msgid "All Galleries"
 msgstr "Все галереи"
 
-#: class-ml-gallery.php:1335
+#: class-ml-gallery.php:1353
 msgid "Create Gallery"
 msgstr "Создать галерею"
 
-#: class-ml-gallery.php:1345
+#: class-ml-gallery.php:1363
 #. translators: %s: gallery title
 #, php-format
 msgid "Edit &#8220;%s&#8221;"
 msgstr "Редактировать &#8220;%s&#8221;"
 
-#: class-ml-gallery.php:1376
+#: class-ml-gallery.php:1394
 msgid "Invalid gallery ID."
 msgstr "Неверный идентификатор галереи."
 
-#: class-ml-gallery.php:1463
-#: class-ml-slider-lightbox.php:1876
+#: class-ml-gallery.php:1481
+#: class-ml-slider-lightbox.php:1878
 msgid "View image"
 msgstr "Посмотреть изображение"
 
-#: class-ml-gallery.php:1465
-#: class-ml-gallery.php:2520
-#: class-ml-slider-lightbox.php:1878
+#: class-ml-gallery.php:1483
+#: class-ml-gallery.php:2560
+#: class-ml-slider-lightbox.php:1880
 msgid "Back to start"
 msgstr "Назад к началу"
 
-#: class-ml-gallery.php:1466
-#: class-ml-gallery.php:2522
-#: class-ml-slider-lightbox.php:1879
+#: class-ml-gallery.php:1484
+#: class-ml-gallery.php:2562
+#: class-ml-slider-lightbox.php:1881
 msgid "Jump to slide"
 msgstr "Перейти к слайду"
 
-#: class-ml-gallery.php:1660
-#: class-ml-gallery.php:3181
-#: class-ml-gallery.php:3387
-#: class-ml-gallery.php:5651
+#: class-ml-gallery.php:1678
+#: class-ml-gallery.php:3224
+#: class-ml-gallery.php:3430
+#: class-ml-gallery.php:5717
 msgid "Gallery not found."
 msgstr "Галерея не найдена."
 
-#: class-ml-gallery.php:1664
-#: class-ml-gallery.php:3184
+#: class-ml-gallery.php:1682
+#: class-ml-gallery.php:3227
 msgid ""
 "You cannot edit this gallery because it is in the Trash. Please restore it "
 "and try again."
@@ -593,36 +1012,42 @@ msgstr ""
 "Вы не можете редактировать эту галерею, так как она находится в Корзине. "
 "Пожалуйста, восстановите её и попробуйте снова."
 
-#: class-ml-gallery.php:1697
+#: class-ml-gallery.php:1715
 msgid "Save Gallery"
 msgstr "Сохранить галерею"
 
-#: class-ml-gallery.php:1698
+#: class-ml-gallery.php:1716
 msgid "Update Gallery"
 msgstr "Обновить галерею"
 
-#: class-ml-gallery.php:1715
-#: class-ml-gallery.php:1727
+#: class-ml-gallery.php:1735
+#: class-ml-gallery.php:1747
 msgid "Back to Galleries"
 msgstr "Назад к галереям"
 
-#: class-ml-gallery.php:1738
+#: class-ml-gallery.php:1761
+#, fuzzy
+msgid "Slideshow"
+msgstr "Сдвинуть вниз"
+
+#: class-ml-gallery.php:1767
+#, fuzzy
+msgid "File Download"
+msgstr "Скачать"
+
+#: class-ml-gallery.php:1777
 msgid "Create New Gallery"
 msgstr "Создать новую галерею"
 
-#: class-ml-gallery.php:1742
-msgid "New"
-msgstr "Новый"
-
-#: class-ml-gallery.php:1753
+#: class-ml-gallery.php:1792
 msgid "Duplicate"
 msgstr "Дубликат"
 
-#: class-ml-gallery.php:1776
+#: class-ml-gallery.php:1815
 msgid "Gallery saved."
 msgstr "Галерея сохранена."
 
-#: class-ml-gallery.php:1792
+#: class-ml-gallery.php:1831
 #. translators: %s: slideshow title
 #, php-format
 msgid ""
@@ -632,155 +1057,155 @@ msgstr ""
 "Галерея создана из слайд-шоу \"%s\". Проверьте настройки ниже, а затем "
 "сохраните."
 
-#: class-ml-gallery.php:1796
+#: class-ml-gallery.php:1835
 msgid "Gallery created from your slideshow. Review the settings below, then save."
 msgstr ""
 "Галерея создана из вашего слайд-шоу. Проверьте настройки ниже, а затем "
 "сохраните."
 
-#: class-ml-gallery.php:1810
+#: class-ml-gallery.php:1849
 msgid "Enter gallery title"
 msgstr "Введите заголовок галереи"
 
-#: class-ml-gallery.php:1811
+#: class-ml-gallery.php:1850
 msgid "Gallery title"
 msgstr "Название галереи"
 
-#: class-ml-gallery.php:1814
-#: class-ml-gallery.php:5242
+#: class-ml-gallery.php:1853
+#: class-ml-gallery.php:5308
 msgid "Media"
 msgstr "Медиа"
 
-#: class-ml-gallery.php:1824
+#: class-ml-gallery.php:1863
 msgid "Preview or arrange media"
 msgstr "Предварительный просмотр или организация медиа"
 
-#: class-ml-gallery.php:1827
-#: class-ml-gallery.php:5154
+#: class-ml-gallery.php:1866
+#: class-ml-gallery.php:5220
 msgid "Preview"
 msgstr "Предварительный просмотр"
 
-#: class-ml-gallery.php:1831
+#: class-ml-gallery.php:1870
 msgid "Arrange"
 msgstr "Упорядочить"
 
-#: class-ml-gallery.php:1838
+#: class-ml-gallery.php:1877
 msgid "Desktop width"
 msgstr "Ширина десктопа"
 
-#: class-ml-gallery.php:1842
+#: class-ml-gallery.php:1881
 msgid "Laptop width"
 msgstr "Ширина ноутбука"
 
-#: class-ml-gallery.php:1846
+#: class-ml-gallery.php:1885
 msgid "Tablet width"
 msgstr "Ширина планшета"
 
-#: class-ml-gallery.php:1850
+#: class-ml-gallery.php:1889
 msgid "Mobile width"
 msgstr "Мобильная ширина"
 
-#: class-ml-gallery.php:1854
+#: class-ml-gallery.php:1893
 msgid "Preview at desktop, laptop, tablet or mobile width"
 msgstr ""
 "Предварительный просмотр на настольном компьютере, ноутбуке, планшете или "
 "мобильном устройстве"
 
-#: class-ml-gallery.php:1872
-#: class-ml-gallery.php:3944
+#: class-ml-gallery.php:1911
+#: class-ml-gallery.php:3987
 msgid "Order is randomised for each visitor."
 msgstr "Порядок случайный для каждого посетителя."
 
-#: class-ml-gallery.php:1876
-#: class-ml-gallery.php:3943
+#: class-ml-gallery.php:1915
+#: class-ml-gallery.php:3986
 #. translators: %s: the selected image order, e.g. "A to Z (by filename)".
 #, php-format
 msgid "Sorted %s — switch to Drag-and-drop to reorder."
 msgstr "Отсортировано %s — переключитесь на Перетаскивание для изменения порядка."
 
-#: class-ml-gallery.php:1884
+#: class-ml-gallery.php:1923
 msgid "No images or videos added yet"
 msgstr "Пока нет добавленных изображений или видео"
 
-#: class-ml-gallery.php:1926
-#: class-ml-gallery.php:3929
+#: class-ml-gallery.php:1965
+#: class-ml-gallery.php:3972
 msgid "Remove media item"
 msgstr "Удалить элемент медиа"
 
-#: class-ml-gallery.php:1931
-#: class-ml-gallery.php:3940
+#: class-ml-gallery.php:1970
+#: class-ml-gallery.php:3983
 msgid "Edit caption"
 msgstr "Редактировать подпись"
 
-#: class-ml-gallery.php:1931
-#: class-ml-gallery.php:1933
-#: class-ml-gallery.php:3941
+#: class-ml-gallery.php:1970
+#: class-ml-gallery.php:1972
+#: class-ml-gallery.php:3984
 msgid "Add caption"
 msgstr "Добавить подпись"
 
-#: class-ml-gallery.php:1965
+#: class-ml-gallery.php:2004
 #: blocks/ml-gallery/build/index.js:1
 #: blocks/ml-gallery/src/preview.js:51
 msgid "Gallery preview"
 msgstr "Предварительный просмотр галереи"
 
-#: class-ml-gallery.php:1971
+#: class-ml-gallery.php:2010
 msgid "Add Images or Videos"
 msgstr "Добавить изображения или видео"
 
-#: class-ml-gallery.php:1975
+#: class-ml-gallery.php:2014
 msgid "More ways to add images or videos"
 msgstr "Больше способов добавить изображения или видео"
 
-#: class-ml-gallery.php:1981
+#: class-ml-gallery.php:2020
 msgid "Upload"
 msgstr "Загрузить"
 
-#: class-ml-gallery.php:1986
+#: class-ml-gallery.php:2025
 msgid "Media Library"
 msgstr "Медиа-библиотека"
 
-#: class-ml-gallery.php:1991
+#: class-ml-gallery.php:2030
 msgid "Server Folder"
 msgstr "Папка сервера"
 
-#: class-ml-gallery.php:1996, fuzzy
+#: class-ml-gallery.php:2035, fuzzy
 msgid "ZIP"
 msgstr "ZIP"
 
-#: class-ml-gallery.php:2001
+#: class-ml-gallery.php:2040
 msgid "Livid.com Video"
 msgstr "Видео Livid.com"
 
-#: class-ml-gallery.php:2005
+#: class-ml-gallery.php:2044
 msgid "YouTube Video"
 msgstr "Видео YouTube"
 
-#: class-ml-gallery.php:2006
+#: class-ml-gallery.php:2045
 msgid "Vimeo Video"
 msgstr "Видео Vimeo"
 
-#: class-ml-gallery.php:2007
+#: class-ml-gallery.php:2047
 msgid "WooCommerce Products"
 msgstr "Товары WooCommerce"
 
-#: class-ml-gallery.php:2022
+#: class-ml-gallery.php:2062
 msgid "Where to add new media"
 msgstr "Где добавить новые медиа"
 
-#: class-ml-gallery.php:2023
+#: class-ml-gallery.php:2063
 msgid "Add new media at:"
 msgstr "Добавьте новые медиа в:"
 
-#: class-ml-gallery.php:2027
+#: class-ml-gallery.php:2067
 msgid "Start"
 msgstr "Начало"
 
-#: class-ml-gallery.php:2032
+#: class-ml-gallery.php:2072
 msgid "End"
 msgstr "Конец"
 
-#: class-ml-gallery.php:2039
+#: class-ml-gallery.php:2079
 msgid ""
 "The order media appear in on your site. Random reshuffles for each visitor, "
 "which page caching can defeat."
@@ -789,136 +1214,136 @@ msgstr ""
 "перестановки для каждого посетителя, которые может нарушить кэширование "
 "страниц."
 
-#: class-ml-gallery.php:2039
+#: class-ml-gallery.php:2079
 msgid "Media Order:"
 msgstr "Порядок медиа:"
 
-#: class-ml-gallery.php:2053
+#: class-ml-gallery.php:2093
 msgid "Layout"
 msgstr "Макет"
 
-#: class-ml-gallery.php:2056
+#: class-ml-gallery.php:2096
 msgid "Gallery layout"
 msgstr "Макет галереи"
 
-#: class-ml-gallery.php:2058
+#: class-ml-gallery.php:2098
 msgid "Evenly sized media arranged in a fixed grid"
 msgstr "Медиа одинакового размера, расположенные в фиксированной сетке"
 
-#: class-ml-gallery.php:2068
-#: class-ml-gallery.php:5157
+#: class-ml-gallery.php:2108
+#: class-ml-gallery.php:5223
 msgid "Grid"
 msgstr "Сетка"
 
-#: class-ml-gallery.php:2072
+#: class-ml-gallery.php:2112
 msgid "Media at their natural heights, fitting together like a brick wall"
 msgstr ""
 "Медиа на их естественной высоте, вписывающиеся друг в друга, как кирпичная "
 "стена"
 
-#: class-ml-gallery.php:2082
-#: class-ml-gallery.php:5156
+#: class-ml-gallery.php:2122
+#: class-ml-gallery.php:5222
 msgid "Masonry"
 msgstr "Мasonry"
 
-#: class-ml-gallery.php:2086
+#: class-ml-gallery.php:2126
 msgid "Media scaled to fill each row edge-to-edge with a consistent height"
 msgstr ""
 "Медиа, масштабированные для заполнения каждого ряда от края до края с "
 "постоянной высотой"
 
-#: class-ml-gallery.php:2098
-#: class-ml-gallery.php:5158
+#: class-ml-gallery.php:2138
+#: class-ml-gallery.php:5224
 msgid "Justified"
 msgstr "Выравненный"
 
-#: class-ml-gallery.php:2102
+#: class-ml-gallery.php:2142
 msgid "Media displayed one at a time in a scrollable slideshow"
 msgstr "Медиа отображаются по одному за раз в прокручиваемом слайд-шоу"
 
-#: class-ml-gallery.php:2111
+#: class-ml-gallery.php:2151
 msgid "Carousel"
 msgstr "Карусель"
 
-#: class-ml-gallery.php:2115
+#: class-ml-gallery.php:2155
 msgid "Large main image or video with a scrollable thumbnail strip below"
 msgstr ""
 "Большое основное изображение или видео с прокручиваемой полосой миниатюр "
 "внизу"
 
-#: class-ml-gallery.php:2125
+#: class-ml-gallery.php:2165
 msgid "Showcase"
 msgstr "Витрина"
 
-#: class-ml-gallery.php:2145
+#: class-ml-gallery.php:2185
 msgid "Compare two images by dragging a divider"
 msgstr "Сравните два изображения, перетаскивая разделитель"
 
-#: class-ml-gallery.php:2151
+#: class-ml-gallery.php:2191
 msgid "Before & After"
 msgstr "До & После"
 
-#: class-ml-gallery.php:2153
+#: class-ml-gallery.php:2193
 msgid "The Before & After layout requires MetaSlider Gallery Pro"
 msgstr "Макет До & После требует MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2182
+#: class-ml-gallery.php:2222
 msgid "Desktop"
 msgstr "Настольный"
 
-#: class-ml-gallery.php:2183
+#: class-ml-gallery.php:2223
 msgid "Number of columns on desktop screens (1440px and wider)"
 msgstr "Количество колонок на настольных экранах (шириной 1440px и более)"
 
-#: class-ml-gallery.php:2189
+#: class-ml-gallery.php:2229
 msgid "Laptop"
 msgstr "Ноутбук"
 
-#: class-ml-gallery.php:2190
+#: class-ml-gallery.php:2230
 msgid "Number of columns on laptops (1024px to 1439px)"
 msgstr "Количество колонок на ноутбуках (от 1024px до 1439px)"
 
-#: class-ml-gallery.php:2196
+#: class-ml-gallery.php:2236
 msgid "Tablet"
 msgstr "Планшет"
 
-#: class-ml-gallery.php:2197
+#: class-ml-gallery.php:2237
 msgid "Number of columns on tablets (768px to 1023px)"
 msgstr "Количество колонок на планшетах (от 768px до 1023px)"
 
-#: class-ml-gallery.php:2203
+#: class-ml-gallery.php:2243
 msgid "Mobile"
 msgstr "Мобильный"
 
-#: class-ml-gallery.php:2204
+#: class-ml-gallery.php:2244
 msgid "Number of columns on phones (up to 767px)"
 msgstr "Количество колонок на телефонах (до 767px)"
 
-#: class-ml-gallery.php:2211
+#: class-ml-gallery.php:2251
 msgid "Number of columns to show at each screen size"
 msgstr "Количество колонок, которые следует показывать на каждом размере экрана"
 
-#: class-ml-gallery.php:2211
+#: class-ml-gallery.php:2251
 msgid "Columns"
 msgstr "Столбцы"
 
-#: class-ml-gallery.php:2230
+#: class-ml-gallery.php:2270
 msgid "Height of the gallery media, in pixels"
 msgstr "Высота медиа галереи, в пикселях"
 
-#: class-ml-gallery.php:2231
+#: class-ml-gallery.php:2271
 msgid "Height"
 msgstr "Высота"
 
-#: class-ml-gallery.php:2243
+#: class-ml-gallery.php:2283
 msgid "Space between media"
 msgstr "Пробел между медиа"
 
-#: class-ml-gallery.php:2244
+#: class-ml-gallery.php:2284
 msgid "Gap"
 msgstr "Промежуток"
 
-#: class-ml-gallery.php:2260
+#: class-ml-gallery.php:2300
 msgid ""
 "Show only the first batch of media, with a button that reveals more. "
 "Applies to Grid, Masonry, and Justified layouts."
@@ -926,12 +1351,12 @@ msgstr ""
 "Показать только первую партию медиа с кнопкой, которая открывает больше. "
 "Применяется к сеточным, мозаичным и выровненным макетам."
 
-#: class-ml-gallery.php:2260
-#: class-ml-gallery.php:4541
+#: class-ml-gallery.php:2300
+#: class-ml-gallery.php:4597
 msgid "Load More"
 msgstr "Загрузить еще"
 
-#: class-ml-gallery.php:2273
+#: class-ml-gallery.php:2313
 msgid ""
 "How many media items to show at first, and how many each press of the "
 "button adds"
@@ -939,71 +1364,71 @@ msgstr ""
 "Сколько элементов медиа показывать сначала и сколько добавляет каждое "
 "нажатие кнопки"
 
-#: class-ml-gallery.php:2273
+#: class-ml-gallery.php:2313
 msgid "Media per batch"
 msgstr "Медиа на партию"
 
-#: class-ml-gallery.php:2288
+#: class-ml-gallery.php:2328
 msgid "Zoom controls require MetaSlider Gallery Pro"
 msgstr "Управление зумом требует MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2289
+#: class-ml-gallery.php:2329
 msgid "Fullscreen mode requires MetaSlider Gallery Pro"
 msgstr "Режим полного экрана требует MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2290
+#: class-ml-gallery.php:2330
 msgid "Image rotation requires MetaSlider Gallery Pro"
 msgstr "Поворот изображения требует MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2291
+#: class-ml-gallery.php:2331
 msgid "Autoplay requires MetaSlider Gallery Pro"
 msgstr "Автовоспроизведение требует MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2292
+#: class-ml-gallery.php:2332
 msgid "Social sharing requires MetaSlider Gallery Pro"
 msgstr "Социальный обмен требует MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2293
+#: class-ml-gallery.php:2333
 msgid "Pager requires MetaSlider Gallery Pro"
 msgstr "Пейджер требует MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2294
+#: class-ml-gallery.php:2334
 msgid "Unique Image URLs require MetaSlider Gallery Pro"
 msgstr "Уникальные URL изображений требуют MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2295
+#: class-ml-gallery.php:2335
 msgid "Image protection requires MetaSlider Gallery Pro"
 msgstr "Защита изображений требует MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2296
+#: class-ml-gallery.php:2336
 msgid "Watermarking requires MetaSlider Gallery Pro"
 msgstr "Водяные знаки требуют MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2297
+#: class-ml-gallery.php:2337
 msgid "Photo metadata requires MetaSlider Gallery Pro"
 msgstr "Метаданные фотографии требуют MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2298
+#: class-ml-gallery.php:2338
 msgid "Likes require MetaSlider Gallery Pro"
 msgstr "Лайки требуют MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2302
+#: class-ml-gallery.php:2342
 msgid "Show left and right navigation arrows"
 msgstr "Показать стрелки навигации влево и вправо"
 
-#: class-ml-gallery.php:2303
+#: class-ml-gallery.php:2343
 msgid "Display the current media item number and total count"
 msgstr "Отображать текущий номер элемента медиа и общее количество"
 
-#: class-ml-gallery.php:2304
+#: class-ml-gallery.php:2344
 msgid "Show a strip of thumbnails at the bottom of the gallery"
 msgstr "Показать полосу миниатюр внизу галереи"
 
-#: class-ml-gallery.php:2305
+#: class-ml-gallery.php:2345
 msgid "Show dot navigation area below each media item."
 msgstr "Показать область навигации с точками под каждым элементом медиа."
 
-#: class-ml-gallery.php:2306
+#: class-ml-gallery.php:2346
 msgid ""
 "Show a button that returns to the first media item. Handy for large "
 "galleries."
@@ -1011,7 +1436,7 @@ msgstr ""
 "Показать кнопку, которая возвращает к первому элементу медиа. Удобно для "
 "больших галерей."
 
-#: class-ml-gallery.php:2307
+#: class-ml-gallery.php:2347
 msgid ""
 "Let visitors click the slide counter and type a number to jump straight to "
 "that media item."
@@ -1019,11 +1444,11 @@ msgstr ""
 "Позвольте посетителям нажимать на счетчик слайдов и вводить номер, чтобы "
 "перейти прямо к этому элементу медиа."
 
-#: class-ml-gallery.php:2308
+#: class-ml-gallery.php:2348
 msgid "Show each media item's number on its thumbnail."
 msgstr "Показать номер каждого элемента медиа на его миниатюре."
 
-#: class-ml-gallery.php:2309
+#: class-ml-gallery.php:2349
 msgid ""
 "Pinch or scroll to zoom in and out of gallery images. The Zoom control will "
 "appear only if the original size is larger than the gallery size."
@@ -1032,11 +1457,11 @@ msgstr ""
 "галерее. Элемент управления увеличением появится только если оригинальный "
 "размер больше размера галереи."
 
-#: class-ml-gallery.php:2310
+#: class-ml-gallery.php:2350
 msgid "Expand the gallery window to fill the whole screen."
 msgstr "Разверните окно галереи, чтобы заполнить весь экран."
 
-#: class-ml-gallery.php:2311
+#: class-ml-gallery.php:2351
 msgid ""
 "Users can rotate images left or right, plus flip them vertically or "
 "horizontally."
@@ -1044,15 +1469,15 @@ msgstr ""
 "Пользователи могут поворачивать изображения влево или вправо, а также "
 "переворачивать их вертикально или horizontally."
 
-#: class-ml-gallery.php:2312
+#: class-ml-gallery.php:2352
 msgid "Automatically advance through the media without the user clicking."
 msgstr "Автоматически переходить к медиа без нажатия пользователем."
 
-#: class-ml-gallery.php:2313
+#: class-ml-gallery.php:2353
 msgid "Enable users to share images on Facebook, X, or Pinterest."
 msgstr "Позволить пользователям делиться изображениями в Facebook, X или Pinterest."
 
-#: class-ml-gallery.php:2314
+#: class-ml-gallery.php:2354
 msgid ""
 "Create a unique URL for each media item to enable direct linking inside a "
 "gallery."
@@ -1060,9 +1485,9 @@ msgstr ""
 "Создайте уникальный URL для каждого элемента медиа, чтобы включить прямую "
 "ссылку внутри галереи."
 
-#: class-ml-gallery.php:2315
-#: class-ml-slider-lightbox.php:4749
-#: class-ml-slider-lightbox.php:4946
+#: class-ml-gallery.php:2355
+#: class-ml-slider-lightbox.php:4751
+#: class-ml-slider-lightbox.php:4948
 msgid ""
 "Discourage casual saving by blocking right-click, drag, and long-press on "
 "gallery images."
@@ -1070,7 +1495,7 @@ msgstr ""
 "Предотвратите случайное сохранение, заблокировав правый клик, "
 "перетаскивание и длительное нажатие на изображения галереи."
 
-#: class-ml-gallery.php:2316
+#: class-ml-gallery.php:2356
 msgid ""
 "Overlay your logo on gallery window images. This discourages casual "
 "copying; it does not prevent it."
@@ -1078,7 +1503,7 @@ msgstr ""
 "Накладывайте ваш логотип на изображения в окне галереи. Это discourages "
 "casual copying; это не предотвращает его."
 
-#: class-ml-gallery.php:2317
+#: class-ml-gallery.php:2357
 msgid ""
 "Show the camera settings a photo was taken with — camera, lens, aperture, "
 "shutter speed and ISO — beneath its caption."
@@ -1086,7 +1511,7 @@ msgstr ""
 "Показать настройки камеры, с которой было сделано фото — камера, объектив, "
 "диафрагма, выдержка и ISO — под его подписью."
 
-#: class-ml-gallery.php:2318
+#: class-ml-gallery.php:2358
 msgid ""
 "Let visitors heart images. The count is shared across every gallery using "
 "the image."
@@ -1094,31 +1519,31 @@ msgstr ""
 "Позвольте посетителям ставить сердечки на изображения. Счетчик общий для "
 "каждой галереи, использующей это изображение."
 
-#: class-ml-gallery.php:2319
+#: class-ml-gallery.php:2359
 msgid "Navigate media using left and right arrow keys"
 msgstr "Навигировать по медиа с помощью клавиш стрелок влево и вправо"
 
-#: class-ml-gallery.php:2320
+#: class-ml-gallery.php:2360
 msgid "Scroll through media using the mouse wheel"
 msgstr "Прокручивать медиа с помощью колеса мыши"
 
-#: class-ml-gallery.php:2321
+#: class-ml-gallery.php:2361
 msgid "Swipe up or down to close the gallery on touch devices"
 msgstr "Смахните вверх или вниз, чтобы закрыть галерею на сенсорных устройствах"
 
-#: class-ml-gallery.php:2322
+#: class-ml-gallery.php:2362
 msgid "Cycle back to the first media item after reaching the last"
 msgstr "Цикл обратно к первому элементу медиа после достижения последнего"
 
-#: class-ml-gallery.php:2323
+#: class-ml-gallery.php:2363
 msgid "Show a download button for each image"
 msgstr "Показать кнопку загрузки для каждого изображения"
 
-#: class-ml-gallery.php:2324
+#: class-ml-gallery.php:2364
 msgid "Show a button that expands the carousel to fill the browser window."
 msgstr "Показать кнопку, которая расширяет карусель, чтобы заполнить окно браузера."
 
-#: class-ml-gallery.php:2325
+#: class-ml-gallery.php:2365
 msgid ""
 "Open media in a window overlay when clicked. Turn it off on Carousel or "
 "Showcase to keep the gallery on the page without the overlay."
@@ -1126,15 +1551,15 @@ msgstr ""
 "Открыть медиа в оверлее окна при нажатии. Отключите это в Карусели или "
 "Витрине, чтобы удерживать галерею на странице без оверлея."
 
-#: class-ml-gallery.php:2326
+#: class-ml-gallery.php:2366
 msgid "Show a button over the gallery that opens the gallery window when clicked."
 msgstr "Показать кнопку над галереей, которая открывает окно галереи при нажатии."
 
-#: class-ml-gallery.php:2327
+#: class-ml-gallery.php:2367
 msgid "Show an icon on the button instead of text."
 msgstr "Показать иконку на кнопке вместо текста."
 
-#: class-ml-gallery.php:2328
+#: class-ml-gallery.php:2368
 msgid ""
 "Hide the caption until the media item is hovered. Captions always show on "
 "devices without hover support."
@@ -1142,77 +1567,77 @@ msgstr ""
 "Скрыть подпись, пока медиа-элемент не будет наведён. Подписи всегда "
 "отображаются на устройствах без поддержки наведения."
 
-#: class-ml-gallery.php:2329
+#: class-ml-gallery.php:2369
 msgid "Start playing as soon as the gallery opens on a video."
 msgstr "Начать воспроизведение сразу после открытия галереи на видео."
 
-#: class-ml-gallery.php:2330
+#: class-ml-gallery.php:2370
 msgid "Start playing each video as the visitor reaches it, not just the first one."
 msgstr ""
 "Начать воспроизведение каждого видео по мере того, как посетитель доходит "
 "до него, а не только первого."
 
-#: class-ml-gallery.php:2331
+#: class-ml-gallery.php:2371
 msgid "Move to the next item and keep playing when a video finishes."
 msgstr ""
 "Перейти к следующему элементу и продолжить воспроизведение, когда видео "
 "заканчивается."
 
-#: class-ml-gallery.php:2332
+#: class-ml-gallery.php:2372
 msgid "Restart each video automatically when it reaches the end."
 msgstr "Автоматически перезапускать каждое видео, когда оно достигает конца."
 
-#: class-ml-gallery.php:2333
+#: class-ml-gallery.php:2373
 msgid "Play videos without sound."
 msgstr "Воспроизводить видео без звука."
 
-#: class-ml-gallery.php:2378
+#: class-ml-gallery.php:2418
 msgid "Full (original)"
 msgstr "Полный (оригинал)"
 
-#: class-ml-gallery.php:2379
+#: class-ml-gallery.php:2419
 msgid "Custom…"
 msgstr "Пользовательский…"
 
-#: class-ml-gallery.php:2394
+#: class-ml-gallery.php:2434
 msgid "Width and height in pixels, between 50 and 4000"
 msgstr "Ширина и высота в пикселях, от 50 до 4000"
 
-#: class-ml-gallery.php:2394
+#: class-ml-gallery.php:2434
 msgid "Custom Size"
 msgstr "Пользовательский размер"
 
-#: class-ml-gallery.php:2400
+#: class-ml-gallery.php:2440
 msgid "W"
 msgstr "Ш"
 
-#: class-ml-gallery.php:2401
+#: class-ml-gallery.php:2441
 msgid "Custom width"
 msgstr "Пользовательская ширина"
 
-#: class-ml-gallery.php:2407
+#: class-ml-gallery.php:2447
 msgid "H"
 msgstr "В"
 
-#: class-ml-gallery.php:2408
+#: class-ml-gallery.php:2448
 msgid "Custom height"
 msgstr "Пользовательская высота"
 
-#: class-ml-gallery.php:2412
+#: class-ml-gallery.php:2452
 msgid "Crop to fill the exact size instead of scaling to fit within it"
 msgstr ""
 "Обрезать, чтобы заполнить точный размер вместо масштабирования для "
 "соответствия"
 
-#: class-ml-gallery.php:2412
+#: class-ml-gallery.php:2452
 msgid "Crop to exact size"
 msgstr "Обрезать до точного размера"
 
-#: class-ml-gallery.php:2427
+#: class-ml-gallery.php:2467
 msgid "Show in Gallery Window"
 msgstr "Показать в окне галереи"
 
-#: class-ml-gallery.php:2440
+#: class-ml-gallery.php:2480
 msgid ""
 "Choose how visitors open the gallery window: click the image, click an "
 "icon, or click a button."
@@ -1220,68 +1645,64 @@ msgstr ""
 "Выберите, как посетители открывают окно галереи: щелчком по изображению, "
 "щелчком по значку или щелчком по кнопке."
 
-#: class-ml-gallery.php:2440
+#: class-ml-gallery.php:2480
 msgid "Open with"
 msgstr "Открыть с помощью"
 
-#: class-ml-gallery.php:2453
+#: class-ml-gallery.php:2493
 msgid "Text shown on the button that opens the gallery window"
 msgstr "Текст, отображаемый на кнопке, которая открывает окно галереи"
 
-#: class-ml-gallery.php:2453
-#: class-ml-slider-lightbox.php:3027
-msgid "Button Text"
-msgstr "Текст кнопки"
-
-#: class-ml-gallery.php:2458
-#: class-ml-gallery.php:4522
-#: class-ml-slider-lightbox.php:1871
-#: class-ml-slider-lightbox.php:3653
-#: class-ml-slider-lightbox.php:7004
-#: class-ml-slider-lightbox.php:7027
+#: class-ml-gallery.php:2498
+#: class-ml-gallery.php:4578
+#: class-ml-slider-lightbox.php:1872
+#: class-ml-slider-lightbox.php:3655
+#: class-ml-slider-lightbox.php:7096
+#: class-ml-slider-lightbox.php:7119
 msgid "Open in Gallery"
 msgstr "Открыть в галерее"
 
-#: class-ml-gallery.php:2463
+#: class-ml-gallery.php:2503
 msgid "Where the button or icon sits over the gallery"
 msgstr "Где расположена кнопка или значок над галереей"
 
-#: class-ml-gallery.php:2463
-#: class-ml-slider-lightbox.php:3036
+#: class-ml-gallery.php:2503
+#: class-ml-slider-lightbox.php:3038
 msgid "Button Position"
 msgstr "Положение кнопки"
 
-#: class-ml-gallery.php:2465
+#: class-ml-gallery.php:2505
 msgid "Top Right"
 msgstr "В правом верхнем углу"
 
-#: class-ml-gallery.php:2466
-#: class-ml-slider-lightbox.php:3670
-#: class-ml-slider-lightbox.php:3696
+#: class-ml-gallery.php:2506
+#: class-ml-slider-lightbox.php:3672
+#: class-ml-slider-lightbox.php:3698
 msgid "Top Left"
 msgstr "В верхнем левом углу"
 
-#: class-ml-gallery.php:2467
-#: class-ml-slider-lightbox.php:3671
-#: class-ml-slider-lightbox.php:3697
+#: class-ml-gallery.php:2507
+#: class-ml-slider-lightbox.php:3673
+#: class-ml-slider-lightbox.php:3699
 msgid "Bottom Right"
 msgstr "Внизу справа"
 
-#: class-ml-gallery.php:2468
-#: class-ml-slider-lightbox.php:3672
-#: class-ml-slider-lightbox.php:3698
+#: class-ml-gallery.php:2508
+#: class-ml-slider-lightbox.php:3674
+#: class-ml-slider-lightbox.php:3700
 msgid "Bottom Left"
 msgstr "Внизу слева"
 
-#: class-ml-gallery.php:2475
+#: class-ml-gallery.php:2515
+#: import/class-ml-gallery-import.php:382
 msgid "Images"
 msgstr "Изображения"
 
-#: class-ml-gallery.php:2482
+#: class-ml-gallery.php:2522
 msgid "Gallery Image Size"
 msgstr "Размер изображения в галерее"
 
-#: class-ml-gallery.php:2483
+#: class-ml-gallery.php:2523
 msgid ""
 "The size of the images shown in the gallery on the page. Carousel and "
 "Showcase use the Window Image Size for their main image."
@@ -1289,11 +1710,11 @@ msgstr ""
 "Размер изображений, показанных в галерее на странице. Карусель и Витрина "
 "используют размер изображения окна для своего основного изображения."
 
-#: class-ml-gallery.php:2492
+#: class-ml-gallery.php:2532
 msgid "Window Image Size"
 msgstr "Размер изображения окна"
 
-#: class-ml-gallery.php:2493
+#: class-ml-gallery.php:2533
 msgid ""
 "The size of the image shown when a visitor clicks to view it in full, and "
 "of the main image in the Carousel and Showcase layouts"
@@ -1301,96 +1722,96 @@ msgstr ""
 "Размер изображения, показанного, когда посетитель щелкает для просмотра его "
 "в полном размере, и основного изображения в макетах Карусели и Витрины"
 
-#: class-ml-gallery.php:2502
+#: class-ml-gallery.php:2542
 msgid "Protect images"
 msgstr "Защитить изображения"
 
-#: class-ml-gallery.php:2503
+#: class-ml-gallery.php:2543
 msgid "Watermark"
 msgstr "Водяной знак"
 
-#: class-ml-gallery.php:2508
+#: class-ml-gallery.php:2548
 msgid "Display"
 msgstr "Отображение"
 
-#: class-ml-gallery.php:2510
+#: class-ml-gallery.php:2550
 msgid "Animation effect when moving between media items"
 msgstr "Эффект анимации при переходе между медиа-элементами"
 
-#: class-ml-gallery.php:2510
-#: class-ml-gallery.php:2646
+#: class-ml-gallery.php:2550
+#: class-ml-gallery.php:2686
 msgid "Transition"
 msgstr "Переход"
 
-#: class-ml-gallery.php:2519
-#: class-ml-slider-lightbox.php:2987
+#: class-ml-gallery.php:2559
+#: class-ml-slider-lightbox.php:2989
 msgid "Arrows"
 msgstr "Стрелки"
 
-#: class-ml-gallery.php:2521
+#: class-ml-gallery.php:2561
 msgid "Slide Counter"
 msgstr "Счетчик слайдов"
 
-#: class-ml-gallery.php:2523
+#: class-ml-gallery.php:2563
 msgid "Thumbnails"
 msgstr "Миниатюры"
 
-#: class-ml-gallery.php:2524
+#: class-ml-gallery.php:2564
 msgid "Number thumbnails"
 msgstr "Номера миниатюр"
 
-#: class-ml-gallery.php:2526
+#: class-ml-gallery.php:2566
 msgid "Pager"
 msgstr "Пейджер"
 
-#: class-ml-gallery.php:2531
-#: class-ml-slider-lightbox.php:2674
+#: class-ml-gallery.php:2571
+#: class-ml-slider-lightbox.php:2676
 msgid "Navigation"
 msgstr "Навигация"
 
-#: class-ml-gallery.php:2532
+#: class-ml-gallery.php:2572
 msgid "Loop"
 msgstr "Цикл"
 
-#: class-ml-gallery.php:2533
+#: class-ml-gallery.php:2573
 msgid "Keyboard"
 msgstr "Клавиатура"
 
-#: class-ml-gallery.php:2534
+#: class-ml-gallery.php:2574
 msgid "Mouse wheel"
 msgstr "Колесо мыши"
 
-#: class-ml-gallery.php:2535
+#: class-ml-gallery.php:2575
 msgid "Swipe to close"
 msgstr "Смахните, чтобы закрыть"
 
-#: class-ml-gallery.php:2539
-#: class-ml-gallery.php:4393
-#: class-ml-slider-lightbox.php:1889
+#: class-ml-gallery.php:2579
+#: class-ml-gallery.php:4436
+#: class-ml-slider-lightbox.php:1891
 msgid "Video"
 msgstr "Видео"
 
-#: class-ml-gallery.php:2540
+#: class-ml-gallery.php:2580
 msgid "Play video on open"
 msgstr "Воспроизвести видео при открытии"
 
-#: class-ml-gallery.php:2541
+#: class-ml-gallery.php:2581
 msgid "Play every video"
 msgstr "Воспроизвести каждое видео"
 
-#: class-ml-gallery.php:2542
+#: class-ml-gallery.php:2582
 msgid "Play next when video ends"
 msgstr "Воспроизвести следующее, когда видео заканчивается"
 
-#: class-ml-gallery.php:2543
+#: class-ml-gallery.php:2583
 msgid "Loop video"
 msgstr "Зациклить видео"
 
-#: class-ml-gallery.php:2544
+#: class-ml-gallery.php:2584
 msgid "Mute video"
 msgstr "Отключить звук видео"
 
-#: class-ml-gallery.php:2546
+#: class-ml-gallery.php:2586
 msgid ""
 "Browsers only allow videos to start on their own when they are muted, so "
 "autoplaying videos play without sound."
@@ -1399,12 +1820,12 @@ msgstr ""
 "отключенном звуке, поэтому автозапускающиеся видео воспроизводятся без "
 "звука."
 
-#: class-ml-gallery.php:2555
-#: class-ml-gallery.php:2557
+#: class-ml-gallery.php:2595
+#: class-ml-gallery.php:2597
 msgid "Captions"
 msgstr "Подписи"
 
-#: class-ml-gallery.php:2557
+#: class-ml-gallery.php:2597
 msgid ""
 "Where captions appear: on gallery thumbnails, in the gallery window, or "
 "both."
@@ -1412,7 +1833,7 @@ msgstr ""
 "Где появляются подписи: на миниатюрах галереи, в окне галереи или в обоих "
 "местах."
 
-#: class-ml-gallery.php:2571
+#: class-ml-gallery.php:2611
 msgid ""
 "Where each caption's text comes from: your typed caption, or its Media "
 "Library caption or description. Empty media fields fall back to your typed "
@@ -1422,11 +1843,11 @@ msgstr ""
 "описание из Медиа-библиотеки. Пустые медиа-поля возвращаются к вашей "
 "введённой подписи."
 
-#: class-ml-gallery.php:2571
+#: class-ml-gallery.php:2611
 msgid "Caption Content"
 msgstr "Содержимое заголовка"
 
-#: class-ml-gallery.php:2580
+#: class-ml-gallery.php:2620
 msgid ""
 "Where the caption sits on the media item. Applies to gallery captions only "
 "— not the gallery window."
@@ -1434,11 +1855,11 @@ msgstr ""
 "Где располагается подпись на медиа-элементе. Применимо только к подписям "
 "галереи — не к окну галереи."
 
-#: class-ml-gallery.php:2580
+#: class-ml-gallery.php:2620
 msgid "Position"
 msgstr "Положение"
 
-#: class-ml-gallery.php:2589
+#: class-ml-gallery.php:2629
 msgid ""
 "How caption text lines up within the media item. Applies to gallery "
 "captions only — not the gallery window."
@@ -1446,11 +1867,11 @@ msgstr ""
 "Как выравнивается текст подписи внутри медиа-элемента. Применимо только к "
 "подписям галереи — не к окну галереи."
 
-#: class-ml-gallery.php:2589
+#: class-ml-gallery.php:2629
 msgid "Align"
 msgstr "Выравнивание"
 
-#: class-ml-gallery.php:2598
+#: class-ml-gallery.php:2638
 msgid ""
 "Caption text size. Applies to both gallery thumbnails and the gallery "
 "window."
@@ -1458,11 +1879,11 @@ msgstr ""
 "Размер текста подписи. Применяется как к миниатюрам галереи, так и к окну "
 "галереи."
 
-#: class-ml-gallery.php:2599
+#: class-ml-gallery.php:2639
 msgid "Text Size"
 msgstr "Размер текста"
 
-#: class-ml-gallery.php:2611
+#: class-ml-gallery.php:2651
 msgid ""
 "Caption text color. Applies to both gallery thumbnails and the gallery "
 "window."
@@ -1470,11 +1891,11 @@ msgstr ""
 "Цвет текста подписи. Применяется как к миниатюрам галереи, так и к окну "
 "галереи."
 
-#: class-ml-gallery.php:2611
+#: class-ml-gallery.php:2651
 msgid "Text Color"
 msgstr "Цвет текста"
 
-#: class-ml-gallery.php:2621
+#: class-ml-gallery.php:2661
 msgid ""
 "Caption background. Applies to both gallery thumbnails and the gallery "
 "window; on thumbnails it fades to transparent for readability."
@@ -1482,13 +1903,13 @@ msgstr ""
 "Фон подписи. Применяется как к миниатюрам галереи, так и к окну галереи; на "
 "миниатюрах он постепенно становится прозрачным для удобства чтения."
 
-#: class-ml-gallery.php:2621
-#: class-ml-gallery.php:2688
-#: class-ml-slider-lightbox.php:2952
+#: class-ml-gallery.php:2661
+#: class-ml-gallery.php:2728
+#: class-ml-slider-lightbox.php:2954
 msgid "Background Color"
 msgstr "Цвет фона"
 
-#: class-ml-gallery.php:2631
+#: class-ml-gallery.php:2671
 msgid ""
 "How solid the caption background is. Lower values let more of the media "
 "show through; 0 leaves the text on the bare media."
@@ -1496,17 +1917,17 @@ msgstr ""
 "Насколько плотный фон подписи. Более низкие значения позволяют больше "
 "медиа-продукта просвечивать; 0 оставляет текст на голом медиа."
 
-#: class-ml-gallery.php:2632
-#: class-ml-gallery.php:2699
-#: class-ml-slider-lightbox.php:2961
+#: class-ml-gallery.php:2672
+#: class-ml-gallery.php:2739
+#: class-ml-slider-lightbox.php:2963
 msgid "Background Opacity"
 msgstr "Непрозрачность фона"
 
-#: class-ml-gallery.php:2643
+#: class-ml-gallery.php:2683
 msgid "Reveal on Hover"
 msgstr "Показать при наведении"
 
-#: class-ml-gallery.php:2646
+#: class-ml-gallery.php:2686
 msgid ""
 "How the caption animates in. Applies to the gallery window only — not to "
 "gallery thumbnail captions."
@@ -1514,544 +1935,525 @@ msgstr ""
 "Как анимируется подпись. Применяется только к окну галереи — не к подписям "
 "миниатюр галереи."
 
-#: class-ml-gallery.php:2655
+#: class-ml-gallery.php:2695
 msgid "Photo Metadata"
 msgstr "Метаданные фотографии"
 
-#: class-ml-gallery.php:2662
-#: class-ml-slider-lightbox.php:3003
+#: class-ml-gallery.php:2702
+#: class-ml-slider-lightbox.php:3005
 msgid "Toolbar"
 msgstr "Панель инструментов"
 
-#: class-ml-gallery.php:2663
-#: class-ml-slider-lightbox.php:1899
-msgid "Download"
-msgstr "Скачать"
-
-#: class-ml-gallery.php:2665
+#: class-ml-gallery.php:2705
 msgid "Expand"
 msgstr "Развернуть"
 
-#: class-ml-gallery.php:2668
+#: class-ml-gallery.php:2708
 msgid "Share"
 msgstr "Поделиться"
 
-#: class-ml-gallery.php:2669
-#: class-ml-slider-lightbox.php:4921
+#: class-ml-gallery.php:2709
+#: class-ml-slider-lightbox.php:4923
 msgid "Likes"
 msgstr "Лайки"
 
-#: class-ml-gallery.php:2670
+#: class-ml-gallery.php:2710
 msgid "Autoplay"
 msgstr "Автовоспроизведение"
 
-#: class-ml-gallery.php:2671
+#: class-ml-gallery.php:2711
 msgid "Rotate and Flip"
 msgstr "Повернуть и отразить"
 
-#: class-ml-gallery.php:2672
+#: class-ml-gallery.php:2712
 msgid "Fullscreen"
 msgstr "На весь экран"
 
-#: class-ml-gallery.php:2678
+#: class-ml-gallery.php:2718
 msgid "Unique Image URLs"
 msgstr "Уникальные URL изображений"
 
-#: class-ml-gallery.php:2685
-#: class-ml-slider-lightbox.php:2593
-#: class-ml-slider-lightbox.php:2664
+#: class-ml-gallery.php:2725
+#: class-ml-slider-lightbox.php:2595
+#: class-ml-slider-lightbox.php:2666
 msgid "Appearance"
 msgstr "Внешний вид"
 
-#: class-ml-gallery.php:2688
+#: class-ml-gallery.php:2728
 msgid "Background color of the gallery window"
 msgstr "Цвет фона окна галереи"
 
-#: class-ml-gallery.php:2698
+#: class-ml-gallery.php:2738
 msgid "How opaque the gallery window background is (0 = transparent, 1 = solid)"
 msgstr "Насколько непрозрачный фон окна галереи (0 = прозрачный, 1 = сплошной)"
 
-#: class-ml-gallery.php:2713
+#: class-ml-gallery.php:2753
 msgid "Border width in pixels around the carousel (0 = no border)"
 msgstr "Ширина рамки в пикселях вокруг карусели (0 = без рамки)"
 
-#: class-ml-gallery.php:2714
+#: class-ml-gallery.php:2754
 msgid "Frame Border Width"
 msgstr "Ширина рамки"
 
-#: class-ml-gallery.php:2725
+#: class-ml-gallery.php:2765
 msgid "Line style used for the carousel border"
 msgstr "Стиль линии, используемый для рамки карусели"
 
-#: class-ml-gallery.php:2725
+#: class-ml-gallery.php:2765
 msgid "Frame Border Style"
 msgstr "Стиль рамки"
 
-#: class-ml-gallery.php:2728
-#: class-ml-gallery.php:2930
+#: class-ml-gallery.php:2768
+#: class-ml-gallery.php:2970
 msgid "Solid"
 msgstr "Сплошной"
 
-#: class-ml-gallery.php:2729
-#: class-ml-gallery.php:2931
+#: class-ml-gallery.php:2769
+#: class-ml-gallery.php:2971
 msgid "Dashed"
 msgstr "Пунктирный"
 
-#: class-ml-gallery.php:2730
-#: class-ml-gallery.php:2932
+#: class-ml-gallery.php:2770
+#: class-ml-gallery.php:2972
 msgid "Dotted"
 msgstr "Точечный"
 
-#: class-ml-gallery.php:2731
-#: class-ml-gallery.php:2933
+#: class-ml-gallery.php:2771
+#: class-ml-gallery.php:2973
 msgid "Double"
 msgstr "Двойной"
 
-#: class-ml-gallery.php:2739
+#: class-ml-gallery.php:2779
 msgid "Color of the border around the carousel"
 msgstr "Цвет рамки вокруг карусели"
 
-#: class-ml-gallery.php:2739
+#: class-ml-gallery.php:2779
 msgid "Frame Border Color"
 msgstr "Цвет рамки"
 
-#: class-ml-gallery.php:2749
+#: class-ml-gallery.php:2789
 msgid "Color of the next and previous navigation arrows"
 msgstr "Цвет стрелок навигации «вперед» и «назад»"
 
-#: class-ml-gallery.php:2749
+#: class-ml-gallery.php:2789
 msgid "Arrow Color"
 msgstr "Цвет стрелки"
 
-#: class-ml-gallery.php:2759
+#: class-ml-gallery.php:2799
 msgid "Background color behind the navigation arrows"
 msgstr "Цвет фона за стрелками навигации"
 
-#: class-ml-gallery.php:2759
+#: class-ml-gallery.php:2799
 msgid "Arrow Background"
 msgstr "Фон стрелки"
 
-#: class-ml-gallery.php:2769
+#: class-ml-gallery.php:2809
 msgid "Color of the close (X) icon"
 msgstr "Цвет значка закрытия (X)"
 
-#: class-ml-gallery.php:2769
+#: class-ml-gallery.php:2809
 msgid "Close Icon Color"
 msgstr "Цвет иконки закрытия"
 
-#: class-ml-gallery.php:2779
+#: class-ml-gallery.php:2819
 msgid "Background color behind the close icon"
 msgstr "Цвет фона за значком закрытия"
 
-#: class-ml-gallery.php:2779
+#: class-ml-gallery.php:2819
 msgid "Close Background"
 msgstr "Фон закрытия"
 
-#: class-ml-gallery.php:2789
+#: class-ml-gallery.php:2829
 msgid "Color of the toolbar icons"
 msgstr "Цвет значков панели инструментов"
 
-#: class-ml-gallery.php:2789
+#: class-ml-gallery.php:2829
 msgid "Toolbar Icon Color"
 msgstr "Цвет иконки панели инструментов"
 
-#: class-ml-gallery.php:2799
+#: class-ml-gallery.php:2839
 msgid "Background color of the toolbar"
 msgstr "Цвет фона панели инструментов"
 
-#: class-ml-gallery.php:2799
+#: class-ml-gallery.php:2839
 msgid "Toolbar Background"
 msgstr "Фон панели инструментов"
 
-#: class-ml-gallery.php:2809
+#: class-ml-gallery.php:2849
 msgid "Border color of the thumbnail strip images"
 msgstr "Цвет границы изображений миниатюр"
 
-#: class-ml-gallery.php:2809
-#: class-ml-slider-lightbox.php:2979
+#: class-ml-gallery.php:2849
+#: class-ml-slider-lightbox.php:2981
 msgid "Thumbnail Border Color"
 msgstr "Цвет границы миниатюры"
 
-#: class-ml-gallery.php:2819
+#: class-ml-gallery.php:2859
 msgid "Border color of the active and hovered thumbnail"
 msgstr "Цвет границы активной и наведенной миниатюры"
 
-#: class-ml-gallery.php:2819
+#: class-ml-gallery.php:2859
 msgid "Thumbnail Border Active and Hover"
 msgstr "Активная граница миниатюры и при наведении"
 
-#: class-ml-gallery.php:2837
+#: class-ml-gallery.php:2877
 msgid "Text color of the gallery buttons, including Load More"
 msgstr "Цвет текста кнопок галереи, включая Загрузить больше"
 
-#: class-ml-gallery.php:2837
+#: class-ml-gallery.php:2877
 msgid "Button Text Color"
 msgstr "Цвет текста кнопки"
 
-#: class-ml-gallery.php:2841
+#: class-ml-gallery.php:2881
 msgid "Button text color on hover"
 msgstr "Цвет текста кнопки при наведении"
 
-#: class-ml-gallery.php:2841
+#: class-ml-gallery.php:2881
 msgid "Button Text Hover"
 msgstr "Наведение текста кнопки"
 
-#: class-ml-gallery.php:2845
+#: class-ml-gallery.php:2885
 msgid "Background color of the gallery buttons, including Load More"
 msgstr "Цвет фона кнопок галереи, включая Загрузить больше"
 
-#: class-ml-gallery.php:2845
+#: class-ml-gallery.php:2885
 msgid "Button Background"
 msgstr "Фон кнопки"
 
-#: class-ml-gallery.php:2849
+#: class-ml-gallery.php:2889
 msgid "Button background color on hover"
 msgstr "Цвет фона кнопки при наведении"
 
-#: class-ml-gallery.php:2849
+#: class-ml-gallery.php:2889
 msgid "Button Background Hover"
 msgstr "Фон кнопки при наведении"
 
-#: class-ml-gallery.php:2856
+#: class-ml-gallery.php:2896
 msgid "Color of the icon that opens the gallery window"
 msgstr "Цвет значка, открывающего окно галереи"
 
-#: class-ml-gallery.php:2856
+#: class-ml-gallery.php:2896
 msgid "Icon Color"
 msgstr "Цвет значка"
 
-#: class-ml-gallery.php:2860
+#: class-ml-gallery.php:2900
 msgid "Icon color on hover"
 msgstr "Цвет значка при наведении"
 
-#: class-ml-gallery.php:2860
+#: class-ml-gallery.php:2900
 msgid "Icon Hover Color"
 msgstr "Цвет значка при наведении"
 
-#: class-ml-gallery.php:2864
+#: class-ml-gallery.php:2904
 msgid "Background color behind the icon"
 msgstr "Цвет фона за значком"
 
-#: class-ml-gallery.php:2864
+#: class-ml-gallery.php:2904
 msgid "Icon Background"
 msgstr "Фон значка"
 
-#: class-ml-gallery.php:2868
+#: class-ml-gallery.php:2908
 msgid "Icon background color on hover"
 msgstr "Цвет фона значка при наведении"
 
-#: class-ml-gallery.php:2868
+#: class-ml-gallery.php:2908
 msgid "Icon Background Hover"
 msgstr "Фон значка при наведении"
 
-#: class-ml-gallery.php:2875
+#: class-ml-gallery.php:2915
 msgid "Color of the progress bar shown during autoplay"
 msgstr "Цвет полосы прогресса, отображаемой во время автозапуска"
 
-#: class-ml-gallery.php:2875
+#: class-ml-gallery.php:2915
 msgid "Autoplay Progress Bar"
 msgstr "Полоса прогресса автозапуска"
 
-#: class-ml-gallery.php:2890
+#: class-ml-gallery.php:2930
 msgid "Media Styles"
 msgstr "Стили медиа"
 
-#: class-ml-gallery.php:2894
+#: class-ml-gallery.php:2934
 msgid "Apply a filter to every media item in the gallery"
 msgstr "Применить фильтр ко всем медиа-элементам в галерее"
 
-#: class-ml-gallery.php:2894
+#: class-ml-gallery.php:2934
 msgid "Filter"
 msgstr "Фильтр"
 
-#: class-ml-gallery.php:2903
+#: class-ml-gallery.php:2943
 msgid "Corner radius in pixels applied to every media item"
 msgstr "Радиус угла в пикселях, применяемый к каждому медиа-элементу"
 
-#: class-ml-gallery.php:2904
+#: class-ml-gallery.php:2944
 msgid "Rounded Corners"
 msgstr "Закругленные углы"
 
-#: class-ml-gallery.php:2915
+#: class-ml-gallery.php:2955
 msgid "Media border width in pixels (0 = no border)"
 msgstr "Ширина границы медиа в пикселях (0 = без границы)"
 
-#: class-ml-gallery.php:2916
+#: class-ml-gallery.php:2956
 msgid "Border Width"
 msgstr "Ширина границы"
 
-#: class-ml-gallery.php:2927
+#: class-ml-gallery.php:2967
 msgid "Line style used for the media border"
 msgstr "Стиль линии, используемый для границы медиа"
 
-#: class-ml-gallery.php:2927
+#: class-ml-gallery.php:2967
 msgid "Border Style"
 msgstr "Стиль границы"
 
-#: class-ml-gallery.php:2941
+#: class-ml-gallery.php:2981
 msgid "Color of the media border"
 msgstr "Цвет границы медиа"
 
-#: class-ml-gallery.php:2941
+#: class-ml-gallery.php:2981
 msgid "Border Color"
 msgstr "Цвет границы"
 
-#: class-ml-gallery.php:2951
+#: class-ml-gallery.php:2991
 msgid "Drop shadow depth cast behind each media item"
 msgstr "Глубина тени, отбрасываемой за каждым медиа-элементом"
 
-#: class-ml-gallery.php:2951
+#: class-ml-gallery.php:2991
 msgid "Box Shadow"
 msgstr "Тень бокса"
 
-#: class-ml-gallery.php:2955
+#: class-ml-gallery.php:2995
 msgid "Light"
 msgstr "Светлая"
 
-#: class-ml-gallery.php:2957
+#: class-ml-gallery.php:2997
 msgid "Heavy"
 msgstr "Тяжелая"
 
-#: class-ml-gallery.php:2965
+#: class-ml-gallery.php:3005
 msgid "Media opacity as a percentage"
 msgstr "Непрозрачность медиа в процентах"
 
-#: class-ml-gallery.php:2966
+#: class-ml-gallery.php:3006
 msgid "Opacity"
 msgstr "Непрозрачность"
 
-#: class-ml-gallery.php:2977
+#: class-ml-gallery.php:3017
 msgid "Rotate every media item by a fixed angle"
 msgstr "Повернуть каждый медиа-элемент на фиксированный угол"
 
-#: class-ml-gallery.php:2977
+#: class-ml-gallery.php:3017
 msgid "Rotate"
 msgstr "Вращение"
 
-#: class-ml-gallery.php:2991
+#: class-ml-gallery.php:3031
 msgid "Mirror every media item horizontally, vertically, or both"
 msgstr ""
 "Отразить каждый медиа-элемент по горизонтали, вертикали или по обоим "
 "направлениям"
 
-#: class-ml-gallery.php:2991
+#: class-ml-gallery.php:3031
 msgid "Flip"
 msgstr "Переворот"
 
-#: class-ml-gallery.php:2995
+#: class-ml-gallery.php:3035
 msgid "Horizontal"
 msgstr "Горизонтально"
 
-#: class-ml-gallery.php:2996
+#: class-ml-gallery.php:3036
 msgid "Vertical"
 msgstr "Вертикально"
 
-#: class-ml-gallery.php:2997
+#: class-ml-gallery.php:3037
 msgid "Both"
 msgstr "Оба"
 
-#: class-ml-gallery.php:3005
+#: class-ml-gallery.php:3045
 msgid "Reset media styles"
 msgstr "Сбросить стили медиа"
 
-#: class-ml-gallery.php:3011
-#: class-ml-gallery.php:5241
+#: class-ml-gallery.php:3051
+#: class-ml-gallery.php:5307
 msgid "Shortcode"
 msgstr "Шорткод"
 
-#: class-ml-gallery.php:3013
-#: class-ml-gallery.php:5261
+#: class-ml-gallery.php:3053
+#: class-ml-gallery.php:5327
 msgid "Click to copy shortcode."
 msgstr "Нажмите, чтобы скопировать шорткод."
 
-#: class-ml-gallery.php:3031
+#: class-ml-gallery.php:3071
 msgid "Edit Caption"
 msgstr "Редактировать подпись"
 
-#: class-ml-gallery.php:3033
+#: class-ml-gallery.php:3073
 msgid "Previous media item"
 msgstr "Предыдущий медиа-элемент"
 
-#: class-ml-gallery.php:3034
+#: class-ml-gallery.php:3074
 msgid "Next media item"
 msgstr "Следующий медиа-элемент"
 
-#: class-ml-gallery.php:3036
-#: class-ml-gallery.php:3096
-#: class-ml-gallery.php:3117
-#: class-ml-gallery.php:3130
-#: class-ml-gallery.php:5286
-msgid "Close"
-msgstr "Закрыть"
-
-#: class-ml-gallery.php:3059
+#: class-ml-gallery.php:3099
 msgid "Caption source"
 msgstr "Источник подписи"
 
-#: class-ml-gallery.php:3075
+#: class-ml-gallery.php:3115
 msgid "Caption"
 msgstr "Подпись"
 
-#: class-ml-gallery.php:3085
+#: class-ml-gallery.php:3125
 msgid "Done"
 msgstr "Готово"
 
-#: class-ml-gallery.php:3095
+#: class-ml-gallery.php:3135
 msgid "Import from Server Folder"
 msgstr "Импорт из папки сервера"
 
-#: class-ml-gallery.php:3104
-#: class-ml-gallery.php:3139
-msgid "Cancel"
-msgstr "Отменить"
-
-#: class-ml-gallery.php:3105
+#: class-ml-gallery.php:3145
 msgid "Import selected"
 msgstr "Импортировано"
 
-#: class-ml-gallery.php:3116
+#: class-ml-gallery.php:3156
 msgid "Import from ZIP"
 msgstr "Импорт из ZIP"
 
-#: class-ml-gallery.php:3129
+#: class-ml-gallery.php:3169
 msgid "Add Livid.com Video"
 msgstr "Добавить видео с Livid.com"
 
-#: class-ml-gallery.php:3133
+#: class-ml-gallery.php:3173
 msgid "Livid.com video link"
 msgstr "Ссылка на видео с Livid.com"
 
-#: class-ml-gallery.php:3140
+#: class-ml-gallery.php:3180
 msgid "Add Video"
 msgstr "Добавить видео"
 
-#: class-ml-gallery.php:3164
+#: class-ml-gallery.php:3185
+#, fuzzy
+msgid "MetaSlider Slideshow"
+msgstr "Слайд-шоу MetaSlider"
+
+#: class-ml-gallery.php:3186
+#, fuzzy
+msgid "MetaSlider Downloads"
+msgstr "Слайд-шоу MetaSlider"
+
+#: class-ml-gallery.php:3207
 msgid "You do not have sufficient permissions."
 msgstr "У вас недостаточно прав."
 
-#: class-ml-gallery.php:3193
+#: class-ml-gallery.php:3236
 msgid "Could not update the gallery. Please try again."
 msgstr "Не удалось обновить галерею. Пожалуйста, попробуйте снова."
 
-#: class-ml-gallery.php:3202
+#: class-ml-gallery.php:3245
 msgid "Could not create the gallery. Please try again."
 msgstr "Не удалось создать галерею. Пожалуйста, попробуйте ещё раз."
 
-#: class-ml-gallery.php:3392
+#: class-ml-gallery.php:3435
 msgid "(Copy)"
 msgstr "(Копировать)"
 
-#: class-ml-gallery.php:3398
+#: class-ml-gallery.php:3441
 msgid "Could not duplicate the gallery. Please try again."
 msgstr "Не удалось дублировать галерею. Пожалуйста, попробуйте снова."
 
-#: class-ml-gallery.php:3546
-#: class-ml-gallery.php:3585
-#: class-ml-gallery.php:3644
-#: class-ml-gallery.php:3759
-#: class-ml-gallery.php:3803
-#: class-ml-gallery.php:5429
-#: class-ml-gallery.php:5580
-#: class-ml-gallery.php:5612
-msgid "Permission denied."
-msgstr "Доступ запрещен."
-
-#: class-ml-gallery.php:3553
-#: class-ml-gallery.php:3984
+#: class-ml-gallery.php:3596
+#: class-ml-gallery.php:4027
 msgid "That isn't a Livid.com video link."
 msgstr "Это не ссылка на видео с Livid.com."
 
-#: class-ml-gallery.php:3563
+#: class-ml-gallery.php:3606
 msgid "That Livid.com video wasn't found, or it's private."
 msgstr "Видео с Livid.com не найдено или оно закрыто для просмотра."
 
-#: class-ml-gallery.php:3566
-#: class-ml-gallery.php:3985
+#: class-ml-gallery.php:3609
+#: class-ml-gallery.php:4028
 msgid "Couldn't reach Livid.com. Please try again."
 msgstr "Не удалось подключиться к Livid.com. Пожалуйста, попробуйте снова."
 
-#: class-ml-gallery.php:3572
+#: class-ml-gallery.php:3615
 msgid "The video could not be added."
 msgstr "Видео не удалось добавить."
 
-#: class-ml-gallery.php:3591
+#: class-ml-gallery.php:3634
 msgid "That attachment is not a video."
 msgstr "Это вложение не является видео."
 
-#: class-ml-gallery.php:3604
+#: class-ml-gallery.php:3647
 msgid "No frame was uploaded."
 msgstr "Не было загружено ни одного кадра."
 
-#: class-ml-gallery.php:3621
+#: class-ml-gallery.php:3664
 #. translators: %s: the video's title.
 #, php-format
 msgid "%s poster"
 msgstr "%s постер"
 
-#: class-ml-gallery.php:3630
+#: class-ml-gallery.php:3673
 msgid "The frame could not be saved."
 msgstr "Кадр не удалось сохранить."
 
-#: class-ml-gallery.php:3651
+#: class-ml-gallery.php:3694
 msgid "Folder not found."
 msgstr "Папка не найдена."
 
-#: class-ml-gallery.php:3660
+#: class-ml-gallery.php:3703
 msgid "Folder could not be read."
 msgstr "Не удалось прочитать папку."
 
-#: class-ml-gallery.php:3697
+#: class-ml-gallery.php:3740
 msgid "Uploads"
 msgstr "Загрузки"
 
-#: class-ml-gallery.php:3815
+#: class-ml-gallery.php:3858
 msgid "Invalid size."
 msgstr "Неверный размер."
 
-#: class-ml-gallery.php:3867
-#: class-ml-gallery.php:3936
+#: class-ml-gallery.php:3910
+#: class-ml-gallery.php:3979
 msgid "Shortcode copied to clipboard."
 msgstr "Shortcode скопирован в буфер обмена."
 
-#: class-ml-gallery.php:3927
+#: class-ml-gallery.php:3970
 msgid "Select Gallery Images or Videos"
 msgstr "Выберите изображения или видео из галереи"
 
-#: class-ml-gallery.php:3928
+#: class-ml-gallery.php:3971
 msgid "Add to Gallery"
 msgstr "Добавить в галерею"
 
-#: class-ml-gallery.php:3930
+#: class-ml-gallery.php:3973
 msgid "Media item removed."
 msgstr "Медиа-элемент удалён."
 
-#: class-ml-gallery.php:3931
+#: class-ml-gallery.php:3974
 msgid "Media added."
 msgstr "Медиа добавлено."
 
-#: class-ml-gallery.php:3932
+#: class-ml-gallery.php:3975
 msgid "Move earlier"
 msgstr "Переместить раньше"
 
-#: class-ml-gallery.php:3933
+#: class-ml-gallery.php:3976
 msgid "Move later"
 msgstr "Переместить позже"
 
-#: class-ml-gallery.php:3935
+#: class-ml-gallery.php:3978
 #. translators: 1: new position of the media item, 2: total number of items.
 #, php-format
 msgid "Moved to position %1$d of %2$d."
 msgstr "Перемещено на позицию %1$d из %2$d."
 
-#: class-ml-gallery.php:3938
+#: class-ml-gallery.php:3981
 msgid "Choose Poster Image"
 msgstr "Выберите изображение постера"
 
-#: class-ml-gallery.php:3939
+#: class-ml-gallery.php:3982
 msgid "Use as poster"
 msgstr "Использовать как постер"
 
-#: class-ml-gallery.php:3953
+#: class-ml-gallery.php:3996
 msgid ""
 "Saved to this media item in your Media Library — changes appear anywhere it "
 "is used."
@@ -2059,31 +2461,31 @@ msgstr ""
 "Сохранено в этот медиа-элемент в вашей Медиа-библиотеке — изменения "
 "отображаются везде, где он используется."
 
-#: class-ml-gallery.php:3954
-#: class-ml-gallery.php:5629
+#: class-ml-gallery.php:3997
+#: class-ml-gallery.php:5695
 msgid "You do not have permission to edit this media item."
 msgstr "У вас нет разрешения редактировать этот медиа-элемент."
 
-#: class-ml-gallery.php:3955
-#: class-ml-gallery.php:5630
+#: class-ml-gallery.php:3998
+#: class-ml-gallery.php:5696
 msgid "This caption source is read-only."
 msgstr "Этот источник подписи только для чтения."
 
-#: class-ml-gallery.php:3956
+#: class-ml-gallery.php:3999
 msgid "Shown in this gallery"
 msgstr "Показано в этой галерее"
 
-#: class-ml-gallery.php:3962
+#: class-ml-gallery.php:4005
 #. translators: 1: images processed, 2: total images.
 #, php-format
 msgid "Preparing image sizes… %1$d/%2$d"
 msgstr "Подготовка размеров изображений… %1$d/%2$d"
 
-#: class-ml-gallery.php:3963
+#: class-ml-gallery.php:4006
 msgid "Image sizes ready."
 msgstr "Размеры изображений готовы."
 
-#: class-ml-gallery.php:3965
+#: class-ml-gallery.php:4008
 #. translators: %d: number of images that could not be resized.
 #, php-format
 msgid ""
@@ -2093,102 +2495,103 @@ msgstr ""
 "Не удалось изменить размер %d изображений — они могут быть меньше, чем "
 "запрашиваемый вами размер."
 
-#: class-ml-gallery.php:3967
+#: class-ml-gallery.php:4010
 msgid "Loading…"
 msgstr "Загрузка…"
 
-#: class-ml-gallery.php:3968
+#: class-ml-gallery.php:4011
 msgid "No images in this folder."
 msgstr "В этой папке нет изображений."
 
-#: class-ml-gallery.php:3969
+#: class-ml-gallery.php:4012
 msgid "Could not load this folder."
 msgstr "Не удалось загрузить эту папку."
 
-#: class-ml-gallery.php:3970
+#: class-ml-gallery.php:4013
+#: import/class-ml-gallery-import.php:252
 msgid "Importing…"
 msgstr "Импортируем…"
 
-#: class-ml-gallery.php:3971
+#: class-ml-gallery.php:4014
 msgid "Showing the first 200 images — open a subfolder to narrow the list."
 msgstr "Показаны первые 200 изображений — откройте подпапку, чтобы сузить список."
 
-#: class-ml-gallery.php:3972
+#: class-ml-gallery.php:4015
 msgid "Select at least one image."
 msgstr "Выберите хотя бы одно изображение."
 
-#: class-ml-gallery.php:3973
-#: class-ml-gallery.php:3978
+#: class-ml-gallery.php:4016
+#: class-ml-gallery.php:4021
 #, php-format
 msgid "Imported %1$d image(s); %2$d image(s) skipped."
 msgstr "Импортировано %1$d изображение(й); %2$d изображение(й) пропущено."
 
-#: class-ml-gallery.php:3975
+#: class-ml-gallery.php:4018
 #. translators: %d: number of images imported.
 #, php-format
 msgid "Imported %d image(s)."
 msgstr "Импортировано %d изображение(й)."
 
-#: class-ml-gallery.php:3976
+#: class-ml-gallery.php:4019
 msgid "Uploading…"
 msgstr "Загрузка…"
 
-#: class-ml-gallery.php:3977
+#: class-ml-gallery.php:4020
 msgid "Importing images…"
 msgstr "Импорт изображений…"
 
-#: class-ml-gallery.php:3979
+#: class-ml-gallery.php:4022
 msgid "Only the first 200 images (or 256 MB) were imported."
 msgstr "Импортированы только первые 200 изображений (или 256 МБ)."
 
-#: class-ml-gallery.php:3980
+#: class-ml-gallery.php:4023
 msgid "The ZIP could not be imported."
 msgstr "ZIP не удалось импортировать."
 
-#: class-ml-gallery.php:3981
+#: class-ml-gallery.php:4024
 msgid "The upload was rejected — the ZIP may be larger than this server allows."
 msgstr "Загрузка была отклонена — ZIP может быть больше, чем разрешает этот сервер."
 
-#: class-ml-gallery.php:3982
+#: class-ml-gallery.php:4025
 msgid "No images found in the ZIP."
 msgstr "В ZIP не найдено изображений."
 
-#: class-ml-gallery.php:3983
+#: class-ml-gallery.php:4026
 msgid "Adding…"
 msgstr "Добавление…"
 
-#: class-ml-gallery.php:4544
+#: class-ml-gallery.php:4600
 #, php-format
 msgid "%1$d more media items loaded, %2$d remaining"
 msgstr "%1$d дополнительных медиа-элементов загружено, %2$d осталось"
 
-#: class-ml-gallery.php:4871
+#: class-ml-gallery.php:4937
 msgid "Drag-and-drop building"
 msgstr "Создание с помощью перетаскивания"
 
-#: class-ml-gallery.php:4872
+#: class-ml-gallery.php:4938
 msgid "Responsive lightbox"
 msgstr "Адаптивный лайтбокс"
 
-#: class-ml-gallery.php:4873
+#: class-ml-gallery.php:4939
 msgid "Grid · Masonry · Justified"
 msgstr "Сетка · Мозаика · Выравненная"
 
-#: class-ml-gallery.php:5124
+#: class-ml-gallery.php:5190
 msgid "Get started"
 msgstr "Начать"
 
-#: class-ml-gallery.php:5127
+#: class-ml-gallery.php:5193
 #. translators: line break kept between the two words for the heading layout.
 msgid "Your galleries"
 msgstr "Ваши галереи"
 
-#: class-ml-gallery.php:5127
+#: class-ml-gallery.php:5193
 #. translators: line break kept between the two words for the heading layout.
 msgid "live here."
 msgstr "находятся здесь."
 
-#: class-ml-gallery.php:5129
+#: class-ml-gallery.php:5195
 msgid ""
 "Build beautiful image galleries with a stunning lightbox. Grid, masonry or "
 "justified, no code required."
@@ -2196,11 +2599,11 @@ msgstr ""
 "Создайте красивые галереи изображений с потрясающим лайтбоксом. Сетка, "
 "мозаика или выравненная, код не требуется."
 
-#: class-ml-gallery.php:5131
+#: class-ml-gallery.php:5197
 msgid "Create your first gallery"
 msgstr "Создайте свою первую галерею"
 
-#: class-ml-gallery.php:5144
+#: class-ml-gallery.php:5210
 #. translators: %s: number of galleries in the trash.
 #, php-format
 msgid "View Trash (%s)"
@@ -2209,55 +2612,55 @@ msgstr[0] "Посмотреть Корзину (%s)"
 msgstr[1] "Посмотреть Корзину (%s)"
 msgstr[2] ""
 
-#: class-ml-gallery.php:5155
+#: class-ml-gallery.php:5221
 msgid "Preview layout"
 msgstr "Предварительный просмотр макета"
 
-#: class-ml-gallery.php:5243
+#: class-ml-gallery.php:5309
 msgid "Usage"
 msgstr "Использование"
 
-#: class-ml-gallery.php:5276
+#: class-ml-gallery.php:5342
 msgid "Not found."
 msgstr "Не найдено."
 
-#: class-ml-gallery.php:5281
+#: class-ml-gallery.php:5347
 msgid "View Usage"
 msgstr "Просмотреть использование"
 
-#: class-ml-gallery.php:5287
+#: class-ml-gallery.php:5353
 msgid "Content Using This Gallery"
 msgstr "Содержимое, использующее эту галерею"
 
-#: class-ml-gallery.php:5377
+#: class-ml-gallery.php:5443
 #: blocks/ml-gallery/build/index.js:1
 #: blocks/ml-gallery/src/edit.js:25
 msgid "(no title)"
 msgstr "(нет названия)"
 
-#: class-ml-gallery.php:5435
-#: class-ml-gallery.php:5444
+#: class-ml-gallery.php:5501
+#: class-ml-gallery.php:5510
 msgid "Please choose a valid .zip file."
 msgstr "Пожалуйста, выберите действительный файл .zip."
 
-#: class-ml-gallery.php:5450
+#: class-ml-gallery.php:5516
 msgid "Server cannot read ZIP files."
 msgstr "Сервер не может прочитать ZIP файлы."
 
-#: class-ml-gallery.php:5457
+#: class-ml-gallery.php:5523
 msgid "The ZIP could not be read."
 msgstr "ZIP файл не может быть прочитан."
 
-#: class-ml-gallery.php:5491
+#: class-ml-gallery.php:5557
 msgid "Could not prepare a temporary folder."
 msgstr "Не удалось подготовить временную папку."
 
-#: class-ml-gallery.php:5587
-#: class-ml-gallery.php:5623
+#: class-ml-gallery.php:5653
+#: class-ml-gallery.php:5689
 msgid "Media item not found."
 msgstr "Медиа-элемент не найден."
 
-#: class-ml-gallery.php:5662
+#: class-ml-gallery.php:5728
 msgid "Unknown caption source."
 msgstr "Неизвестный источник подписи."
 
@@ -2293,7 +2696,7 @@ msgstr "Вы готовы. Создайте свою первую галерею
 msgid "Dismiss this notice"
 msgstr "Закрыть это уведомление"
 
-#: class-ml-slider-lightbox.php:1418
+#: class-ml-slider-lightbox.php:1419
 msgid ""
 "MetaSlider Gallery requires MetaSlider and at least one other supported "
 "lightbox plugin to be installed and activated."
@@ -2301,11 +2704,11 @@ msgstr ""
 "MetaSlider Gallery требует установки и активации MetaSlider и как минимум "
 "одного другого поддерживаемого плагина lightbox."
 
-#: class-ml-slider-lightbox.php:1423
+#: class-ml-slider-lightbox.php:1424
 msgid "More info"
 msgstr "Больше информации"
 
-#: class-ml-slider-lightbox.php:1434
+#: class-ml-slider-lightbox.php:1435
 msgid ""
 "There is more than one lightbox plugin activated. This may cause conflicts "
 "with MetaSlider Gallery"
@@ -2313,31 +2716,31 @@ msgstr ""
 "Активировано несколько плагинов lightbox. Это может вызвать конфликты с "
 "MetaSlider Gallery"
 
-#: class-ml-slider-lightbox.php:1496
+#: class-ml-slider-lightbox.php:1497
 msgid "Edit Global Settings"
 msgstr "Редактировать глобальные настройки"
 
-#: class-ml-slider-lightbox.php:1508
+#: class-ml-slider-lightbox.php:1509
 msgid "Open In Gallery"
 msgstr "Открыть в галерее"
 
-#: class-ml-slider-lightbox.php:1522
+#: class-ml-slider-lightbox.php:1523
 msgid "Show Captions"
 msgstr "Показать подписи"
 
-#: class-ml-slider-lightbox.php:1522
+#: class-ml-slider-lightbox.php:1523
 msgid "Show captions in the gallery for each slide."
 msgstr "Показать подписи в галерее для каждого слайда."
 
-#: class-ml-slider-lightbox.php:1523
+#: class-ml-slider-lightbox.php:1524
 msgid "Show Navigation Arrows"
 msgstr "Показать навигационные стрелки"
 
-#: class-ml-slider-lightbox.php:1523
+#: class-ml-slider-lightbox.php:1524
 msgid "Show previous/next arrows in the gallery."
 msgstr "Показать стрелки \"предыдущий\"/\"следующий\" в галерее."
 
-#: class-ml-slider-lightbox.php:1529
+#: class-ml-slider-lightbox.php:1530
 #, php-format
 msgid ""
 "Gallery is enabled for all slideshows via the <a href=\"%s\">MetaSlider "
@@ -2346,203 +2749,203 @@ msgstr ""
 "Галерея включена для всех слайд-шоу через <a href=\"%s\">настройки "
 "MetaSlider Gallery</a>."
 
-#: class-ml-slider-lightbox.php:1883
+#: class-ml-slider-lightbox.php:1885
 msgid "Image gallery"
 msgstr "Галерея изображений"
 
-#: class-ml-slider-lightbox.php:1886
+#: class-ml-slider-lightbox.php:1888
 #. translators: %d: slide number.
 #, php-format
 msgid "Go to slide %d"
 msgstr "Перейти к слайду %d"
 
-#: class-ml-slider-lightbox.php:1888
+#: class-ml-slider-lightbox.php:1890
 #. translators: 1: current slide number, 2: total slides.
 #, php-format
 msgid "Slide %1$d of %2$d"
 msgstr "Слайд %1$d из %2$d"
 
-#: class-ml-slider-lightbox.php:1895
+#: class-ml-slider-lightbox.php:1897
 msgid "Close gallery"
 msgstr "Закрыть галерею"
 
-#: class-ml-slider-lightbox.php:1896
+#: class-ml-slider-lightbox.php:1898
 msgid "Toggle maximize"
 msgstr "Переключить на полный экран"
 
-#: class-ml-slider-lightbox.php:1897
+#: class-ml-slider-lightbox.php:1899
 msgid "Previous slide"
 msgstr "Предыдущий слайд"
 
-#: class-ml-slider-lightbox.php:1898
+#: class-ml-slider-lightbox.php:1900
 msgid "Next slide"
 msgstr "Следующий слайд"
 
-#: class-ml-slider-lightbox.php:1900
+#: class-ml-slider-lightbox.php:1902
 msgid "Play video"
 msgstr "Воспроизвести видео"
 
-#: class-ml-slider-lightbox.php:1901
+#: class-ml-slider-lightbox.php:1903
 msgid "Oops... Failed to load content..."
 msgstr "Упс... Не удалось загрузить контент..."
 
-#: class-ml-slider-lightbox.php:1947
-#: class-ml-slider-lightbox.php:1977
+#: class-ml-slider-lightbox.php:1949
+#: class-ml-slider-lightbox.php:1979
 msgid "Global"
 msgstr "Глобальные"
 
-#: class-ml-slider-lightbox.php:1948
+#: class-ml-slider-lightbox.php:1950
 msgid "Yes"
 msgstr "Да"
 
-#: class-ml-slider-lightbox.php:1949
+#: class-ml-slider-lightbox.php:1951
 msgid "No"
 msgstr "Нет"
 
-#: class-ml-slider-lightbox.php:1972
+#: class-ml-slider-lightbox.php:1974
 msgid "How Visitors Open Images"
 msgstr "Как посетители открывают изображения"
 
-#: class-ml-slider-lightbox.php:1975
-#: class-ml-slider-lightbox.php:4111
+#: class-ml-slider-lightbox.php:1977
+#: class-ml-slider-lightbox.php:4113
 msgid "Choose whether clicking the image, an icon, or a button opens the gallery."
 msgstr "Выберите, открывает ли галерею клик по изображению, значку или кнопке."
 
-#: class-ml-slider-lightbox.php:1978
+#: class-ml-slider-lightbox.php:1980
 #: class-ml-trigger-control.php:69
 msgid "Image"
 msgstr "Изображение"
 
-#: class-ml-slider-lightbox.php:1979
-#: class-ml-slider-lightbox.php:3815
-#: class-ml-slider-lightbox.php:3828
-#: class-ml-slider-lightbox.php:3841
-#: class-ml-slider-lightbox.php:3939
+#: class-ml-slider-lightbox.php:1981
+#: class-ml-slider-lightbox.php:3817
+#: class-ml-slider-lightbox.php:3830
+#: class-ml-slider-lightbox.php:3843
+#: class-ml-slider-lightbox.php:3941
 #: class-ml-trigger-control.php:70
 msgid "Icon"
 msgstr "Значок"
 
-#: class-ml-slider-lightbox.php:1980
+#: class-ml-slider-lightbox.php:1982
 #: class-ml-trigger-control.php:71
 msgid "Button"
 msgstr "Кнопка"
 
-#: class-ml-slider-lightbox.php:2247
+#: class-ml-slider-lightbox.php:2249
 msgid "MetaSlider Gallery requires MetaSlider to be installed and activated."
 msgstr "MetaSlider Gallery требует установки и активации MetaSlider."
 
-#: class-ml-slider-lightbox.php:2252
+#: class-ml-slider-lightbox.php:2254
 msgid "Install MetaSlider"
 msgstr "Установить MetaSlider"
 
-#: class-ml-slider-lightbox.php:2381
-#: class-ml-slider-lightbox.php:2534
+#: class-ml-slider-lightbox.php:2383
+#: class-ml-slider-lightbox.php:2536
 msgid "MetaSlider Gallery Pro"
 msgstr "MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:2512
+#: class-ml-slider-lightbox.php:2514
 #, php-format
 msgid "Select pages to %s..."
 msgstr "Выберите страницы для %s..."
 
-#: class-ml-slider-lightbox.php:2513
+#: class-ml-slider-lightbox.php:2515
 #, php-format
 msgid "Select posts to %s..."
 msgstr "Выберите записи для %s..."
 
-#: class-ml-slider-lightbox.php:2514
+#: class-ml-slider-lightbox.php:2516
 #, php-format
 msgid "Select post types to %s..."
 msgstr "Выберите типы записей для %s..."
 
-#: class-ml-slider-lightbox.php:2515
+#: class-ml-slider-lightbox.php:2517
 #, php-format
 msgid "Select %1$s to %2$s..."
 msgstr "Выберите %1$s до %2$s..."
 
-#: class-ml-slider-lightbox.php:2516
+#: class-ml-slider-lightbox.php:2518
 msgid "Select post types to exclude"
 msgstr "Выберите типы записей для исключения"
 
-#: class-ml-slider-lightbox.php:2517
-#: class-ml-slider-lightbox.php:4162
-#: class-ml-slider-lightbox.php:4209
-#: class-ml-slider-lightbox.php:4331
+#: class-ml-slider-lightbox.php:2519
+#: class-ml-slider-lightbox.php:4164
+#: class-ml-slider-lightbox.php:4211
+#: class-ml-slider-lightbox.php:4333
 msgid "Include"
 msgstr "Включить"
 
-#: class-ml-slider-lightbox.php:2518
-#: class-ml-slider-lightbox.php:4162
-#: class-ml-slider-lightbox.php:4209
-#: class-ml-slider-lightbox.php:4331
+#: class-ml-slider-lightbox.php:2520
+#: class-ml-slider-lightbox.php:4164
+#: class-ml-slider-lightbox.php:4211
+#: class-ml-slider-lightbox.php:4333
 msgid "Exclude"
 msgstr "Исключить"
 
-#: class-ml-slider-lightbox.php:2519
-#: class-ml-slider-lightbox.php:4383
+#: class-ml-slider-lightbox.php:2521
+#: class-ml-slider-lightbox.php:4385
 msgid "Exclude by CSS selector"
 msgstr "Исключить по CSS селектору"
 
-#: class-ml-slider-lightbox.php:2521
+#: class-ml-slider-lightbox.php:2523
 #. translators: 1: field group or label, e.g. "Arrows: Icon Hover". 2: button text "Select Color".
 #, fuzzy, php-format
 msgid "%1$s: %2$s"
 msgstr "%1$s: %2$s"
 
-#: class-ml-slider-lightbox.php:2522
+#: class-ml-slider-lightbox.php:2524
 msgid "Select Color"
 msgstr "Выбрать цвет"
 
-#: class-ml-slider-lightbox.php:2530, fuzzy
+#: class-ml-slider-lightbox.php:2532, fuzzy
 msgid "Gallery Pro"
 msgstr "Gallery Pro"
 
-#: class-ml-slider-lightbox.php:2549
+#: class-ml-slider-lightbox.php:2551
 msgid "Global Settings"
 msgstr "Глобальные настройки"
 
-#: class-ml-slider-lightbox.php:2558
+#: class-ml-slider-lightbox.php:2560
 msgid "Upgrade to MetaSlider Gallery Pro"
 msgstr "Обновите до MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:2559
+#: class-ml-slider-lightbox.php:2561
 msgid "Upgrade to Pro"
 msgstr "Обновить до Pro"
 
-#: class-ml-slider-lightbox.php:2591
+#: class-ml-slider-lightbox.php:2593
 msgid "Automatic Mode"
 msgstr "Автоматический режим"
 
-#: class-ml-slider-lightbox.php:2592
+#: class-ml-slider-lightbox.php:2594
 msgid "Manual Mode"
 msgstr "Ручной режим"
 
-#: class-ml-slider-lightbox.php:2594
+#: class-ml-slider-lightbox.php:2596
 msgid "Behavior"
 msgstr "Поведение"
 
-#: class-ml-slider-lightbox.php:2610
+#: class-ml-slider-lightbox.php:2612
 msgid "Settings sections"
 msgstr "Разделы настроек"
 
-#: class-ml-slider-lightbox.php:2624
+#: class-ml-slider-lightbox.php:2626
 msgid "Settings saved successfully!"
 msgstr "Настройки успешно сохранены!"
 
-#: class-ml-slider-lightbox.php:2639
+#: class-ml-slider-lightbox.php:2641
 msgid "Where to Enable Automatically"
 msgstr "Где включить автоматически"
 
-#: class-ml-slider-lightbox.php:2646
+#: class-ml-slider-lightbox.php:2648
 msgid "MetaSlider Slideshows"
 msgstr "Слайд-шоу MetaSlider"
 
-#: class-ml-slider-lightbox.php:2653
-#: class-ml-slider-lightbox.php:2865
+#: class-ml-slider-lightbox.php:2655
+#: class-ml-slider-lightbox.php:2867
 msgid "Content Filtering"
 msgstr "Фильтрация содержимого"
 
-#: class-ml-slider-lightbox.php:2665
+#: class-ml-slider-lightbox.php:2667
 msgid ""
 "Customize colors, opacity, and visual styling for the gallery overlay and "
 "controls."
@@ -2550,31 +2953,31 @@ msgstr ""
 "Настройте цвета, непрозрачность и визуальное оформление для наложения "
 "галереи и элементов управления."
 
-#: class-ml-slider-lightbox.php:2669
-#: class-ml-slider-lightbox.php:2931
+#: class-ml-slider-lightbox.php:2671
+#: class-ml-slider-lightbox.php:2933
 msgid "Background & Overlay"
 msgstr "Фон и наложение"
 
-#: class-ml-slider-lightbox.php:2679
+#: class-ml-slider-lightbox.php:2681
 msgid "\"Open in Gallery\" Button"
 msgstr "\"Открыть в галерее\" Кнопка"
 
-#: class-ml-slider-lightbox.php:2689
-#: class-ml-slider-lightbox.php:3049
+#: class-ml-slider-lightbox.php:2691
+#: class-ml-slider-lightbox.php:3051
 msgid "Navigation & Controls"
 msgstr "Навигация и управление"
 
-#: class-ml-slider-lightbox.php:2692
-#: class-ml-slider-lightbox.php:3088
+#: class-ml-slider-lightbox.php:2694
+#: class-ml-slider-lightbox.php:3090
 msgid "Search Engine Optimization"
 msgstr "Поисковая оптимизация"
 
-#: class-ml-slider-lightbox.php:2695
-#: class-ml-slider-lightbox.php:3103
+#: class-ml-slider-lightbox.php:2697
+#: class-ml-slider-lightbox.php:3105
 msgid "Email Updates"
 msgstr "Обновления по электронной почте"
 
-#: class-ml-slider-lightbox.php:2701
+#: class-ml-slider-lightbox.php:2703
 msgid ""
 "<strong>Third-Party Plugin Detected:</strong> A third-party lightbox plugin "
 "is active. These settings may not apply to MetaSlider but will still work "
@@ -2584,30 +2987,30 @@ msgstr ""
 "lightbox. Эти настройки могут не применяться к MetaSlider, но все равно "
 "будут работать для lightbox содержимого WordPress."
 
-#: class-ml-slider-lightbox.php:2708
-#: class-ml-slider-lightbox.php:4680
+#: class-ml-slider-lightbox.php:2710
+#: class-ml-slider-lightbox.php:4682
 msgid "Enhanced Zoom & Controls"
 msgstr "Расширенное увеличение и элементы управления"
 
-#: class-ml-slider-lightbox.php:2716
+#: class-ml-slider-lightbox.php:2718
 msgid "Media & Video Enhancements"
 msgstr "Медиа и видео улучшения"
 
-#: class-ml-slider-lightbox.php:2724
-#: class-ml-slider-lightbox.php:4708
+#: class-ml-slider-lightbox.php:2726
+#: class-ml-slider-lightbox.php:4710
 msgid "Social & Navigation"
 msgstr "Социальные и навигационные"
 
-#: class-ml-slider-lightbox.php:2732
-#: class-ml-slider-lightbox.php:4729
+#: class-ml-slider-lightbox.php:2734
+#: class-ml-slider-lightbox.php:4731
 msgid "Advanced Features"
 msgstr "Расширенные возможности"
 
-#: class-ml-slider-lightbox.php:2747
+#: class-ml-slider-lightbox.php:2749
 msgid "Manual Options"
 msgstr "Ручные параметры"
 
-#: class-ml-slider-lightbox.php:2748
+#: class-ml-slider-lightbox.php:2750
 msgid ""
 "Manual controls and WordPress overrides that work independently of "
 "automatic settings."
@@ -2615,43 +3018,43 @@ msgstr ""
 "Ручные элементы управления и переопределения WordPress, которые работают "
 "независимо от автоматических настроек."
 
-#: class-ml-slider-lightbox.php:2938
+#: class-ml-slider-lightbox.php:2940
 msgid "Navigation Icons"
 msgstr "Иконки навигации"
 
-#: class-ml-slider-lightbox.php:2945
+#: class-ml-slider-lightbox.php:2947
 msgid "Buttons"
 msgstr "Кнопки"
 
-#: class-ml-slider-lightbox.php:2970
+#: class-ml-slider-lightbox.php:2972
 msgid "Autoplay Progress Bar Color"
 msgstr "Цвет полосы прогресса автозапуска"
 
-#: class-ml-slider-lightbox.php:2995
+#: class-ml-slider-lightbox.php:2997
 msgid "Close Button"
 msgstr "Кнопка Закрыть"
 
-#: class-ml-slider-lightbox.php:3011
+#: class-ml-slider-lightbox.php:3013
 msgid "Button Colors"
 msgstr "Цвета кнопки"
 
-#: class-ml-slider-lightbox.php:3019
+#: class-ml-slider-lightbox.php:3021
 msgid "Icon Colors"
 msgstr "Цвета иконок"
 
-#: class-ml-slider-lightbox.php:3425
+#: class-ml-slider-lightbox.php:3427
 msgid "Configure general gallery settings that apply site-wide."
 msgstr "Настройте общие настройки галереи, которые применяются ко всему сайту."
 
-#: class-ml-slider-lightbox.php:3430
+#: class-ml-slider-lightbox.php:3432
 msgid "Configure settings specific to MetaSlider Gallery functionality."
 msgstr "Настройте параметры, специфичные для функциональности MetaSlider Gallery."
 
-#: class-ml-slider-lightbox.php:3435
+#: class-ml-slider-lightbox.php:3437
 msgid "Select where the gallery will be enabled automatically."
 msgstr "Выберите, где галерея будет включена автоматически."
 
-#: class-ml-slider-lightbox.php:3441
+#: class-ml-slider-lightbox.php:3443
 msgid ""
 "Choose how to filter content for gallery processing and specify which "
 "pages, posts, or selectors to include or exclude."
@@ -2659,31 +3062,31 @@ msgstr ""
 "Выберите, как фильтровать контент для обработки галереи и укажите, какие "
 "страницы, записи или селекторы включать или исключать."
 
-#: class-ml-slider-lightbox.php:3457
+#: class-ml-slider-lightbox.php:3459
 msgid "Processing Mode"
 msgstr "Режим обработки"
 
-#: class-ml-slider-lightbox.php:3460
+#: class-ml-slider-lightbox.php:3462
 msgid "Process all content EXCEPT the items specified below"
 msgstr "Обрабатывать весь контент, ЗА ИСКЛЮЧЕНИЕМ указанных ниже элементов"
 
-#: class-ml-slider-lightbox.php:3463
+#: class-ml-slider-lightbox.php:3465
 msgid "ONLY process the items specified below"
 msgstr "Обрабатывать ТОЛЬКО указанные ниже элементы"
 
-#: class-ml-slider-lightbox.php:3470
+#: class-ml-slider-lightbox.php:3472
 msgid "Inclusion Mode"
 msgstr "Режим включения"
 
-#: class-ml-slider-lightbox.php:3474
+#: class-ml-slider-lightbox.php:3476
 msgid "Exclusion Mode"
 msgstr "Режим исключения"
 
-#: class-ml-slider-lightbox.php:3494
+#: class-ml-slider-lightbox.php:3496
 msgid "Images in post content"
 msgstr "Изображения в содержимом поста"
 
-#: class-ml-slider-lightbox.php:3495
+#: class-ml-slider-lightbox.php:3497
 msgid ""
 "When enabled, individual images without links and \"Enlarge to Click\" set "
 "in posts and pages will automatically open in the gallery."
@@ -2692,11 +3095,11 @@ msgstr ""
 "установленные в записях и страницах, будут автоматически открываться в "
 "галерее."
 
-#: class-ml-slider-lightbox.php:3511
+#: class-ml-slider-lightbox.php:3513
 msgid "Images and videos in widgets and sidebars"
 msgstr "Изображения и видео в виджетах и боковых панелях"
 
-#: class-ml-slider-lightbox.php:3512
+#: class-ml-slider-lightbox.php:3514
 msgid ""
 "When enabled, images and videos in widget areas will automatically open in "
 "the gallery."
@@ -2704,11 +3107,11 @@ msgstr ""
 "При включении изображения и видео в областях виджетов будут автоматически "
 "открываться в галерее."
 
-#: class-ml-slider-lightbox.php:3528
+#: class-ml-slider-lightbox.php:3530
 msgid "Gallery shortcodes and blocks"
 msgstr "Шорткоды и блоки галереи"
 
-#: class-ml-slider-lightbox.php:3529
+#: class-ml-slider-lightbox.php:3531
 msgid ""
 "When enabled, images in WordPress [gallery] shortcodes and Gutenberg "
 "Gallery blocks will automatically open in the gallery window."
@@ -2716,11 +3119,11 @@ msgstr ""
 "При включении изображения в шорткодах [gallery] WordPress и блоках "
 "Gutenberg Gallery будут автоматически открываться в окне галереи."
 
-#: class-ml-slider-lightbox.php:3545
+#: class-ml-slider-lightbox.php:3547
 msgid "Featured images"
 msgstr "Изображения для записи"
 
-#: class-ml-slider-lightbox.php:3546
+#: class-ml-slider-lightbox.php:3548
 msgid ""
 "When enabled, featured images (post thumbnails) will automatically open in "
 "the gallery when clicked."
@@ -2728,7 +3131,7 @@ msgstr ""
 "При включении изображения обложки (миниатюры записей) будут автоматически "
 "открываться в галерее при клике."
 
-#: class-ml-slider-lightbox.php:3555
+#: class-ml-slider-lightbox.php:3557
 msgid ""
 "Automatically open all MetaSlider slideshows in the gallery, overriding the "
 "per-slider setting."
@@ -2736,11 +3139,11 @@ msgstr ""
 "Автоматически открывайте все слайдшоу MetaSlider в галерее, переопределяя "
 "настройку для каждого слайдера."
 
-#: class-ml-slider-lightbox.php:3569
+#: class-ml-slider-lightbox.php:3571
 msgid "MetaSlider slideshows"
 msgstr "Слайдшоу MetaSlider"
 
-#: class-ml-slider-lightbox.php:3570
+#: class-ml-slider-lightbox.php:3572
 msgid ""
 "When enabled, all MetaSlider slideshows will open slides in the gallery "
 "window, overriding the per-slider setting."
@@ -2748,11 +3151,11 @@ msgstr ""
 "При включении все слайдшоу MetaSlider будут открывать слайды в окне "
 "галереи, переопределяя настройку для каждого слайдера."
 
-#: class-ml-slider-lightbox.php:3586
+#: class-ml-slider-lightbox.php:3588
 msgid "Videos in post content"
 msgstr "Видео в содержимом поста"
 
-#: class-ml-slider-lightbox.php:3587
+#: class-ml-slider-lightbox.php:3589
 msgid ""
 "When enabled, standalone video blocks (HTML5 videos, YouTube embeds, Vimeo "
 "embeds) in post/page content will automatically open in the gallery."
@@ -2761,7 +3164,7 @@ msgstr ""
 "встраивания Vimeo) в содержимом записей/страниц будут автоматически "
 "открываться в галерее."
 
-#: class-ml-slider-lightbox.php:3623
+#: class-ml-slider-lightbox.php:3625
 msgid ""
 "Background color for the gallery overlay. Dark colors work best for image "
 "viewing."
@@ -2769,7 +3172,7 @@ msgstr ""
 "Цвет фона для наложения галереи. Темные цвета лучше всего подходят для "
 "просмотра изображений."
 
-#: class-ml-slider-lightbox.php:3628
+#: class-ml-slider-lightbox.php:3630
 msgid ""
 "Background color for \"Open in Gallery\" buttons that appear on slides, "
 "images and videos."
@@ -2777,7 +3180,7 @@ msgstr ""
 "Цвет фона для кнопок \"Открыть в галерее\", которые появляются на слайдах, "
 "изображениях и видео."
 
-#: class-ml-slider-lightbox.php:3633
+#: class-ml-slider-lightbox.php:3635
 msgid ""
 "Text color for \"Open in Gallery\" buttons that appear on slides, images "
 "and videos."
@@ -2785,15 +3188,15 @@ msgstr ""
 "Цвет текста для кнопок \"Открыть в галерее\", которые появляются на "
 "слайдах, изображениях и видео."
 
-#: class-ml-slider-lightbox.php:3638
+#: class-ml-slider-lightbox.php:3640
 msgid "Background color when hovering over \"Open in Gallery\" buttons."
 msgstr "Цвет фона при наведении на кнопки \"Открыть в галерее\"."
 
-#: class-ml-slider-lightbox.php:3643
+#: class-ml-slider-lightbox.php:3645
 msgid "Text color when hovering over \"Open in Gallery\" buttons."
 msgstr "Цвет текста при наведении на кнопки \"Открыть в галерее\"."
 
-#: class-ml-slider-lightbox.php:3656
+#: class-ml-slider-lightbox.php:3658
 msgid ""
 "Custom text for gallery buttons. This text will appear on all \"Open in "
 "Gallery\" buttons throughout the site."
@@ -2801,16 +3204,16 @@ msgstr ""
 "Пользовательский текст для кнопок галереи. Этот текст будет отображаться на "
 "всех кнопках \"Открыть в галерее\" на сайте."
 
-#: class-ml-slider-lightbox.php:3669
-#: class-ml-slider-lightbox.php:3695
+#: class-ml-slider-lightbox.php:3671
+#: class-ml-slider-lightbox.php:3697
 msgid "Top Right (Default)"
 msgstr "Вверху справа (по умолчанию)"
 
-#: class-ml-slider-lightbox.php:3682
+#: class-ml-slider-lightbox.php:3684
 msgid "Choose where to position the close button (X) in the gallery overlay."
 msgstr "Выберите, где расположить кнопку закрытия (X) в наложении галереи."
 
-#: class-ml-slider-lightbox.php:3708
+#: class-ml-slider-lightbox.php:3710
 msgid ""
 "Choose where to position \"Open in Gallery\" buttons within slides, images, "
 "galleries, and videos."
@@ -2818,11 +3221,11 @@ msgstr ""
 "Выберите, где расположить кнопки \"Открыть в галерее\" в слайдах, "
 "изображениях, галереях и видео."
 
-#: class-ml-slider-lightbox.php:3713
+#: class-ml-slider-lightbox.php:3715
 msgid "Color for previous and next navigation arrows in the gallery."
 msgstr "Цвет стрелок навигации назад и вперед в галерее."
 
-#: class-ml-slider-lightbox.php:3718
+#: class-ml-slider-lightbox.php:3720
 msgid ""
 "Arrow color when hovering. Creates visual feedback when users move their "
 "mouse over the navigation arrows."
@@ -2830,11 +3233,11 @@ msgstr ""
 "Цвет стрелки при наведении. Создает визуальную обратную связь, когда "
 "пользователи перемещают курсор мыши над навигационными стрелками."
 
-#: class-ml-slider-lightbox.php:3723
+#: class-ml-slider-lightbox.php:3725
 msgid "Color for the close button (X) in the gallery."
 msgstr "Цвет кнопки закрытия (X) в галерее."
 
-#: class-ml-slider-lightbox.php:3728
+#: class-ml-slider-lightbox.php:3730
 msgid ""
 "Close button color when hovering. Creates visual feedback when users move "
 "their mouse over the close button."
@@ -2842,7 +3245,7 @@ msgstr ""
 "Цвет кнопки закрытия при наведении. Создает визуальную обратную связь, "
 "когда пользователи перемещают курсор мыши над кнопкой закрытия."
 
-#: class-ml-slider-lightbox.php:3733
+#: class-ml-slider-lightbox.php:3735
 msgid ""
 "Color for toolbar icons and counter text in the lightbox. Affects zoom, "
 "fullscreen icons (Pro), and image counter display."
@@ -2851,7 +3254,7 @@ msgstr ""
 "отображение иконок увеличения, полноэкранного режима (Pro) и счетчика "
 "изображений."
 
-#: class-ml-slider-lightbox.php:3738
+#: class-ml-slider-lightbox.php:3740
 msgid ""
 "Toolbar icon color when hovering. Creates visual feedback when users move "
 "their mouse over toolbar icons and counter."
@@ -2860,11 +3263,11 @@ msgstr ""
 "связь, когда пользователи перемещают курсор мыши над иконками панели "
 "инструментов и счетчиком."
 
-#: class-ml-slider-lightbox.php:3743
+#: class-ml-slider-lightbox.php:3745
 msgid "Background color for previous and next navigation arrow buttons."
 msgstr "Цвет фона для кнопок навигационных стрелок «назад» и «вперед»."
 
-#: class-ml-slider-lightbox.php:3748
+#: class-ml-slider-lightbox.php:3750
 msgid ""
 "Background color for arrow buttons when hovering. Creates visual feedback "
 "when users move their mouse over the arrows."
@@ -2872,11 +3275,11 @@ msgstr ""
 "Цвет фона для кнопок стрелок при наведении. Создает визуальную обратную "
 "связь, когда пользователи перемещают курсор мыши над стрелками."
 
-#: class-ml-slider-lightbox.php:3753
+#: class-ml-slider-lightbox.php:3755
 msgid "Background color for the close button (X) in the gallery."
 msgstr "Цвет фона для кнопки закрытия (X) в галерее."
 
-#: class-ml-slider-lightbox.php:3758
+#: class-ml-slider-lightbox.php:3760
 msgid ""
 "Background color for the close button when hovering. Creates visual "
 "feedback when users move their mouse over the close button."
@@ -2884,11 +3287,11 @@ msgstr ""
 "Цвет фона для кнопки закрытия при наведении. Создает визуальную обратную "
 "связь, когда пользователи перемещают курсор мыши над кнопкой закрытия."
 
-#: class-ml-slider-lightbox.php:3763
+#: class-ml-slider-lightbox.php:3765
 msgid "Background color for toolbar icons in the lightbox."
 msgstr "Цвет фона для значков панели инструментов в Lightbox."
 
-#: class-ml-slider-lightbox.php:3768
+#: class-ml-slider-lightbox.php:3770
 msgid ""
 "Background color for toolbar icons when hovering. Creates visual feedback "
 "when users move their mouse over toolbar icons."
@@ -2897,50 +3300,50 @@ msgstr ""
 "обратную связь, когда пользователи перемещают курсор мыши над значками "
 "панели инструментов."
 
-#: class-ml-slider-lightbox.php:3816
-#: class-ml-slider-lightbox.php:3829
-#: class-ml-slider-lightbox.php:3842
-#: class-ml-slider-lightbox.php:3940
-msgid "Icon Hover"
-msgstr "Значок при наведении"
-
-#: class-ml-slider-lightbox.php:3817
-#: class-ml-slider-lightbox.php:3830
-#: class-ml-slider-lightbox.php:3843
-#: class-ml-slider-lightbox.php:3924
-#: class-ml-slider-lightbox.php:3941
-msgid "Background"
-msgstr "Фон"
-
 #: class-ml-slider-lightbox.php:3818
 #: class-ml-slider-lightbox.php:3831
 #: class-ml-slider-lightbox.php:3844
-#: class-ml-slider-lightbox.php:3925
 #: class-ml-slider-lightbox.php:3942
+msgid "Icon Hover"
+msgstr "Значок при наведении"
+
+#: class-ml-slider-lightbox.php:3819
+#: class-ml-slider-lightbox.php:3832
+#: class-ml-slider-lightbox.php:3845
+#: class-ml-slider-lightbox.php:3926
+#: class-ml-slider-lightbox.php:3943
+msgid "Background"
+msgstr "Фон"
+
+#: class-ml-slider-lightbox.php:3820
+#: class-ml-slider-lightbox.php:3833
+#: class-ml-slider-lightbox.php:3846
+#: class-ml-slider-lightbox.php:3927
+#: class-ml-slider-lightbox.php:3944
 msgid "Background Hover"
 msgstr "Фон при наведении"
 
-#: class-ml-slider-lightbox.php:3861
+#: class-ml-slider-lightbox.php:3863
 msgid "Set the opacity of the gallery background (0 = transparent, 1 = opaque)."
 msgstr "Установите непрозрачность фона галереи (0 = прозрачный, 1 = непрозрачный)."
 
-#: class-ml-slider-lightbox.php:3870
+#: class-ml-slider-lightbox.php:3872
 msgid "Color of the progress bar shown during autoplay slideshows."
 msgstr "Цвет полосы прогресса, отображаемой во время слайд-шоу с автопроигрыванием."
 
-#: class-ml-slider-lightbox.php:3876
+#: class-ml-slider-lightbox.php:3878
 msgid "Border"
 msgstr "Граница"
 
-#: class-ml-slider-lightbox.php:3877
+#: class-ml-slider-lightbox.php:3879
 msgid "Border Active and Hover"
 msgstr "Граница активная и при наведении"
 
-#: class-ml-slider-lightbox.php:3889
+#: class-ml-slider-lightbox.php:3891
 msgid "Show navigation arrows in gallery"
 msgstr "Показать стрелки навигации в галерее"
 
-#: class-ml-slider-lightbox.php:3890
+#: class-ml-slider-lightbox.php:3892
 msgid ""
 "Display left/right arrows for navigation. Also enables keyboard navigation "
 "(← → keys, ESC to close). This is available for slideshows and image "
@@ -2950,15 +3353,15 @@ msgstr ""
 "клавиатуры (← → клавиши, ESC для закрытия). Это доступно для слайд-шоу и "
 "галерей изображений."
 
-#: class-ml-slider-lightbox.php:3899
+#: class-ml-slider-lightbox.php:3901
 msgid "Customize the gallery background and overlay appearance."
 msgstr "Настройте внешний вид фона галереи и наложения."
 
-#: class-ml-slider-lightbox.php:3904
+#: class-ml-slider-lightbox.php:3906
 msgid "Customize navigation icons (close, previous, next arrows) for gallery."
 msgstr "Настройте значки навигации (закрытие, стрелки назад и вперед) для галереи."
 
-#: class-ml-slider-lightbox.php:3909
+#: class-ml-slider-lightbox.php:3911
 msgid ""
 "Customize the \"Open in Gallery\" buttons that can be added to slides, "
 "images, galleries, and videos."
@@ -2966,15 +3369,15 @@ msgstr ""
 "Настройте кнопки \"Открыть в галерее\", которые можно добавить к слайдам, "
 "изображениям, галереям и видео."
 
-#: class-ml-slider-lightbox.php:3922
+#: class-ml-slider-lightbox.php:3924
 msgid "Text"
 msgstr "Текст"
 
-#: class-ml-slider-lightbox.php:3923
+#: class-ml-slider-lightbox.php:3925
 msgid "Text Hover"
 msgstr "Текст при наведении"
 
-#: class-ml-slider-lightbox.php:3948
+#: class-ml-slider-lightbox.php:3950
 msgid ""
 "Configure navigation and control options that apply to all MetaSlider "
 "galleries."
@@ -2982,15 +3385,15 @@ msgstr ""
 "Настройте параметры навигации и управления, которые применяются ко всем "
 "галереям MetaSlider."
 
-#: class-ml-slider-lightbox.php:3953
+#: class-ml-slider-lightbox.php:3955
 msgid "Help search engines understand the images in your galleries."
 msgstr "Помогите поисковым системам понять изображения в ваших галереях."
 
-#: class-ml-slider-lightbox.php:3964
+#: class-ml-slider-lightbox.php:3966
 msgid "Output SEO structured data for galleries"
 msgstr "Вывод структурированных данных SEO для галерей"
 
-#: class-ml-slider-lightbox.php:3965
+#: class-ml-slider-lightbox.php:3967
 msgid ""
 "Adds Schema.org ImageGallery markup so search engines can index your "
 "gallery images. Turn this off if your SEO plugin already outputs gallery "
@@ -3000,15 +3403,15 @@ msgstr ""
 "индексировать ваши изображения галереи. Отключите это, если ваш SEO плагин "
 "уже выводит структурированные данные галереи."
 
-#: class-ml-slider-lightbox.php:3971
+#: class-ml-slider-lightbox.php:3973
 msgid "Hear about new features and security releases for MetaSlider Gallery."
 msgstr "Узнайте о новых функциях и обновлениях безопасности для галереи MetaSlider."
 
-#: class-ml-slider-lightbox.php:3984
+#: class-ml-slider-lightbox.php:3986
 msgid "Email me about updates"
 msgstr "Сообщите мне об обновлениях"
 
-#: class-ml-slider-lightbox.php:3985
+#: class-ml-slider-lightbox.php:3987
 msgid ""
 "Occasional emails about new features and security releases. Unsubscribe at "
 "any time."
@@ -3016,17 +3419,17 @@ msgstr ""
 "Периодические письма о новых функциях и обновлениях безопасности. "
 "Отписаться в любой момент."
 
-#: class-ml-slider-lightbox.php:4047
+#: class-ml-slider-lightbox.php:4049
 msgid "Please enter a valid email address to receive updates."
 msgstr ""
 "Пожалуйста, введите действительный адрес электронной почты, чтобы получать "
 "обновления."
 
-#: class-ml-slider-lightbox.php:4071
+#: class-ml-slider-lightbox.php:4073
 msgid "You are subscribed. Check your inbox to confirm."
 msgstr "Вы подписаны. Проверьте свой почтовый ящик, чтобы подтвердить."
 
-#: class-ml-slider-lightbox.php:4081
+#: class-ml-slider-lightbox.php:4083
 msgid ""
 "Your preference was saved, but we could not add your address to the mailing "
 "list. Please check it and save again."
@@ -3034,11 +3437,11 @@ msgstr ""
 "Ваши предпочтения были сохранены, но мы не смогли добавить ваш адрес в "
 "список рассылки. Пожалуйста, проверьте его и сохраните снова."
 
-#: class-ml-slider-lightbox.php:4096
+#: class-ml-slider-lightbox.php:4098
 msgid "Show thumbnails"
 msgstr "Показать миниатюры"
 
-#: class-ml-slider-lightbox.php:4097
+#: class-ml-slider-lightbox.php:4099
 msgid ""
 "Display thumbnail images at the bottom of the gallery for easy navigation. "
 "This is available for slideshows and image galleries."
@@ -3046,16 +3449,16 @@ msgstr ""
 "Отображать миниатюры внизу галереи для удобной навигации. Это доступно для "
 "слайд-шоу и галерей изображений."
 
-#: class-ml-slider-lightbox.php:4110
+#: class-ml-slider-lightbox.php:4112
 #: class-ml-trigger-control.php:81
 msgid "How visitors open images"
 msgstr "Как посетители открывают изображения"
 
-#: class-ml-slider-lightbox.php:4133
+#: class-ml-slider-lightbox.php:4135
 msgid "Show captions"
 msgstr "Показать подписи"
 
-#: class-ml-slider-lightbox.php:4134
+#: class-ml-slider-lightbox.php:4136
 msgid ""
 "When enabled, display captions in the gallery window. This is available for "
 "slideshows, images, and image galleries."
@@ -3063,17 +3466,17 @@ msgstr ""
 "При включении отображать подписи в окне галереи. Это доступно для "
 "слайд-шоу, изображений и галерей изображений."
 
-#: class-ml-slider-lightbox.php:4141
+#: class-ml-slider-lightbox.php:4143
 msgid "Advanced lightbox features are available through MetaSlider Gallery Pro."
 msgstr "Расширенные функции lightbox доступны через MetaSlider Gallery Pro."
 
-#: class-ml-slider-lightbox.php:4143
+#: class-ml-slider-lightbox.php:4145
 msgid "Get a preview of the advanced features available in MetaSlider Gallery Pro."
 msgstr ""
 "Получите предварительный просмотр расширенных функций, доступных в "
 "MetaSlider Gallery Pro."
 
-#: class-ml-slider-lightbox.php:4146
+#: class-ml-slider-lightbox.php:4148
 msgid ""
 "These advanced LightGallery.js plugins are available in the Pro version "
 "with additional customization options."
@@ -3081,12 +3484,12 @@ msgstr ""
 "Эти расширенные плагины LightGallery.js доступны в Pro версии с "
 "дополнительными параметрами настройки."
 
-#: class-ml-slider-lightbox.php:4174
-#: class-ml-slider-lightbox.php:4175
+#: class-ml-slider-lightbox.php:4176
+#: class-ml-slider-lightbox.php:4177
 msgid "specific Pages"
 msgstr "конкретные страницы"
 
-#: class-ml-slider-lightbox.php:4177
+#: class-ml-slider-lightbox.php:4179
 msgid ""
 "Select pages where gallery should be disabled. Shows up to 100 most recent "
 "pages. Type to search."
@@ -3094,8 +3497,8 @@ msgstr ""
 "Выберите страницы, на которых галерея должна быть отключена. Показано до "
 "100 самых недавних страниц. Введите для поиска."
 
-#: class-ml-slider-lightbox.php:4177
-#: class-ml-slider-lightbox.php:4178
+#: class-ml-slider-lightbox.php:4179
+#: class-ml-slider-lightbox.php:4180
 msgid ""
 "Select pages where gallery should be enabled. Shows up to 100 most recent "
 "pages. Type to search."
@@ -3103,12 +3506,12 @@ msgstr ""
 "Выберите страницы, на которых галерея должна быть включена. Показано до 100 "
 "самых недавних страниц. Введите для поиска."
 
-#: class-ml-slider-lightbox.php:4222
-#: class-ml-slider-lightbox.php:4223
+#: class-ml-slider-lightbox.php:4224
+#: class-ml-slider-lightbox.php:4225
 msgid "specific Posts"
 msgstr "конкретные записи"
 
-#: class-ml-slider-lightbox.php:4225
+#: class-ml-slider-lightbox.php:4227
 msgid ""
 "Select posts where gallery should be disabled. Shows up to 100 most recent "
 "posts. Type to search."
@@ -3116,8 +3519,8 @@ msgstr ""
 "Выберите записи, на которых галерея должна быть отключена. Показано до 100 "
 "самых недавних записей. Введите для поиска."
 
-#: class-ml-slider-lightbox.php:4225
-#: class-ml-slider-lightbox.php:4226
+#: class-ml-slider-lightbox.php:4227
+#: class-ml-slider-lightbox.php:4228
 msgid ""
 "Select posts where gallery should be enabled. Shows up to 100 most recent "
 "posts. Type to search."
@@ -3125,45 +3528,45 @@ msgstr ""
 "Выберите записи, на которых галерея должна быть включена. Показано до 100 "
 "самых недавних записей. Введите для поиска."
 
-#: class-ml-slider-lightbox.php:4253
+#: class-ml-slider-lightbox.php:4255
 msgid "include"
 msgstr "включить"
 
-#: class-ml-slider-lightbox.php:4253
+#: class-ml-slider-lightbox.php:4255
 msgid "exclude"
 msgstr "исключить"
 
-#: class-ml-slider-lightbox.php:4293
+#: class-ml-slider-lightbox.php:4295
 #, php-format
 msgid "specific %s"
 msgstr "конкретный %s"
 
-#: class-ml-slider-lightbox.php:4294
+#: class-ml-slider-lightbox.php:4296
 #, php-format
 msgid "%s specific %s"
 msgstr "%s конкретный %s"
 
-#: class-ml-slider-lightbox.php:4296
-#: class-ml-slider-lightbox.php:4297
+#: class-ml-slider-lightbox.php:4298
+#: class-ml-slider-lightbox.php:4299
 #, php-format
 msgid "Shows up to 100 most recent %s. Type to search."
 msgstr "Показать до 100 самых последних %s. Начните вводить для поиска."
 
-#: class-ml-slider-lightbox.php:4345
-#: class-ml-slider-lightbox.php:4346
+#: class-ml-slider-lightbox.php:4347
+#: class-ml-slider-lightbox.php:4348
 msgid "specific post types"
 msgstr "конкретные типы записей"
 
-#: class-ml-slider-lightbox.php:4348
+#: class-ml-slider-lightbox.php:4350
 msgid "Select post types where gallery should be disabled entirely."
 msgstr "Выберите типы записей, для которых галерея должна быть полностью отключена."
 
-#: class-ml-slider-lightbox.php:4348
-#: class-ml-slider-lightbox.php:4349
+#: class-ml-slider-lightbox.php:4350
+#: class-ml-slider-lightbox.php:4351
 msgid "Select post types where gallery should be enabled entirely."
 msgstr "Выберите типы записей, для которых галерея должна быть полностью включена."
 
-#: class-ml-slider-lightbox.php:4386
+#: class-ml-slider-lightbox.php:4388
 msgid ""
 "CSS selectors for elements to exclude from gallery window (one per line). "
 "Examples:<br>.no-lightbox<br>.custom-gallery img<br>#sidebar .widget-area"
@@ -3172,11 +3575,11 @@ msgstr ""
 "одному на строку). Примеры:<br>.no-lightbox<br>.custom-gallery "
 "img<br>#sidebar .widget-area"
 
-#: class-ml-slider-lightbox.php:4409
+#: class-ml-slider-lightbox.php:4411
 msgid "Minimum Image Width"
 msgstr "Минимальная ширина изображения"
 
-#: class-ml-slider-lightbox.php:4412
+#: class-ml-slider-lightbox.php:4414
 msgid ""
 "Skip images narrower than this width (in pixels). Uses the displayed width, "
 "not the actual image file size. This is helpful for excluding small icons, "
@@ -3186,11 +3589,11 @@ msgstr ""
 "Использует отображаемую ширину, а не фактический размер файла изображения. "
 "Это полезно для исключения маленьких иконок, бейджей и кнопок."
 
-#: class-ml-slider-lightbox.php:4435
+#: class-ml-slider-lightbox.php:4437
 msgid "Minimum Image Height"
 msgstr "Минимальная высота изображения"
 
-#: class-ml-slider-lightbox.php:4438
+#: class-ml-slider-lightbox.php:4440
 msgid ""
 "Skip images shorter than this height (in pixels). Uses the displayed "
 "height, not the actual image file size. This is helpful for excluding small "
@@ -3200,8 +3603,8 @@ msgstr ""
 "Использует отображаемую высоту, а не фактический размер файла изображения. "
 "Это полезно для исключения маленьких иконок, бейджей и кнопок."
 
-#: class-ml-slider-lightbox.php:4454
-#: class-ml-slider-lightbox.php:4611
+#: class-ml-slider-lightbox.php:4456
+#: class-ml-slider-lightbox.php:4613
 msgid ""
 "Enhanced media handling and video playback features for professional "
 "galleries."
@@ -3209,16 +3612,16 @@ msgstr ""
 "Улучшенное управление медиа и функции воспроизведения видео для "
 "профессиональных галерей."
 
-#: class-ml-slider-lightbox.php:4461
+#: class-ml-slider-lightbox.php:4463
 msgid "Advanced features for professional lightbox implementations."
 msgstr "Расширенные функции для профессиональных реализаций Lightbox."
 
-#: class-ml-slider-lightbox.php:4472
-#: class-ml-slider-lightbox.php:4685
+#: class-ml-slider-lightbox.php:4474
+#: class-ml-slider-lightbox.php:4687
 msgid "Enable Zoom"
 msgstr "Включить зум"
 
-#: class-ml-slider-lightbox.php:4473
+#: class-ml-slider-lightbox.php:4475
 msgid ""
 "Double-click to zoom, zoom controls, mouse wheel zoom, and zoom-to-fit "
 "options."
@@ -3226,12 +3629,12 @@ msgstr ""
 "Двойной клик для увеличения, элементы управления зумом, увеличение с "
 "помощью колеса мыши и параметры подгонки по размеру."
 
-#: class-ml-slider-lightbox.php:4483
-#: class-ml-slider-lightbox.php:4692
+#: class-ml-slider-lightbox.php:4485
+#: class-ml-slider-lightbox.php:4694
 msgid "Enable Fullscreen"
 msgstr "Включить полноэкранный режим"
 
-#: class-ml-slider-lightbox.php:4484
+#: class-ml-slider-lightbox.php:4486
 msgid ""
 "Native HTML5 fullscreen support with keyboard shortcuts (F key) for "
 "immersive viewing."
@@ -3239,12 +3642,12 @@ msgstr ""
 "Нативная поддержка полноэкранного режима HTML5 с клавиатурными сокращениями "
 "(клавиша F) для погружающего просмотра."
 
-#: class-ml-slider-lightbox.php:4494
-#: class-ml-slider-lightbox.php:4699
+#: class-ml-slider-lightbox.php:4496
+#: class-ml-slider-lightbox.php:4701
 msgid "Enable Rotate"
 msgstr "Включить поворот"
 
-#: class-ml-slider-lightbox.php:4495
+#: class-ml-slider-lightbox.php:4497
 msgid ""
 "Rotate images clockwise/anticlockwise, flip horizontal/vertical with "
 "toolbar controls."
@@ -3253,11 +3656,11 @@ msgstr ""
 "переворачивать горизонтально/вертикально с помощью элементов управления на "
 "панели инструментов."
 
-#: class-ml-slider-lightbox.php:4505
+#: class-ml-slider-lightbox.php:4507
 msgid "Enable Video"
 msgstr "Включить видео"
 
-#: class-ml-slider-lightbox.php:4506
+#: class-ml-slider-lightbox.php:4508
 msgid ""
 "Enhanced video support for YouTube, Vimeo, HTML5 videos with autoplay and "
 "quality controls."
@@ -3265,13 +3668,13 @@ msgstr ""
 "Улучшенная поддержка видео для YouTube, Vimeo, HTML5 видео с автозапуском и "
 "контролем качества."
 
-#: class-ml-slider-lightbox.php:4516
-#: class-ml-slider-lightbox.php:4734
-#: class-ml-slider-lightbox.php:4889
+#: class-ml-slider-lightbox.php:4518
+#: class-ml-slider-lightbox.php:4736
+#: class-ml-slider-lightbox.php:4891
 msgid "Enable Unique Image URLs"
 msgstr "Включить уникальные URL-адреса изображений"
 
-#: class-ml-slider-lightbox.php:4517
+#: class-ml-slider-lightbox.php:4519
 msgid ""
 "Unique URLs for each gallery image with browser back/forward navigation "
 "support."
@@ -3279,21 +3682,21 @@ msgstr ""
 "Уникальные URL-адреса для каждого изображения в галерее с поддержкой "
 "навигации назад/вперед в браузере."
 
-#: class-ml-slider-lightbox.php:4527
-#: class-ml-slider-lightbox.php:4741
+#: class-ml-slider-lightbox.php:4529
+#: class-ml-slider-lightbox.php:4743
 msgid "Enable Autoplay"
 msgstr "Включить автовоспроизведение"
 
-#: class-ml-slider-lightbox.php:4528
+#: class-ml-slider-lightbox.php:4530
 msgid "Automatically advance through media in the gallery."
 msgstr "Автоматически переключаться между медиа в галерее."
 
-#: class-ml-slider-lightbox.php:4538
-#: class-ml-slider-lightbox.php:4713
+#: class-ml-slider-lightbox.php:4540
+#: class-ml-slider-lightbox.php:4715
 msgid "Enable Share"
 msgstr "Включить совместное использование"
 
-#: class-ml-slider-lightbox.php:4539
+#: class-ml-slider-lightbox.php:4541
 msgid ""
 "Social media sharing buttons for Facebook, Twitter, Pinterest, and direct "
 "URL sharing."
@@ -3301,17 +3704,17 @@ msgstr ""
 "Кнопки для совместного использования в социальных сетях для Facebook, "
 "Twitter, Pinterest и прямой URL."
 
-#: class-ml-slider-lightbox.php:4549
-#: class-ml-slider-lightbox.php:4720
+#: class-ml-slider-lightbox.php:4551
+#: class-ml-slider-lightbox.php:4722
 msgid "Enable Pager"
 msgstr "Включить навигацию по страницам"
 
-#: class-ml-slider-lightbox.php:4550
+#: class-ml-slider-lightbox.php:4552
 msgid "Minimal pagination dots for clean navigation without thumbnail previews."
 msgstr "Минимальные точки навигации для чистой навигации без эскизов."
 
-#: class-ml-slider-lightbox.php:4606
-#: class-ml-slider-lightbox.php:4681
+#: class-ml-slider-lightbox.php:4608
+#: class-ml-slider-lightbox.php:4683
 msgid ""
 "Professional zoom and image interaction controls for enhanced user "
 "experience."
@@ -3319,24 +3722,24 @@ msgstr ""
 "Профессиональные элементы управления увеличением и взаимодействием с "
 "изображениями для повышения удобства использования."
 
-#: class-ml-slider-lightbox.php:4616
-#: class-ml-slider-lightbox.php:4709
+#: class-ml-slider-lightbox.php:4618
+#: class-ml-slider-lightbox.php:4711
 msgid "Social sharing and navigation enhancements to increase engagement."
 msgstr "Улучшения для социальных сетей и навигации для увеличения вовлеченности."
 
-#: class-ml-slider-lightbox.php:4621
-#: class-ml-slider-lightbox.php:4730
+#: class-ml-slider-lightbox.php:4623
+#: class-ml-slider-lightbox.php:4732
 msgid "Advanced functionality including URL management and automation features."
 msgstr ""
 "Расширенная функциональность, включая управление URL и функции "
 "автоматизации."
 
-#: class-ml-slider-lightbox.php:4633
+#: class-ml-slider-lightbox.php:4635
 msgid "This feature is available in MetaSlider Gallery Pro"
 msgstr "Эта функция доступна в MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:4686
-#: class-ml-slider-lightbox.php:4858
+#: class-ml-slider-lightbox.php:4688
+#: class-ml-slider-lightbox.php:4860
 msgid ""
 "Allow users to zoom in and out with double-click, mouse wheel, and zoom "
 "controls."
@@ -3344,50 +3747,50 @@ msgstr ""
 "Позвольте пользователям увеличивать и уменьшать масштаб с помощью двойного "
 "щелчка, колеса мыши и элементов управления масштабированием."
 
-#: class-ml-slider-lightbox.php:4688
+#: class-ml-slider-lightbox.php:4690
 msgid "Zoom controls are available in MetaSlider Gallery Pro"
 msgstr "Элементы управления масштабированием доступны в MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:4693
+#: class-ml-slider-lightbox.php:4695
 msgid "Native HTML5 fullscreen mode for immersive image viewing."
 msgstr ""
 "Режим полноэкранного отображения на основе HTML5 для погружающего просмотра "
 "изображений."
 
-#: class-ml-slider-lightbox.php:4695
+#: class-ml-slider-lightbox.php:4697
 msgid "Fullscreen mode is available in MetaSlider Gallery Pro"
 msgstr "Режим полноэкранного отображения доступен в MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:4700
-#: class-ml-slider-lightbox.php:4874
+#: class-ml-slider-lightbox.php:4702
+#: class-ml-slider-lightbox.php:4876
 msgid "Rotate images clockwise/anticlockwise and flip horizontal/vertical."
 msgstr ""
 "Поворачивайте изображения по часовой стрелке/против часовой стрелки и "
 "переворачивайте горизонтально/вертикально."
 
-#: class-ml-slider-lightbox.php:4702
+#: class-ml-slider-lightbox.php:4704
 msgid "Image rotation is available in MetaSlider Gallery Pro"
 msgstr "Поворот изображений доступен в MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:4714
+#: class-ml-slider-lightbox.php:4716
 msgid "Built-in social media sharing for Facebook, Twitter, and Pinterest."
 msgstr "Встроенный обмен в социальных сетях для Facebook, Twitter и Pinterest."
 
-#: class-ml-slider-lightbox.php:4716
+#: class-ml-slider-lightbox.php:4718
 msgid "Social sharing is available in MetaSlider Gallery Pro"
 msgstr "Обмен в социальных сетях доступен в MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:4721
-#: class-ml-slider-lightbox.php:4906
+#: class-ml-slider-lightbox.php:4723
+#: class-ml-slider-lightbox.php:4908
 msgid "Minimal pagination dots instead of thumbnails for a cleaner interface."
 msgstr "Минимальные точки навигации вместо эскизов для более чистого интерфейса."
 
-#: class-ml-slider-lightbox.php:4723
+#: class-ml-slider-lightbox.php:4725
 msgid "Pager pagination is available in MetaSlider Gallery Pro"
 msgstr "Пагинация с помощью пейджера доступна в MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:4735
-#: class-ml-slider-lightbox.php:4890
+#: class-ml-slider-lightbox.php:4737
+#: class-ml-slider-lightbox.php:4892
 msgid ""
 "Generate unique URLs for each gallery image with browser back/forward "
 "navigation."
@@ -3395,98 +3798,98 @@ msgstr ""
 "Генерируйте уникальные URL для каждого изображения галереи с помощью "
 "навигации назад/вперед в браузере."
 
-#: class-ml-slider-lightbox.php:4737
+#: class-ml-slider-lightbox.php:4739
 msgid "Unique Image URLs are available in MetaSlider Gallery Pro"
 msgstr "Уникальные URL изображений доступны в MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:4742
-#: class-ml-slider-lightbox.php:4898
+#: class-ml-slider-lightbox.php:4744
+#: class-ml-slider-lightbox.php:4900
 msgid "Automatic slideshow with timing controls and progress bar."
 msgstr ""
 "Автоматическая презентация с элементами управления временем и индикатором "
 "прогресса."
 
-#: class-ml-slider-lightbox.php:4744
+#: class-ml-slider-lightbox.php:4746
 msgid "Autoplay is available in MetaSlider Gallery Pro"
 msgstr "Автоигра доступна в MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:4748
+#: class-ml-slider-lightbox.php:4750
 msgid "Enable Image Protection"
 msgstr "Включить защиту изображений"
 
-#: class-ml-slider-lightbox.php:4751
+#: class-ml-slider-lightbox.php:4753
 msgid "Image protection is available in MetaSlider Gallery Pro"
 msgstr "Защита изображений доступна в MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:4768
+#: class-ml-slider-lightbox.php:4770
 msgid "Features"
 msgstr "Функции"
 
-#: class-ml-slider-lightbox.php:4769
+#: class-ml-slider-lightbox.php:4771
 msgid "Free"
 msgstr "Бесплатно"
 
-#: class-ml-slider-lightbox.php:4770
+#: class-ml-slider-lightbox.php:4772
 msgid "Pro"
 msgstr "Профессиональная версия"
 
-#: class-ml-slider-lightbox.php:4776
-#: class-ml-slider-lightbox.php:4971
+#: class-ml-slider-lightbox.php:4778
+#: class-ml-slider-lightbox.php:4973
 msgid "Installed"
 msgstr "Установлено"
 
-#: class-ml-slider-lightbox.php:4779
-#: class-ml-slider-lightbox.php:4974
+#: class-ml-slider-lightbox.php:4781
+#: class-ml-slider-lightbox.php:4976
 msgid "Upgrade now"
 msgstr "Обновить сейчас"
 
-#: class-ml-slider-lightbox.php:4785
+#: class-ml-slider-lightbox.php:4787
 msgid "Automatic lightbox for images"
 msgstr "Автоматическая lightbox для изображений"
 
-#: class-ml-slider-lightbox.php:4786
+#: class-ml-slider-lightbox.php:4788
 msgid "Automatically enable lightbox for all images on your site."
 msgstr "Автоматически включить lightbox для всех изображений на вашем сайте."
 
-#: class-ml-slider-lightbox.php:4793
+#: class-ml-slider-lightbox.php:4795
 msgid "MetaSlider integration"
 msgstr "Интеграция с MetaSlider"
 
-#: class-ml-slider-lightbox.php:4794
+#: class-ml-slider-lightbox.php:4796
 msgid "Seamless integration with MetaSlider slideshows."
 msgstr "Бесшовная интеграция с слайд-шоу MetaSlider."
 
-#: class-ml-slider-lightbox.php:4801
+#: class-ml-slider-lightbox.php:4803
 msgid "WordPress gallery support"
 msgstr "Поддержка галерей WordPress"
 
-#: class-ml-slider-lightbox.php:4802
+#: class-ml-slider-lightbox.php:4804
 msgid "Support for WordPress native galleries and blocks."
 msgstr "Поддержка нативных галерей и блоков WordPress."
 
-#: class-ml-slider-lightbox.php:4809
+#: class-ml-slider-lightbox.php:4811
 msgid "Appearance customization"
 msgstr "Настройка внешнего вида"
 
-#: class-ml-slider-lightbox.php:4810
+#: class-ml-slider-lightbox.php:4812
 msgid "Customize colors, opacity, and button styles."
 msgstr "Настройка цветов, прозрачности и стилей кнопок."
 
-#: class-ml-slider-lightbox.php:4817
+#: class-ml-slider-lightbox.php:4819
 msgid "Gallery builder &amp; layouts"
 msgstr "Конструктор галерей &amp; макеты"
 
-#: class-ml-slider-lightbox.php:4818
+#: class-ml-slider-lightbox.php:4820
 msgid ""
 "Build galleries with Grid, Masonry, Justified, Carousel, and Showcase "
 "layouts."
 msgstr "Создавайте галереи с макетами Grid, Masonry, Justified, Carousel и Showcase."
 
-#: class-ml-slider-lightbox.php:4825
+#: class-ml-slider-lightbox.php:4827
 msgid "Responsive columns"
 msgstr "Отзывчивые колонки"
 
-#: class-ml-slider-lightbox.php:4826
+#: class-ml-slider-lightbox.php:4828
 msgid ""
 "Set the number of columns for desktop, laptop, tablet and mobile, with "
 "adjustable spacing."
@@ -3494,19 +3897,19 @@ msgstr ""
 "Установите количество столбцов для настольных ПК, ноутбуков, планшетов и "
 "мобильных устройств с регулируемыми промежутками."
 
-#: class-ml-slider-lightbox.php:4833
+#: class-ml-slider-lightbox.php:4835
 msgid "Image captions"
 msgstr "Подписи к изображениям"
 
-#: class-ml-slider-lightbox.php:4834
+#: class-ml-slider-lightbox.php:4836
 msgid "Show image captions in the gallery grid and the gallery window."
 msgstr "Показать подписи к изображениям в сетке галереи и в окне галереи."
 
-#: class-ml-slider-lightbox.php:4841
+#: class-ml-slider-lightbox.php:4843
 msgid "Video galleries"
 msgstr "Видеогалереи"
 
-#: class-ml-slider-lightbox.php:4842
+#: class-ml-slider-lightbox.php:4844
 msgid ""
 "Add uploaded videos and Livid.com links alongside images, with poster "
 "images and playback controls."
@@ -3514,35 +3917,35 @@ msgstr ""
 "Добавьте загруженные видео и ссылки на Livid.com вместе с изображениями, с "
 "постерными изображениями и элементами управления воспроизведением."
 
-#: class-ml-slider-lightbox.php:4849
+#: class-ml-slider-lightbox.php:4851
 msgid "Thumbnail navigation"
 msgstr "Навигация по миниатюрам"
 
-#: class-ml-slider-lightbox.php:4850
+#: class-ml-slider-lightbox.php:4852
 msgid "Display a strip of thumbnails for quick navigation between media items."
 msgstr "Отобразить полосу миниатюр для быстрого переключения между медиа-элементами."
 
-#: class-ml-slider-lightbox.php:4857
+#: class-ml-slider-lightbox.php:4859
 msgid "Zoom controls"
 msgstr "Управление зумом"
 
-#: class-ml-slider-lightbox.php:4865
+#: class-ml-slider-lightbox.php:4867
 msgid "Fullscreen mode"
 msgstr "Режим полного экрана"
 
-#: class-ml-slider-lightbox.php:4866
+#: class-ml-slider-lightbox.php:4868
 msgid "Native HTML5 fullscreen for immersive image viewing."
 msgstr "Нативный HTML5 полный экран для погружающего просмотра изображений."
 
-#: class-ml-slider-lightbox.php:4873
+#: class-ml-slider-lightbox.php:4875
 msgid "Rotate and flip images"
 msgstr "Поворот и переворот изображений"
 
-#: class-ml-slider-lightbox.php:4881
+#: class-ml-slider-lightbox.php:4883
 msgid "Social media sharing"
 msgstr "Поделиться в социальных сетях"
 
-#: class-ml-slider-lightbox.php:4882
+#: class-ml-slider-lightbox.php:4884
 msgid ""
 "Built-in sharing for Facebook, Twitter / X, Pinterest, LinkedIn, email, or "
 "a copied link."
@@ -3550,25 +3953,25 @@ msgstr ""
 "Встроенный обмен для Facebook, Twitter / X, Pinterest, LinkedIn, "
 "электронной почты или скопированной ссылки."
 
-#: class-ml-slider-lightbox.php:4897
+#: class-ml-slider-lightbox.php:4899
 msgid "Autoplay slideshow"
 msgstr "Автовоспроизведение слайд-шоу"
 
-#: class-ml-slider-lightbox.php:4905
+#: class-ml-slider-lightbox.php:4907
 msgid "Pager navigation"
 msgstr "Навигация по страницам"
 
-#: class-ml-slider-lightbox.php:4913
+#: class-ml-slider-lightbox.php:4915
 msgid "Before &amp; After layout"
 msgstr "Макет «До и После»"
 
-#: class-ml-slider-lightbox.php:4914
+#: class-ml-slider-lightbox.php:4916
 msgid "Drag a divider to compare two images, side by side or top and bottom."
 msgstr ""
 "Перетащите разделитель, чтобы сравнить два изображения, рядом или сверху "
 "вниз."
 
-#: class-ml-slider-lightbox.php:4922
+#: class-ml-slider-lightbox.php:4924
 msgid ""
 "Let visitors heart images, with the count shared across every gallery using "
 "that image."
@@ -3576,31 +3979,31 @@ msgstr ""
 "Позвольте посетителям ставить «сердечки» на изображения, с учетом "
 "количества, отображаемого во всех галереях, использующих это изображение."
 
-#: class-ml-slider-lightbox.php:4929
+#: class-ml-slider-lightbox.php:4931
 msgid "Download sizes"
 msgstr "Размеры загрузки"
 
-#: class-ml-slider-lightbox.php:4930
+#: class-ml-slider-lightbox.php:4932
 msgid "Offer visitors a choice of image sizes to download."
 msgstr "Предложите посетителям выбор размеров изображений для загрузки."
 
-#: class-ml-slider-lightbox.php:4937
+#: class-ml-slider-lightbox.php:4939
 msgid "Photo metadata"
 msgstr "Метаданные фото"
 
-#: class-ml-slider-lightbox.php:4938
+#: class-ml-slider-lightbox.php:4940
 msgid "Show the camera settings a photo was taken with beneath its caption."
 msgstr "Показать настройки камеры, с которой было сделано фото, под его подписью."
 
-#: class-ml-slider-lightbox.php:4945
+#: class-ml-slider-lightbox.php:4947
 msgid "Image protection"
 msgstr "Защита изображений"
 
-#: class-ml-slider-lightbox.php:4953
+#: class-ml-slider-lightbox.php:4955
 msgid "Watermarking"
 msgstr "Водяные знаки"
 
-#: class-ml-slider-lightbox.php:4954
+#: class-ml-slider-lightbox.php:4956
 msgid ""
 "Overlay your logo on lightbox images, with position, size and opacity "
 "controls."
@@ -3608,23 +4011,23 @@ msgstr ""
 "Наложите свой логотип на изображения в лайтбоксе с элементами управления "
 "позицией, размером и прозрачностью."
 
-#: class-ml-slider-lightbox.php:4961
+#: class-ml-slider-lightbox.php:4963
 msgid "Premium support"
 msgstr "Премиум поддержка"
 
-#: class-ml-slider-lightbox.php:4962
+#: class-ml-slider-lightbox.php:4964
 msgid "Have your specific queries addressed directly by our experts."
 msgstr "Ваши конкретные запросы будут рассмотрены напрямую нашими экспертами."
 
-#: class-ml-slider-lightbox.php:6759
+#: class-ml-slider-lightbox.php:6826
 msgid "Configure how the lightbox interacts with WordPress built-in features."
 msgstr "Настройте, как lightbox взаимодействует со встроенными функциями WordPress."
 
-#: class-ml-slider-lightbox.php:6774
+#: class-ml-slider-lightbox.php:6841
 msgid "Override WordPress \"Enlarge on Click\" Setting"
 msgstr "Переопределить настройку \"Увеличить при нажатии\" WordPress"
 
-#: class-ml-slider-lightbox.php:6775
+#: class-ml-slider-lightbox.php:6842
 msgid ""
 "When enabled, disables WordPress built-in gallery window and uses "
 "MetaSlider Gallery for images set to \"Enlarge on Click\". When disabled, "
@@ -3635,11 +4038,11 @@ msgstr ""
 "клике\". Когда отключено, соблюдает настройки WordPress и пропускает "
 "изображения, установленные на \"Увеличить при клике\"."
 
-#: class-ml-slider-lightbox.php:6791
+#: class-ml-slider-lightbox.php:6858
 msgid "Override \"Link to Image File\" Setting"
 msgstr "Переопределить настройку \"Ссылка на файл изображения\""
 
-#: class-ml-slider-lightbox.php:6792
+#: class-ml-slider-lightbox.php:6859
 msgid ""
 "When enabled, uses MetaSlider Gallery for images linked to their full-size "
 "image file (commonly set via \"Link to Image File\" in the block editor). "
@@ -3650,11 +4053,11 @@ msgstr ""
 "\"Ссылка на файл изображения\" в редакторе блоков). Когда отключено, "
 "соблюдает оригинальное поведение ссылки."
 
-#: class-ml-slider-lightbox.php:6823
+#: class-ml-slider-lightbox.php:6890
 msgid "Exclude Post Types from Manual Processing"
 msgstr "Исключить типы записей из ручной обработки"
 
-#: class-ml-slider-lightbox.php:6826
+#: class-ml-slider-lightbox.php:6893
 msgid ""
 "Select post types where Manual options should NOT work. For example, select "
 "\"Products (product)\" to disable the gallery on WooCommerce product pages "
@@ -3664,11 +4067,11 @@ msgstr ""
 "Например, выберите \"Продукты (product)\", чтобы отключить галерею на "
 "страницах продуктов WooCommerce, сохраняя ее активной в других местах."
 
-#: class-ml-slider-lightbox.php:6850
+#: class-ml-slider-lightbox.php:6917
 msgid "How to use: WordPress \"Enlarge on Click\""
 msgstr "Как использовать: \"Увеличить при нажатии\" WordPress"
 
-#: class-ml-slider-lightbox.php:6852
+#: class-ml-slider-lightbox.php:6919
 msgid ""
 "WordPress has a built-in \"Enlarge on Click\" feature for images. Here's "
 "how to enable it:"
@@ -3676,59 +4079,59 @@ msgstr ""
 "WordPress имеет встроенную функцию \"Увеличить при нажатии\" для "
 "изображений. Вот как ее включить:"
 
-#: class-ml-slider-lightbox.php:6854
-#: class-ml-slider-lightbox.php:6867
+#: class-ml-slider-lightbox.php:6921
+#: class-ml-slider-lightbox.php:6934
 msgid "Select an image in the block editor."
 msgstr "Выберите изображение в редакторе блоков."
 
-#: class-ml-slider-lightbox.php:6855
-#: class-ml-slider-lightbox.php:6868
+#: class-ml-slider-lightbox.php:6922
+#: class-ml-slider-lightbox.php:6935
 msgid "In the block toolbar, click on the Link icon."
 msgstr "В панели инструментов блока нажмите на значок ссылки."
 
-#: class-ml-slider-lightbox.php:6856
+#: class-ml-slider-lightbox.php:6923
 msgid "Select \"Enlarge on click\"."
 msgstr "Выберите \"Увеличить при нажатии\"."
 
-#: class-ml-slider-lightbox.php:6862
+#: class-ml-slider-lightbox.php:6929
 msgid "How to use: \"Link to Image File\""
 msgstr "Как использовать: \"Ссылка на файл изображения\""
 
-#: class-ml-slider-lightbox.php:6864
+#: class-ml-slider-lightbox.php:6931
 msgid "You can link images directly to their full-size media file. Here's how:"
 msgstr ""
 "Вы можете связать изображения напрямую с их файлом медиа в полном размере. "
 "Вот как:"
 
-#: class-ml-slider-lightbox.php:6865
+#: class-ml-slider-lightbox.php:6932
 msgid "For the Block Editor:"
 msgstr "Для редактора блоков:"
 
-#: class-ml-slider-lightbox.php:6869
+#: class-ml-slider-lightbox.php:6936
 msgid "Choose \"Link to image file\"."
 msgstr "Выберите \"Ссылка на файл изображения\"."
 
-#: class-ml-slider-lightbox.php:6871
+#: class-ml-slider-lightbox.php:6938
 msgid "For the Classic Editor:"
 msgstr "Для классического редактора:"
 
-#: class-ml-slider-lightbox.php:6873
+#: class-ml-slider-lightbox.php:6940
 msgid "Select an image."
 msgstr "Выберите изображение."
 
-#: class-ml-slider-lightbox.php:6874
+#: class-ml-slider-lightbox.php:6941
 msgid "In the image toolbar, click on the Edit icon."
 msgstr "В панели инструментов изображения нажмите на значок редактирования."
 
-#: class-ml-slider-lightbox.php:6875
+#: class-ml-slider-lightbox.php:6942
 msgid "Choose \"Media File\" on the \"Link To\" dropdown."
 msgstr "Выберите \"Медиафайл\" в выпадающем списке \"Ссылка на\"."
 
-#: class-ml-slider-lightbox.php:6881
+#: class-ml-slider-lightbox.php:6948
 msgid "How to use: CSS Class Method (Advanced)"
 msgstr "Как использовать: Метод CSS-класса (Дополнительно)"
 
-#: class-ml-slider-lightbox.php:6883
+#: class-ml-slider-lightbox.php:6950
 msgid ""
 "For developers: Add the <code>ml-lightbox-enabled</code> class to enable "
 "MetaSlider Gallery on any element containing images."
@@ -3736,29 +4139,239 @@ msgstr ""
 "Для разработчиков: Добавьте класс <code>ml-lightbox-enabled</code>, чтобы "
 "включить галерею MetaSlider на любом элементе, содержащем изображения."
 
-#: class-ml-slider-lightbox.php:6884
+#: class-ml-slider-lightbox.php:6951
 msgid "Method 1: Block Editor Additional CSS Classes"
 msgstr "Метод 1: Дополнительные CSS-классы блока редактора"
 
-#: class-ml-slider-lightbox.php:6886
+#: class-ml-slider-lightbox.php:6953
 msgid "Select an image or gallery block."
 msgstr "Выберите блок с изображением или галереей."
 
-#: class-ml-slider-lightbox.php:6887
+#: class-ml-slider-lightbox.php:6954
 msgid "In the block settings sidebar, scroll to \"Advanced\"."
 msgstr "В боковой панели настроек блока прокрутите до \"Дополнительно\"."
 
-#: class-ml-slider-lightbox.php:6888
+#: class-ml-slider-lightbox.php:6955
 msgid "Add <code>ml-lightbox-enabled</code> to \"Additional CSS class(es)\"."
 msgstr "Добавьте <code>ml-lightbox-enabled</code> в \"Дополнительный CSS-класс(ы)\"."
 
-#: class-ml-slider-lightbox.php:6890
+#: class-ml-slider-lightbox.php:6957
 msgid "Method 2: HTML/Code"
 msgstr "Метод 2: HTML/Код"
 
-#: class-ml-slider-lightbox.php:6891
+#: class-ml-slider-lightbox.php:6958
 msgid "For custom HTML or theme developers, add the class directly:"
 msgstr "Для разработчиков пользовательского HTML или тем, добавьте класс напрямую:"
+
+#: import/class-ml-gallery-import-source.php:87
+#. translators: %s: name of another gallery plugin, e.g. "FooGallery"
+#, php-format
+msgid "%s is not active. Activate it to import its galleries."
+msgstr "%s не активен. Активируйте его, чтобы импортировать его галереи."
+
+#: import/class-ml-gallery-import.php:186
+#, fuzzy
+msgid "Import Galleries"
+msgstr "Ваши галереи"
+
+#: import/class-ml-gallery-import.php:187
+#: import/class-ml-gallery-import.php:407
+#, fuzzy
+msgid "Import"
+msgstr "Импортируем…"
+
+#: import/class-ml-gallery-import.php:253
+#: import/class-ml-gallery-import.php:402
+#, fuzzy
+msgid "Imported"
+msgstr "Импортировано"
+
+#: import/class-ml-gallery-import.php:254
+#, fuzzy
+msgid "Import failed"
+msgstr "Импортировано"
+
+#: import/class-ml-gallery-import.php:255
+#: import/class-ml-gallery-import.php:404
+msgid "Edit"
+msgstr "Изменить"
+
+#: import/class-ml-gallery-import.php:257
+#. translators: %s: gallery title
+#, php-format
+msgid ""
+"Congratulations! Your import is finished. \"%s\" is now a MetaSlider "
+"Gallery."
+msgstr "Поздравляем! Импорт завершён. «%s» теперь является галереей MetaSlider."
+
+#: import/class-ml-gallery-import.php:258
+#, fuzzy
+msgid "Edit your new gallery"
+msgstr "Редактировать галерею"
+
+#: import/class-ml-gallery-import.php:259
+#, fuzzy
+msgid "Dismiss this notice."
+msgstr "Закрыть это уведомление"
+
+#: import/class-ml-gallery-import.php:260
+#, fuzzy
+msgid "Import this gallery into MetaSlider Gallery?"
+msgstr "Защита изображений доступна в MetaSlider Gallery Pro"
+
+#: import/class-ml-gallery-import.php:305
+#, fuzzy
+msgid "Import from other gallery plugins"
+msgstr "Импорт из папки сервера"
+
+#: import/class-ml-gallery-import.php:306
+msgid "(Beta)"
+msgstr "(Бета-версия)"
+
+#: import/class-ml-gallery-import.php:312
+#, fuzzy
+msgid "Galleries found on this site"
+msgstr "Галерей не найдено в корзине."
+
+#: import/class-ml-gallery-import.php:313
+msgid ""
+"Bring galleries from other gallery plugins into MetaSlider Gallery. Click "
+"Import to copy a gallery and its images into MetaSlider Gallery. The "
+"original stays untouched."
+msgstr ""
+"Перенесите галереи из других плагинов галерей в галерею MetaSlider. Нажмите "
+"«Импортировать», чтобы скопировать галерею и её изображения в MetaSlider. "
+"Исходная галерея останется нетронутой."
+
+#: import/class-ml-gallery-import.php:317
+#. translators: %s: list of gallery plugin names.
+#, php-format
+msgid "Supported plugins: %s."
+msgstr "Поддерживаемые плагины: %s."
+
+#: import/class-ml-gallery-import.php:320
+msgid ""
+"Images already in the Media Library are reused. Images from NextGEN Gallery "
+"and Photo Gallery by 10Web are copied into the Media Library."
+msgstr ""
+"Изображения, уже имеющиеся в медиатеке, будут использованы повторно. "
+"Изображения из NextGEN Gallery и Photo Gallery by 10Web копируются в "
+"медиатеку."
+
+#: import/class-ml-gallery-import.php:323
+msgid "Problem with an import?"
+msgstr "Возникла проблема с импортом?"
+
+#: import/class-ml-gallery-import.php:325
+#, fuzzy
+msgid "Contact support"
+msgstr "свяжитесь с поддержкой"
+
+#: import/class-ml-gallery-import.php:361
+msgid "No supported gallery plugins were detected on this site."
+msgstr "На этом сайте не обнаружено поддерживаемых плагинов галерей."
+
+#: import/class-ml-gallery-import.php:383
+#, fuzzy
+msgid "Action"
+msgstr "Добавить подпись"
+
+#: import/class-ml-gallery-import.php:389
+#, fuzzy
+msgid "(untitled)"
+msgstr "(нет названия)"
+
+#: import/class-ml-gallery-import.php:477
+#, fuzzy
+msgid "Unknown import source."
+msgstr "Неизвестный источник подписи."
+
+#: import/class-ml-gallery-import.php:486
+msgid "This gallery is already imported."
+msgstr "Эта галерея уже импортирована."
+
+#: import/class-ml-gallery-import.php:511
+#, fuzzy
+msgid "No importable images were found in this gallery."
+msgstr "В ZIP не найдено изображений."
+
+#: import/class-ml-gallery-import.php:599
+#, fuzzy
+msgid "No valid images to convert."
+msgstr "В этой папке нет изображений."
+
+#: import/class-ml-gallery-import.php:612
+#: assets/js/convert-block.js:73
+#, fuzzy
+msgid "Imported gallery"
+msgstr "Галерея изображений"
+
+#: import/sources/class-ml-gallery-import-core.php:41
+#, fuzzy
+msgid "WordPress Gallery blocks"
+msgstr "Поддержка галерей WordPress"
+
+#: import/sources/class-ml-gallery-import-core.php:95
+#: assets/js/convert-block.js:76
+#. translators: 1: post title, 2: gallery number within the post
+#, php-format,js-format
+msgid "%1$s (Gallery %2$d)"
+msgstr "%1$s (галерея %2$d)"
+
+#: import/sources/class-ml-gallery-import-envira.php:41
+#, fuzzy
+msgid "Envira Gallery"
+msgstr "Редактировать галерею"
+
+#: import/sources/class-ml-gallery-import-foogallery.php:41
+#, fuzzy
+msgid "FooGallery"
+msgstr "Галерея"
+
+#: import/sources/class-ml-gallery-import-modula.php:42
+#, fuzzy
+msgid "Modula Gallery"
+msgstr "Обновить галерею"
+
+#: import/sources/class-ml-gallery-import-nextgen.php:40
+#, fuzzy
+msgid "NextGEN Gallery"
+msgstr "Новая галерея"
+
+#: import/sources/class-ml-gallery-import-photo.php:42, fuzzy
+msgid "Photo Gallery by 10Web"
+msgstr "Photo Gallery by 10Web"
+
+#: import/sources/class-ml-gallery-import-robo.php:42
+#, fuzzy
+msgid "Robo Gallery"
+msgstr "Галерея"
+
+#: assets/js/convert-block.js:91
+msgid "This gallery has no images to convert."
+msgstr "В этой галерее нет изображений для преобразования."
+
+#: assets/js/convert-block.js:95
+#, fuzzy
+msgid "Converting to MetaSlider Gallery…"
+msgstr "Спасибо, что используете MetaSlider Gallery"
+
+#: assets/js/convert-block.js:115
+#, fuzzy
+msgid "Converted to MetaSlider Gallery."
+msgstr "Обновите до MetaSlider Gallery Pro"
+
+#: assets/js/convert-block.js:117
+#: assets/js/convert-block.js:120
+#, fuzzy
+msgid "Conversion failed."
+msgstr "Доступ запрещен."
+
+#: assets/js/convert-block.js:137
+#: assets/js/convert-block.js:141
+#, fuzzy
+msgid "Convert to MetaSlider Gallery"
+msgstr "MetaSlider Gallery"
 
 #: blocks/ml-gallery/build/index.js:1
 #: blocks/ml-gallery/src/preview.js:38
@@ -3790,7 +4403,7 @@ msgstr "Во всю ширину"
 msgid "Stretch the gallery to the full viewport width."
 msgstr "Растянуть галерею на всю ширину экрана."
 
-#: class-ml-slider-lightbox.php:1513
+#: class-ml-slider-lightbox.php:1514
 #, php-format
 msgctxt "Name of a plugin"
 msgid "All slides will open in a gallery, using %s"

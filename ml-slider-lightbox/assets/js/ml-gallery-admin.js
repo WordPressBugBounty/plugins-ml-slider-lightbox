@@ -1197,6 +1197,107 @@ function collectGalleryState() {
 		trapFocus( $( this ), e );
 	} );
 
+	// ── "Convert to ..." install/activate dialogs ─────────────────────────── //
+
+	let $convertOpener = null;
+
+	// ── "Convert to..." menu ─────────────────────────────────────────────── //
+
+	function convertMenuItems() {
+		return $( '#ml-convert-menu .ml-convert-menu-item' );
+	}
+
+	function openConvertMenu( focusIndex ) {
+		$( '#ml-convert-menu' ).prop( 'hidden', false );
+		$( '#ml-convert-menu-toggle' ).attr( 'aria-expanded', 'true' );
+		if ( null !== focusIndex ) {
+			convertMenuItems().eq( focusIndex ).trigger( 'focus' );
+		}
+	}
+
+	function closeConvertMenu( returnFocus ) {
+		$( '#ml-convert-menu' ).prop( 'hidden', true );
+		$( '#ml-convert-menu-toggle' ).attr( 'aria-expanded', 'false' );
+		if ( returnFocus ) {
+			$( '#ml-convert-menu-toggle' ).trigger( 'focus' );
+		}
+	}
+
+	function convertMenuIsOpen() {
+		return false === $( '#ml-convert-menu' ).prop( 'hidden' );
+	}
+
+	$( document ).on( 'click', '#ml-convert-menu-toggle', function ( e ) {
+		// detail is 0 when Enter or Space pressed the button; only then move focus into the menu
+		convertMenuIsOpen() ? closeConvertMenu( false ) : openConvertMenu( 0 === e.detail ? 0 : null );
+	} );
+
+	// pointerdown also fires for taps on iOS; capture phase so editor widgets that stop propagation can't block it
+	document.addEventListener( 'pointerdown', function ( e ) {
+		if ( convertMenuIsOpen() && ! $( e.target ).closest( '.ml-convert-menu' ).length ) {
+			closeConvertMenu( false );
+		}
+	}, true );
+
+	// A click inside the preview iframe never reaches this document, but it does blur the window
+	$( window ).on( 'blur', function () {
+		if ( convertMenuIsOpen() ) {
+			closeConvertMenu( false );
+		}
+	} );
+
+	$( document ).on( 'keydown', '.ml-convert-menu', function ( e ) {
+		const $items = convertMenuItems();
+		const index  = $items.index( document.activeElement );
+		if ( 'Escape' === e.key && convertMenuIsOpen() ) {
+			e.preventDefault();
+			closeConvertMenu( true );
+		} else if ( 'ArrowDown' === e.key || 'ArrowUp' === e.key ) {
+			e.preventDefault();
+			const step = 'ArrowDown' === e.key ? 1 : -1;
+			if ( ! convertMenuIsOpen() ) {
+				openConvertMenu( 1 === step ? 0 : $items.length - 1 );
+			} else if ( $items.length ) {
+				$items.eq( ( index + step + $items.length ) % $items.length ).trigger( 'focus' );
+			}
+		} else if ( 'Tab' === e.key && convertMenuIsOpen() ) {
+			closeConvertMenu( false );
+		}
+	} );
+
+	$( document ).on( 'focusout', '.ml-convert-menu', function ( e ) {
+		if ( e.relatedTarget && ! this.contains( e.relatedTarget ) ) {
+			closeConvertMenu( false );
+		}
+	} );
+
+	$( document ).on( 'click', '[data-ml-convert-modal]', function () {
+		// Focus goes back to the menu button when the dialog closes, since the item is hidden by then
+		$convertOpener = $( this ).closest( '.ml-convert-menu' ).length ? $( '#ml-convert-menu-toggle' ) : $( this );
+		closeConvertMenu( false );
+		const $modal = $( '#' + $( this ).attr( 'data-ml-convert-modal' ) );
+		$modal.addClass( 'is-open' );
+		const $primary = $modal.find( '.button-primary' );
+		( $primary.length ? $primary : $modal.find( '.button' ) ).first().trigger( 'focus' );
+	} );
+
+	function closeConvertModal() {
+		$( '.ml-convert-modal.is-open' ).removeClass( 'is-open' );
+		if ( $convertOpener ) {
+			$convertOpener.trigger( 'focus' );
+		}
+	}
+
+	$( document ).on( 'click', '[data-ml-convert-close]', closeConvertModal );
+
+	$( document ).on( 'keydown', '.ml-convert-modal', function ( e ) {
+		if ( 'Escape' === e.key ) {
+			closeConvertModal();
+			return;
+		}
+		trapFocus( $( this ), e );
+	} );
+
 	// ── Colour pickers & range sliders ────────────────────────────────────── //
 
 	$( function () {

@@ -131,6 +131,64 @@
 	flex-shrink: 0;
 }
 
+/* "Convert to..." menu */
+.ml-convert-menu {
+	position: relative;
+	height: 100%;
+}
+
+.ml-convert-menu-list {
+	position: absolute;
+	top: 100%;
+	inset-inline-start: 0;
+	z-index: 1000;
+	min-width: 12rem;
+	padding: 4px 0;
+	background: var(--ml-white);
+	border: 1px solid var(--ml-gray-200);
+	border-radius: 6px;
+	box-shadow: 0 8px 24px rgba(0,0,0,.12);
+}
+
+.ml-convert-menu-list[hidden] {
+	display: none;
+}
+
+.ml-convert-menu-item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	min-height: 44px;
+	padding: 8px 16px;
+	font-size: 14px;
+	line-height: 1.4;
+	color: var(--ml-gray-800);
+	text-align: start;
+	white-space: nowrap;
+	background: none;
+	border: 0;
+	cursor: pointer;
+}
+
+.ml-convert-menu-item:hover {
+	background: var(--ml-gray-100);
+}
+
+.ml-convert-menu-item:focus-visible {
+	outline: none;
+	background: var(--ml-gray-100);
+	box-shadow: inset 0 0 0 2px #2271b1;
+}
+
+.ml-convert-menu-item svg {
+	flex-shrink: 0;
+	width: 20px;
+	height: 20px;
+	stroke: currentColor;
+	fill: none;
+}
+
 /* ── Editor page layout ─────────────────────────────────────────────────── */
 
 .ml-gallery-editor-body {
@@ -1818,6 +1876,46 @@ a.ml-gallery-pro-lock.dashicons-lock::before {
 	border-top: 1px solid var(--ml-gray-200, #e8e8e8);
 }
 
+/* "Convert to ..." install/activate dialog */
+.ml-convert-modal { display: none; position: fixed; inset: 0; z-index: 100000; }
+.ml-convert-modal.is-open { display: block; }
+.ml-convert-overlay { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.6); }
+.ml-convert-modal-inner {
+	position: relative;
+	z-index: 1;
+	width: 92%;
+	max-width: 460px;
+	margin: 12vh auto;
+	background: #fff;
+	border-radius: 6px;
+	box-shadow: 0 6px 30px rgba(0, 0, 0, 0.3);
+}
+.ml-convert-modal-header {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 18px;
+	border-bottom: 1px solid var(--ml-gray-200, #e8e8e8);
+}
+.ml-convert-modal-header h2 { flex: 1; margin: 0; font-size: 16px; }
+.ml-convert-close {
+	border: 0;
+	background: none;
+	font-size: 24px;
+	line-height: 1;
+	cursor: pointer;
+	color: var(--ml-gray-600, #50575e);
+}
+.ml-convert-modal-body { padding: 18px; }
+.ml-convert-modal-body p { margin: 0 0 8px; font-size: 14px; }
+.ml-convert-modal-footer {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	padding: 12px 18px;
+	border-top: 1px solid var(--ml-gray-200, #e8e8e8);
+}
+
 /* Live preview toolbar: mode toggle (left) + viewport toggle (right). */
 .ml-preview-toolbar {
 	display: flex;
@@ -2066,4 +2164,113 @@ a.ml-gallery-pro-lock.dashicons-lock::before {
 	.ml-gallery-move {
 		opacity: 1;
 	}
+}
+
+/* MetaSlider Downloads modal. */
+#ml-downloads-modal { display: none; position: fixed; inset: 0; z-index: 100000; }
+#ml-downloads-modal.is-open { display: block; }
+#ml-downloads-overlay { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.6); }
+#ml-downloads-inner {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	width: 92%;
+	max-width: 560px;
+	max-height: 84vh;
+	margin: 8vh auto 0;
+	background: #fff;
+	border-radius: 4px;
+	box-shadow: 0 6px 30px rgba(0, 0, 0, 0.3);
+}
+#ml-downloads-modal .ml-downloads-header {
+	display: flex;
+	align-items: center;
+	padding: 14px 18px;
+	border-bottom: 1px solid #dcdcde;
+}
+#ml-downloads-modal .ml-downloads-header h2 { flex: 1; margin: 0; font-size: 16px; }
+#ml-downloads-close { border: 0; background: none; font-size: 20px; line-height: 1; cursor: pointer; }
+#ml-downloads-modal .ml-downloads-body { padding: 18px; overflow-y: auto; }
+#ml-downloads-modal .ml-downloads-row,
+#ml-downloads-modal .ml-downloads-panel { margin: 0 0 16px; }
+#ml-downloads-modal .ml-downloads-row > label:first-child,
+#ml-downloads-modal .ml-downloads-panel > label { display: block; margin-bottom: 6px; font-weight: 600; }
+#ml-downloads-modal [hidden] { display: none; }
+#ml-downloads-status { margin: 0; min-height: 1.4em; font-size: 14px; color: #3c434a; }
+#ml-downloads-modal .ml-downloads-footer {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	padding: 14px 18px;
+	border-top: 1px solid #dcdcde;
+}
+#ml-downloads-modal .select2-container { max-width: 100%; }
+#ml-downloads-modal .select2-dropdown { z-index: 100001; }
+/* Select2 sizes the search box from its rendered width, which is 0 in a hidden panel. */
+#ml-downloads-modal .select2-search__field:not([placeholder='']) { width: 100% !important; }
+
+/* Downloads tile, top-left: Configure. */
+.ml-gallery-item .ml-downloads-controls {
+	position: absolute;
+	top: 6px;
+	left: 6px;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+.ml-gallery-item .ml-downloads-edit {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	height: 20px;
+	margin: 0;
+	padding: 0 6px 0 4px;
+	border: 0;
+	border-radius: 2px;
+	background: rgba(0, 0, 0, 0.7);
+	color: #fff;
+	font-size: 11px;
+	line-height: 1;
+	cursor: pointer;
+}
+.ml-gallery-item .ml-downloads-edit:hover,
+.ml-gallery-item .ml-downloads-edit:focus { background: #000; color: #fff; }
+.ml-gallery-item .ml-downloads-edit .dashicons { width: 14px; height: 14px; font-size: 14px; }
+
+/* "Insert file details" in the caption modal, Downloads tiles only. */
+#ml-downloads-caption-tags { display: block; width: 100%; max-width: 320px; margin: 0 0 8px; }
+#ml-downloads-caption-tags[hidden] { display: none; }
+#ml-caption-tabs.ml-downloads-manual-only { display: none; }
+
+/* A Downloads tile while MetaSlider Downloads is inactive: hidden, but kept in the saved items. */
+.ml-gallery-item:has(> .ml-downloads-inactive) { display: none !important; }
+
+/* Install popup while MetaSlider Downloads is inactive. */
+#ml-downloads-modal.ml-downloads-modal--install #ml-downloads-inner:focus { outline: none; }
+#ml-downloads-modal .ml-downloads-banner { display: block; width: 100%; height: auto; margin: 0 0 14px; border-radius: 4px; }
+#ml-downloads-modal .ml-downloads-body h3 { margin: 0 0 8px; font-size: 15px; }
+/* Green checkmarks, as on MetaSlider's Downloads slide type card. */
+#ml-downloads-modal .ml-downloads-features { margin: 0 0 12px; padding: 0; list-style: none; }
+#ml-downloads-modal .ml-downloads-features li { position: relative; margin: 0 0 8px; padding-left: 26px; }
+#ml-downloads-modal .ml-downloads-features li::before { content: "\f147"; position: absolute; top: -1px; left: 0; color: #00a32a; font: normal 20px/1 dashicons; }
+
+/* "New" label in the Add menu, as MetaSlider shows on its new slide types. */
+.ml-gallery-add-menu .ml-gallery-add-menu-new {
+	display: inline-block;
+	margin-left: 5px;
+	padding: 1px 7px 2px;
+	border-radius: 10px;
+	background: #d63638;
+	color: #fff;
+	font-size: 0.85em;
+	font-weight: 600;
+	line-height: 1.3em;
+	vertical-align: middle;
+}
+.ml-gallery-add-menu [role="menuitem"]:hover .ml-gallery-add-menu-new,
+.ml-gallery-add-menu [role="menuitem"]:focus .ml-gallery-add-menu-new {
+	background: #fff;
+	color: #d63638;
 }

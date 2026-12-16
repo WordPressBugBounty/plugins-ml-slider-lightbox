@@ -3,17 +3,18 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: MetaSlider Gallery\n"
-"Report-Msgid-Bugs-To: https://www.metaslider.com/contact/\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/project\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Team Updraft\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-11-11 17:22+0000\n"
+"POT-Creation-Date: 2026-12-14T18:08:09+00:00\n"
+"PO-Revision-Date: 2026-12-14 20:50+0000\n"
 "X-Generator: Poedit 3.9\n"
 "X-Domain: ml-slider-lightbox\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: el\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: "
 "__;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_"
@@ -21,18 +22,17 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.js\n"
-"Language: el\n"
 
 #: ml-slider-lightbox.php:4
 #: admin/views/notices/header-notice.php:8
-#: class-ml-gallery.php:1721
-#: class-ml-gallery.php:4796
+#: class-ml-gallery.php:1741
+#: class-ml-gallery.php:4862
 #: class-ml-slider-lightbox.php:113
 #: class-ml-slider-lightbox.php:131
 #: class-ml-slider-lightbox.php:156
 #: class-ml-slider-lightbox.php:177
-#: class-ml-slider-lightbox.php:2383
-#: class-ml-slider-lightbox.php:2535
+#: class-ml-slider-lightbox.php:2385
+#: class-ml-slider-lightbox.php:2537
 #: blocks/ml-gallery/build/index.js:1
 #: blocks/ml-gallery/src/edit.js:33, fuzzy
 #. Plugin Name of the plugin
@@ -186,10 +186,11 @@ msgstr "επικοινωνήστε με την υποστήριξη"
 
 #: admin/views/optin-modal.php:50
 #: admin/views/optin-modal.php:90
-#: class-ml-gallery.php:118
-#: class-ml-slider-lightbox.php:1424
-#: class-ml-slider-lightbox.php:1497
-#: class-ml-slider-lightbox.php:4639
+#: class-ml-gallery-convert-actions.php:211
+#: class-ml-gallery.php:136
+#: class-ml-slider-lightbox.php:1425
+#: class-ml-slider-lightbox.php:1498
+#: class-ml-slider-lightbox.php:4641
 msgid "(opens in a new tab)"
 msgstr "(ανοίγει σε νέα καρτέλα)"
 
@@ -200,7 +201,7 @@ msgid "%s has been added to our mailing list."
 msgstr "%s έχει προστεθεί στη λίστα αλληλογραφίας μας."
 
 #: admin/views/optin-modal.php:71
-#: class-ml-slider-lightbox.php:3993
+#: class-ml-slider-lightbox.php:3995
 msgid "Email address"
 msgstr "Διεύθυνση email"
 
@@ -238,16 +239,440 @@ msgstr "Δοκιμάστε ξανά"
 msgid "Got it"
 msgstr "Το κατάλαβα"
 
+#: class-ml-gallery-convert-actions.php:32
+msgid ""
+"This creates a new slideshow from the saved gallery. The gallery is not "
+"changed."
+msgstr ""
+"Αυτό δημιουργεί μια νέα παρουσίαση από την αποθηκευμένη συλλογή. Η συλλογή "
+"δεν αλλάζει."
+
+#: class-ml-gallery-convert-actions.php:34
+#, fuzzy
+msgid "Convert to Slideshow"
+msgstr "Αναγνώριστη Παρουσίαση Διαφανειών"
+
+#: class-ml-gallery-convert-actions.php:46
+#, fuzzy
+msgid "Install MetaSlider Slideshow to turn this gallery into a slideshow."
+msgstr ""
+"Άνοιγμα όλων των slideshow του MetaSlider αυτόματα στη γκαλερί, "
+"παρακάμπτοντας τη ρύθμιση ανά slider."
+
+#: class-ml-gallery-convert-actions.php:47
+#, fuzzy
+msgid "Activate MetaSlider Slideshow to turn this gallery into a slideshow."
+msgstr ""
+"Άνοιγμα όλων των slideshow του MetaSlider αυτόματα στη γκαλερί, "
+"παρακάμπτοντας τη ρύθμιση ανά slider."
+
+#: class-ml-gallery-convert-actions.php:48
+#, fuzzy
+msgid "Install MetaSlider Slideshow"
+msgstr "MetaSlider Slideshows"
+
+#: class-ml-gallery-convert-actions.php:49
+#, fuzzy
+msgid "Activate MetaSlider Slideshow"
+msgstr "MetaSlider Slideshows"
+
+#: class-ml-gallery-convert-actions.php:68
+msgid "Update MetaSlider Downloads to turn this gallery into a file download."
+msgstr ""
+"Ενημερώστε το MetaSlider Downloads για να μετατρέψετε αυτήν τη συλλογή σε "
+"λήψη αρχείου."
+
+#: class-ml-gallery-convert-actions.php:70
+#, fuzzy
+msgid "Update MetaSlider Downloads"
+msgstr "Αναβάθμιση σε MetaSlider Gallery Pro"
+
+#: class-ml-gallery-convert-actions.php:78
+msgid ""
+"Your server does not support zip files, so this gallery can't be turned "
+"into a file download. Ask your host to turn on the PHP Zip extension."
+msgstr ""
+"Ο διακομιστής σας δεν υποστηρίζει αρχεία zip, επομένως αυτή η συλλογή δεν "
+"μπορεί να μετατραπεί σε λήψη αρχείου. Ζητήστε από τον πάροχο φιλοξενίας σας "
+"να ενεργοποιήσει την επέκταση PHP Zip."
+
+#: class-ml-gallery-convert-actions.php:88
+msgid ""
+"This puts the images and videos of the saved gallery in a zip file and "
+"creates a new file download for it. Items without a file, such as YouTube "
+"videos, are skipped. The gallery is not changed."
+msgstr ""
+"Αυτό τοποθετεί τις εικόνες και τα βίντεο της αποθηκευμένης συλλογής σε ένα "
+"αρχείο zip και δημιουργεί μια νέα λήψη αρχείου. Τα στοιχεία χωρίς αρχείο, "
+"όπως τα βίντεο YouTube, παραλείπονται. Η συλλογή δεν αλλάζει."
+
+#: class-ml-gallery-convert-actions.php:90
+msgid "Convert to File Download"
+msgstr "Μετατροπή σε λήψη αρχείου"
+
+#: class-ml-gallery-convert-actions.php:100
+msgid "Install MetaSlider Downloads to turn this gallery into a file download."
+msgstr ""
+"Εγκαταστήστε το MetaSlider Downloads για να μετατρέψετε αυτήν τη συλλογή σε "
+"λήψη αρχείου."
+
+#: class-ml-gallery-convert-actions.php:101
+msgid "Activate MetaSlider Downloads to turn this gallery into a file download."
+msgstr ""
+"Ενεργοποιήστε το MetaSlider Downloads για να μετατρέψετε αυτήν τη συλλογή "
+"σε λήψη αρχείου."
+
+#: class-ml-gallery-convert-actions.php:102
+#, fuzzy
+msgid "Install MetaSlider Downloads"
+msgstr "Εγκατάσταση MetaSlider"
+
+#: class-ml-gallery-convert-actions.php:103
+msgid "Activate MetaSlider Downloads"
+msgstr "Ενεργοποίηση MetaSlider Downloads"
+
+#: class-ml-gallery-convert-actions.php:165
+msgid "Convert to..."
+msgstr "Μετατροπή σε..."
+
+#: class-ml-gallery-convert-actions.php:199
+#: class-ml-gallery-downloads.php:1126
+#: class-ml-gallery-downloads.php:1192
+#: class-ml-gallery.php:3076
+#: class-ml-gallery.php:3136
+#: class-ml-gallery.php:3157
+#: class-ml-gallery.php:3170
+#: class-ml-gallery.php:5352
+msgid "Close"
+msgstr "Κλείσιμο"
+
+#: class-ml-gallery-convert-actions.php:204
+msgid "Ask a site administrator to do this for you."
+msgstr "Ζητήστε από έναν διαχειριστή του ιστότοπου να το κάνει για εσάς."
+
+#: class-ml-gallery-convert-actions.php:208
+#: class-ml-gallery-downloads.php:1170
+#: class-ml-gallery-downloads.php:1214
+#: class-ml-gallery.php:3144
+#: class-ml-gallery.php:3179
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+#: class-ml-gallery-downloads.php:455
+#: class-ml-gallery.php:2703
+#: class-ml-slider-lightbox.php:1901
+msgid "Download"
+msgstr "Λήψη"
+
+#: class-ml-gallery-downloads.php:483
+#, fuzzy
+msgid "File Title"
+msgstr "Τίτλος γκαλερί"
+
+#: class-ml-gallery-downloads.php:484
+msgid "File ID"
+msgstr "Αναγνωριστικό αρχείου"
+
+#: class-ml-gallery-downloads.php:485
+msgid "File Page Link"
+msgstr "Σύνδεσμος σελίδας αρχείου"
+
+#: class-ml-gallery-downloads.php:486
+msgid "File Date"
+msgstr "Ημερομηνία αρχείου"
+
+#: class-ml-gallery-downloads.php:487
+#, fuzzy
+msgid "Description"
+msgstr "Περιγραφή μέσων"
+
+#: class-ml-gallery-downloads.php:488
+#, fuzzy
+msgid "File Categories"
+msgstr "Γκαλερί βίντεο"
+
+#: class-ml-gallery-downloads.php:489
+msgid "File Tags"
+msgstr "Ετικέτες αρχείου"
+
+#: class-ml-gallery-downloads.php:490
+#, fuzzy
+msgid "File Size"
+msgstr "Μέγεθος Κειμένου"
+
+#: class-ml-gallery-downloads.php:491
+msgid "File Version"
+msgstr "Έκδοση αρχείου"
+
+#: class-ml-gallery-downloads.php:492
+#, fuzzy
+msgid "Download Count"
+msgstr "Λήψη"
+
+#: class-ml-gallery-downloads.php:493
+#, fuzzy
+msgid "Download URL"
+msgstr "Λήψη"
+
+#: class-ml-gallery-downloads.php:494
+#: class-ml-gallery.php:2493
+#: class-ml-slider-lightbox.php:3029
+msgid "Button Text"
+msgstr "Κείμενο κουμπιού"
+
+#: class-ml-gallery-downloads.php:495
+#, fuzzy
+msgid "Download Button"
+msgstr "Λήψη"
+
+#: class-ml-gallery-downloads.php:691
+#. translators: %s: comma-separated category or tag names
+#, php-format
+msgid "Files: %s"
+msgstr "Αρχεία: %s"
+
+#: class-ml-gallery-downloads.php:692
+msgid "Files: all"
+msgstr "Αρχεία: όλα"
+
+#: class-ml-gallery-downloads.php:697
+#. translators: %d: number of files
+#, php-format
+msgid "Files: %d file"
+msgid_plural "Files: %d files"
+msgstr[0] "Αρχεία: %d αρχείο"
+msgstr[1] "Αρχεία: %d αρχεία"
+
+#: class-ml-gallery-downloads.php:896
+#: class-ml-gallery-downloads.php:935
+#: class-ml-gallery.php:3589
+#: class-ml-gallery.php:3628
+#: class-ml-gallery.php:3687
+#: class-ml-gallery.php:3802
+#: class-ml-gallery.php:3846
+#: class-ml-gallery.php:5495
+#: class-ml-gallery.php:5646
+#: class-ml-gallery.php:5678
+#: import/class-ml-gallery-import.php:468
+msgid "Permission denied."
+msgstr "Αρνήθηκε η άδεια."
+
+#: class-ml-gallery-downloads.php:902
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid "%s is not active."
+msgstr "Το %s δεν είναι ενεργό."
+
+#: class-ml-gallery-downloads.php:912
+msgid "No files match these settings."
+msgstr "Κανένα αρχείο δεν αντιστοιχεί σε αυτές τις ρυθμίσεις."
+
+#: class-ml-gallery-downloads.php:920
+#: class-ml-gallery-downloads.php:1270
+#, fuzzy
+msgid "Could not save these files."
+msgstr "Δεν ήταν δυνατή η φόρτωση αυτού του φακέλου."
+
+#: class-ml-gallery-downloads.php:990
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid "Activate %s"
+msgstr "Ενεργοποίηση %s"
+
+#: class-ml-gallery-downloads.php:1002
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid "Install %s"
+msgstr "Εγκαταστήστε το %s"
+
+#: class-ml-gallery-downloads.php:1017
+#: class-ml-gallery.php:1781
+#: import/class-ml-gallery-import.php:189
+msgid "New"
+msgstr "Νέο"
+
+#: class-ml-gallery-downloads.php:1051
+#: class-ml-gallery-downloads.php:1271
+msgid "Configure"
+msgstr "Διαμόρφωση"
+
+#: class-ml-gallery-downloads.php:1111
+msgid "Order picked"
+msgstr "Επιλεγμένη σειρά"
+
+#: class-ml-gallery-downloads.php:1112
+msgid "Publish Date"
+msgstr "Ημερομηνία δημοσίευσης"
+
+#: class-ml-gallery-downloads.php:1113
+#, fuzzy
+msgid "Post ID"
+msgstr "Αφίσα"
+
+#: class-ml-gallery-downloads.php:1114
+#, fuzzy
+msgid "Post Title"
+msgstr "Αφίσα"
+
+#: class-ml-gallery-downloads.php:1115
+msgid "Post Slug"
+msgstr "Σύντομος σύνδεσμος δημοσίευσης"
+
+#: class-ml-gallery-downloads.php:1116
+msgid "Modified Date"
+msgstr "Ημερομηνία τροποποίησης"
+
+#: class-ml-gallery-downloads.php:1117
+#: class-ml-gallery.php:903
+msgid "Random"
+msgstr "Τυχαία"
+
+#: class-ml-gallery-downloads.php:1118
+#, fuzzy
+msgid "Menu Order"
+msgstr "Σειρά Μέσων:"
+
+#: class-ml-gallery-downloads.php:1130
+msgid "Source files"
+msgstr "Αρχεία προέλευσης"
+
+#: class-ml-gallery-downloads.php:1132
+msgid "Filter by categories and tags"
+msgstr "Φιλτράρισμα κατά κατηγορίες και ετικέτες"
+
+#: class-ml-gallery-downloads.php:1133
+msgid "Pick files"
+msgstr "Επιλογή αρχείων"
+
+#: class-ml-gallery-downloads.php:1138
+msgid "Files"
+msgstr "Αρχεία"
+
+#: class-ml-gallery-downloads.php:1143
+msgid "All files are included unless you pick terms below."
+msgstr "Περιλαμβάνονται όλα τα αρχεία, εκτός αν επιλέξετε παρακάτω όρους."
+
+#: class-ml-gallery-downloads.php:1150
+#, fuzzy
+msgid "Order by"
+msgstr "Στυλ Περιγράμματος"
+
+#: class-ml-gallery-downloads.php:1156
+msgid "Direction"
+msgstr "Κατεύθυνση"
+
+#: class-ml-gallery-downloads.php:1157
+#, fuzzy
+msgid "Descending"
+msgstr "Αποστολή…"
+
+#: class-ml-gallery-downloads.php:1158
+#, fuzzy
+msgid "Ascending"
+msgstr "Αποστολή…"
+
+#: class-ml-gallery-downloads.php:1163
+#, fuzzy
+msgid "Number of files"
+msgstr "Αριθμός μικρογραφιών"
+
+#: class-ml-gallery-downloads.php:1171
+#: class-ml-gallery-downloads.php:1266
+#, fuzzy
+msgid "Add Files"
+msgstr "Προσθήκη βίντεο"
+
+#: class-ml-gallery-downloads.php:1197
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid "Add your %s files to galleries"
+msgstr "Προσθέστε τα αρχεία %s στις γκαλερί"
+
+#: class-ml-gallery-downloads.php:1199
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid ""
+"%s lets you share files from your WordPress site and see how many times "
+"each file is downloaded."
+msgstr ""
+"Το %s σάς επιτρέπει να μοιράζεστε αρχεία από τον ιστότοπό σας WordPress και "
+"να βλέπετε πόσες φορές γίνεται λήψη κάθε αρχείου."
+
+#: class-ml-gallery-downloads.php:1202
+#. translators: %1$s, %2$s, %3$s: Dropbox, Google Drive and OneDrive, service names
+#, php-format
+msgid "Share files from your Media Library, a link, %1$s, %2$s or %3$s"
+msgstr ""
+"Μοιραστείτε αρχεία από τη Βιβλιοθήκη πολυμέσων σας, έναν σύνδεσμο, το %1$s, "
+"το %2$s ή το %3$s"
+
+#: class-ml-gallery-downloads.php:1203
+msgid "Count every download and see reports"
+msgstr "Καταγράψτε κάθε λήψη και δείτε αναφορές"
+
+#: class-ml-gallery-downloads.php:1204
+msgid "Protect files with a password, a login or terms to accept"
+msgstr ""
+"Προστατέψτε αρχεία με κωδικό πρόσβασης, σύνδεση ή όρους που πρέπει να "
+"αποδεχτείτε"
+
+#: class-ml-gallery-downloads.php:1205
+msgid "Sort files into categories and tags"
+msgstr "Ταξινομήστε αρχεία σε κατηγορίες και ετικέτες"
+
+#: class-ml-gallery-downloads.php:1206
+msgid "Show files with blocks and shortcodes"
+msgstr "Εμφανίστε αρχεία με μπλοκ και σύντομους κώδικες"
+
+#: class-ml-gallery-downloads.php:1210
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid "Ask your site admin to install %s."
+msgstr "Ζητήστε από τον διαχειριστή του ιστότοπού σας να εγκαταστήσει το %s."
+
+#: class-ml-gallery-downloads.php:1267
+#, fuzzy
+msgid "Update Files"
+msgstr "Ενημέρωση Γκαλερί"
+
+#: class-ml-gallery-downloads.php:1268
+#, fuzzy
+msgid "Saving…"
+msgstr "Αποστολή…"
+
+#: class-ml-gallery-downloads.php:1269
+#, fuzzy
+msgid "Pick at least one file."
+msgstr "Επιλέξτε τουλάχιστον μία εικόνα."
+
+#: class-ml-gallery-downloads.php:1273
+#, fuzzy
+msgid "Search files…"
+msgstr "Αναζήτηση Γκαλερί"
+
+#: class-ml-gallery-downloads.php:1274
+msgid "Any"
+msgstr "Οποιοδήποτε"
+
+#: class-ml-gallery-downloads.php:1275
+msgid "Type 2 or more characters"
+msgstr "Πληκτρολογήστε 2 ή περισσότερους χαρακτήρες"
+
+#: class-ml-gallery-downloads.php:1276
+#, fuzzy
+msgid "Insert file details…"
+msgstr "Λεπτομέρειες σύνδεσης"
+
 #: class-ml-gallery-slideshow-convert.php:49
-#: class-ml-gallery.php:1652
-#: class-ml-slider-lightbox.php:2570
-#: class-ml-slider-lightbox.php:2585
+#: class-ml-gallery.php:1670
+#: class-ml-slider-lightbox.php:2572
+#: class-ml-slider-lightbox.php:2587
 msgid "You do not have sufficient permissions to access this page."
 msgstr "Δεν έχετε επαρκή δικαιώματα για να αποκτήσετε πρόσβαση σε αυτή τη σελίδα."
 
 #: class-ml-gallery-slideshow-convert.php:56
-#: class-ml-gallery.php:3160
-#: class-ml-gallery.php:3382
+#: class-ml-gallery.php:3203
+#: class-ml-gallery.php:3425
 msgid "Security check failed."
 msgstr "Η έλεγχο ασφαλείας απέτυχε."
 
@@ -257,50 +682,50 @@ msgstr "Η παρουσίαση διαφανειών δεν βρέθηκε."
 
 #: class-ml-gallery-slideshow-convert.php:70
 msgid ""
-"This slideshow has no saved images to convert. Save the slideshow, then try "
-"again."
+"This slideshow has no saved images or videos to convert. Save the "
+"slideshow, then try again."
 msgstr ""
-"Αυτή η παρουσίαση διαφανειών δεν έχει αποθηκευμένες εικόνες για μετατροπή. "
-"Αποθηκεύστε την παρουσίαση διαφανειών και δοκιμάστε ξανά."
+"Αυτή η παρουσίαση διαφανειών δεν περιέχει αποθηκευμένες εικόνες ή βίντεο "
+"για μετατροπή. Αποθηκεύστε την παρουσίαση διαφανειών και δοκιμάστε ξανά."
 
 #: class-ml-gallery-slideshow-convert.php:75
 msgid "Untitled Slideshow"
 msgstr "Αναγνώριστη Παρουσίαση Διαφανειών"
 
-#: class-ml-gallery.php:114
+#: class-ml-gallery.php:132
 msgid "Some of these features are available in MetaSlider Gallery Pro"
 msgstr ""
 "Ορισμένα από αυτά τα χαρακτηριστικά είναι διαθέσιμα στο MetaSlider Gallery "
 "Pro"
 
-#: class-ml-gallery.php:138
+#: class-ml-gallery.php:156
 #. translators: %s: name of the feature, e.g. "YouTube Video".
 #, php-format
 msgid "%s requires MetaSlider Gallery Pro"
 msgstr "%s απαιτεί MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:155
+#: class-ml-gallery.php:173
 msgid "Thumbnail"
 msgstr "Μικρογραφία"
 
-#: class-ml-gallery.php:156
-#: class-ml-gallery.php:2956
+#: class-ml-gallery.php:174
+#: class-ml-gallery.php:2996
 msgid "Medium"
 msgstr "Μέτριο"
 
-#: class-ml-gallery.php:157
+#: class-ml-gallery.php:175
 msgid "Medium Large"
 msgstr "Μεσαία Μεγάλη"
 
-#: class-ml-gallery.php:158
+#: class-ml-gallery.php:176
 msgid "Large"
 msgstr "Μεγάλη"
 
-#: class-ml-gallery.php:184
+#: class-ml-gallery.php:202
 msgid "Original"
 msgstr "Πρωτότυπο"
 
-#: class-ml-gallery.php:190
+#: class-ml-gallery.php:208
 msgid ""
 "Offer visitors a choice of image sizes when they download. Requires "
 "MetaSlider Gallery Pro."
@@ -308,283 +733,281 @@ msgstr ""
 "Προσφέρετε στους επισκέπτες μια επιλογή μεγεθών εικόνας όταν κατεβάζουν. "
 "Απαιτείται το MetaSlider Gallery Pro."
 
-#: class-ml-gallery.php:191
+#: class-ml-gallery.php:209
 msgid "Download Sizes"
 msgstr "Μεγέθη Λήψης"
 
-#: class-ml-gallery.php:192
+#: class-ml-gallery.php:210
 msgid "Download sizes require MetaSlider Gallery Pro"
 msgstr "Τα μεγέθη λήψης απαιτούν το MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:365
-#: class-ml-gallery.php:374
-#: class-ml-gallery.php:1059
+#: class-ml-gallery.php:383
+#: class-ml-gallery.php:392
+#: class-ml-gallery.php:1077
 msgid "Fade"
 msgstr "Εξασθένηση"
 
-#: class-ml-gallery.php:366
+#: class-ml-gallery.php:384
 msgid "Slide"
 msgstr "Δ滑"
 
-#: class-ml-gallery.php:367
-#: class-ml-gallery.php:2673
+#: class-ml-gallery.php:385
+#: class-ml-gallery.php:2713
 msgid "Zoom"
 msgstr "Ζουμ"
 
-#: class-ml-gallery.php:373
-#: class-ml-gallery.php:1051
-#: class-ml-gallery.php:2954
-#: class-ml-gallery.php:2980
+#: class-ml-gallery.php:391
+#: class-ml-gallery.php:1069
 #: class-ml-gallery.php:2994
+#: class-ml-gallery.php:3020
+#: class-ml-gallery.php:3034
 msgid "None"
 msgstr "Κανένα"
 
-#: class-ml-gallery.php:375
+#: class-ml-gallery.php:393
 msgid "Slide Up"
 msgstr "Ολίσθηση Πάνω"
 
-#: class-ml-gallery.php:376
+#: class-ml-gallery.php:394
 msgid "Slide Down"
 msgstr "Ολίσθηση Κάτω"
 
-#: class-ml-gallery.php:382
+#: class-ml-gallery.php:400
 msgid "Bottom"
 msgstr "Κάτω"
 
-#: class-ml-gallery.php:383
+#: class-ml-gallery.php:401
 msgid "Middle"
 msgstr "Μέση"
 
-#: class-ml-gallery.php:384
+#: class-ml-gallery.php:402
 msgid "Top"
 msgstr "Επάνω"
 
-#: class-ml-gallery.php:390
+#: class-ml-gallery.php:408
 msgid "Left"
 msgstr "Αριστερά"
 
-#: class-ml-gallery.php:391
-#: class-ml-gallery.php:2469
+#: class-ml-gallery.php:409
+#: class-ml-gallery.php:2509
 msgid "Center"
 msgstr "Κέντρο"
 
-#: class-ml-gallery.php:392
+#: class-ml-gallery.php:410
 msgid "Right"
 msgstr "Δεξιά"
 
-#: class-ml-gallery.php:406
+#: class-ml-gallery.php:424
 msgid "Hidden"
 msgstr "Κρυφό"
 
-#: class-ml-gallery.php:407
+#: class-ml-gallery.php:425
 msgid "Gallery + Window"
 msgstr "Γκαλερί + Παράθυρο"
 
-#: class-ml-gallery.php:408
+#: class-ml-gallery.php:426
 msgid "Window Only"
 msgstr "Μόνο Παράθυρο"
 
-#: class-ml-gallery.php:409
+#: class-ml-gallery.php:427
 msgid "Gallery Only"
 msgstr "Μόνο Γκαλερί"
 
-#: class-ml-gallery.php:428
-#: class-ml-gallery.php:3949
+#: class-ml-gallery.php:446
+#: class-ml-gallery.php:3992
 msgid "Manual entry"
 msgstr "Χειροκίνητη καταχώριση"
 
-#: class-ml-gallery.php:429
-#: class-ml-gallery.php:3950
+#: class-ml-gallery.php:447
+#: class-ml-gallery.php:3993
 msgid "Media caption"
 msgstr "Λεζάντα μέσων"
 
-#: class-ml-gallery.php:430
-#: class-ml-gallery.php:3951
+#: class-ml-gallery.php:448
+#: class-ml-gallery.php:3994
 msgid "Media description"
 msgstr "Περιγραφή μέσων"
 
-#: class-ml-gallery.php:562
+#: class-ml-gallery.php:580
 msgid "Choose poster image"
 msgstr "Επιλέξτε εικόνα αφίσας"
 
-#: class-ml-gallery.php:563
+#: class-ml-gallery.php:581
 msgid "Remove poster image"
 msgstr "Αφαιρέστε την εικόνα αφίσας"
 
-#: class-ml-gallery.php:568
+#: class-ml-gallery.php:586
 msgid "Poster"
 msgstr "Αφίσα"
 
-#: class-ml-gallery.php:880
+#: class-ml-gallery.php:898
 msgid "Drag-and-drop"
 msgstr "Σύρετε και αποθέστε"
 
-#: class-ml-gallery.php:881
+#: class-ml-gallery.php:899
 msgid "Newest First"
 msgstr "Νεότερα Πρώτα"
 
-#: class-ml-gallery.php:882
+#: class-ml-gallery.php:900
 msgid "Oldest First"
 msgstr "Παλαιότερα Πρώτα"
 
-#: class-ml-gallery.php:883
+#: class-ml-gallery.php:901
 msgid "A to Z (by filename)"
 msgstr "Α προς Ζ (κατά όνομα αρχείου)"
 
-#: class-ml-gallery.php:884
+#: class-ml-gallery.php:902
 msgid "Z to A (by filename)"
 msgstr "Ζ προς Α (κατά όνομα αρχείου)"
 
-#: class-ml-gallery.php:885
-msgid "Random"
-msgstr "Τυχαία"
-
-#: class-ml-gallery.php:1052
+#: class-ml-gallery.php:1070
 msgid "Noir (B&W)"
 msgstr "Νοϊρ (Μ&Α)"
 
-#: class-ml-gallery.php:1053
+#: class-ml-gallery.php:1071
 msgid "Silver (B&W)"
 msgstr "Ασημί (Μ&Α)"
 
-#: class-ml-gallery.php:1054
+#: class-ml-gallery.php:1072
 msgid "Vintage"
 msgstr "Ρετρό"
 
-#: class-ml-gallery.php:1055
+#: class-ml-gallery.php:1073
 msgid "Golden Hour"
 msgstr "Χρυσή Ώρα"
 
-#: class-ml-gallery.php:1056
+#: class-ml-gallery.php:1074
 msgid "Toaster"
 msgstr "Τοστιέρα"
 
-#: class-ml-gallery.php:1057
+#: class-ml-gallery.php:1075
 msgid "Warm"
 msgstr "Ζεστό"
 
-#: class-ml-gallery.php:1058
+#: class-ml-gallery.php:1076
 msgid "Cool"
 msgstr "Κρύο"
 
-#: class-ml-gallery.php:1060
+#: class-ml-gallery.php:1078
 msgid "Matte"
 msgstr "Ματ"
 
-#: class-ml-gallery.php:1061
+#: class-ml-gallery.php:1079
 msgid "Pastel"
 msgstr "Παραδοσιακό"
 
-#: class-ml-gallery.php:1062
+#: class-ml-gallery.php:1080
 msgid "Vivid"
 msgstr "Ζωντανό"
 
-#: class-ml-gallery.php:1063
+#: class-ml-gallery.php:1081
 msgid "Crisp"
 msgstr "Καθαρό"
 
-#: class-ml-gallery.php:1064
+#: class-ml-gallery.php:1082
 msgid "Dramatic"
 msgstr "Δραματικό"
 
-#: class-ml-gallery.php:1065
+#: class-ml-gallery.php:1083
 msgid "Negative"
 msgstr "Αρνητικό"
 
-#: class-ml-gallery.php:1171
-#: class-ml-gallery.php:1180
-#: class-ml-gallery.php:1731
+#: class-ml-gallery.php:1189
+#: class-ml-gallery.php:1198
+#: class-ml-gallery.php:1751
 msgid "Galleries"
 msgstr "Γκαλερί"
 
-#: class-ml-gallery.php:1172
-#: class-ml-gallery.php:1321
-#: class-ml-gallery.php:2284
-#: class-ml-slider-lightbox.php:1884
-#: class-ml-slider-lightbox.php:2531
+#: class-ml-gallery.php:1190
+#: class-ml-gallery.php:1339
+#: class-ml-gallery.php:2324
+#: class-ml-slider-lightbox.php:1886
+#: class-ml-slider-lightbox.php:2533
+#: import/class-ml-gallery-import.php:381
 #: blocks/ml-gallery/build/index.js:1
 #: blocks/ml-gallery/src/edit.js:63
 msgid "Gallery"
 msgstr "Γκαλερί"
 
-#: class-ml-gallery.php:1173
-#: class-ml-gallery.php:1174
-#: class-ml-gallery.php:1694
-#: class-ml-gallery.php:4790
+#: class-ml-gallery.php:1191
+#: class-ml-gallery.php:1192
+#: class-ml-gallery.php:1712
+#: class-ml-gallery.php:4856
 msgid "Add New Gallery"
 msgstr "Προσθήκη Νέας Γκαλερί"
 
-#: class-ml-gallery.php:1175
-#: class-ml-gallery.php:1588
-#: class-ml-gallery.php:1589
-#: class-ml-gallery.php:1695
+#: class-ml-gallery.php:1193
+#: class-ml-gallery.php:1606
+#: class-ml-gallery.php:1607
+#: class-ml-gallery.php:1713
 #: blocks/ml-gallery/build/index.js:1
 #: blocks/ml-gallery/src/edit.js:73
 msgid "Edit Gallery"
 msgstr "Επεξεργασία Γκαλερί"
 
-#: class-ml-gallery.php:1176
-#: class-ml-gallery.php:1667
-#: class-ml-gallery.php:3431
+#: class-ml-gallery.php:1194
+#: class-ml-gallery.php:1685
+#: class-ml-gallery.php:3474
 msgid "New Gallery"
 msgstr "Νέα Γκαλερί"
 
-#: class-ml-gallery.php:1177
+#: class-ml-gallery.php:1195
 msgid "Search Galleries"
 msgstr "Αναζήτηση Γκαλερί"
 
-#: class-ml-gallery.php:1178
+#: class-ml-gallery.php:1196
+#: import/class-ml-gallery-import.php:376
 msgid "No galleries found."
 msgstr "Δεν βρέθηκαν γκαλερί."
 
-#: class-ml-gallery.php:1179
+#: class-ml-gallery.php:1197
 msgid "No galleries found in trash."
 msgstr "Δεν βρέθηκαν γκαλερί στον κάδο απορριμμάτων."
 
-#: class-ml-gallery.php:1328
+#: class-ml-gallery.php:1346
 msgid "All Galleries"
 msgstr "Όλες οι Γκαλερί"
 
-#: class-ml-gallery.php:1335
+#: class-ml-gallery.php:1353
 msgid "Create Gallery"
 msgstr "Δημιουργία Γκαλερί"
 
-#: class-ml-gallery.php:1345
+#: class-ml-gallery.php:1363
 #. translators: %s: gallery title
 #, php-format
 msgid "Edit &#8220;%s&#8221;"
 msgstr "Επεξεργασία &#8220;%s&#8221;"
 
-#: class-ml-gallery.php:1376
+#: class-ml-gallery.php:1394
 msgid "Invalid gallery ID."
 msgstr "Μη έγκυρο ID γκαλερί."
 
-#: class-ml-gallery.php:1463
-#: class-ml-slider-lightbox.php:1876
+#: class-ml-gallery.php:1481
+#: class-ml-slider-lightbox.php:1878
 msgid "View image"
 msgstr "Προβολή εικόνας"
 
-#: class-ml-gallery.php:1465
-#: class-ml-gallery.php:2520
-#: class-ml-slider-lightbox.php:1878
+#: class-ml-gallery.php:1483
+#: class-ml-gallery.php:2560
+#: class-ml-slider-lightbox.php:1880
 msgid "Back to start"
 msgstr "Πίσω στην αρχή"
 
-#: class-ml-gallery.php:1466
-#: class-ml-gallery.php:2522
-#: class-ml-slider-lightbox.php:1879
+#: class-ml-gallery.php:1484
+#: class-ml-gallery.php:2562
+#: class-ml-slider-lightbox.php:1881
 msgid "Jump to slide"
 msgstr "Μετάβαση στην διαφάνεια"
 
-#: class-ml-gallery.php:1660
-#: class-ml-gallery.php:3181
-#: class-ml-gallery.php:3387
-#: class-ml-gallery.php:5651
+#: class-ml-gallery.php:1678
+#: class-ml-gallery.php:3224
+#: class-ml-gallery.php:3430
+#: class-ml-gallery.php:5717
 msgid "Gallery not found."
 msgstr "Δεν βρέθηκε γκαλερί."
 
-#: class-ml-gallery.php:1664
-#: class-ml-gallery.php:3184
+#: class-ml-gallery.php:1682
+#: class-ml-gallery.php:3227
 msgid ""
 "You cannot edit this gallery because it is in the Trash. Please restore it "
 "and try again."
@@ -592,36 +1015,42 @@ msgstr ""
 "Δεν μπορείτε να επεξεργαστείτε αυτήν τη γκαλερί επειδή είναι στον Κάδο "
 "Ανακύκλωσης. Παρακαλώ αποκαταστήστε την και δοκιμάστε ξανά."
 
-#: class-ml-gallery.php:1697
+#: class-ml-gallery.php:1715
 msgid "Save Gallery"
 msgstr "Αποθήκευση Γκαλερί"
 
-#: class-ml-gallery.php:1698
+#: class-ml-gallery.php:1716
 msgid "Update Gallery"
 msgstr "Ενημέρωση Γκαλερί"
 
-#: class-ml-gallery.php:1715
-#: class-ml-gallery.php:1727
+#: class-ml-gallery.php:1735
+#: class-ml-gallery.php:1747
 msgid "Back to Galleries"
 msgstr "Επιστροφή στις Γκαλερί"
 
-#: class-ml-gallery.php:1738
+#: class-ml-gallery.php:1761
+#, fuzzy
+msgid "Slideshow"
+msgstr "Ολίσθηση Κάτω"
+
+#: class-ml-gallery.php:1767
+#, fuzzy
+msgid "File Download"
+msgstr "Λήψη"
+
+#: class-ml-gallery.php:1777
 msgid "Create New Gallery"
 msgstr "Δημιουργία Νέας Γκαλερί"
 
-#: class-ml-gallery.php:1742
-msgid "New"
-msgstr "Νέο"
-
-#: class-ml-gallery.php:1753
+#: class-ml-gallery.php:1792
 msgid "Duplicate"
 msgstr "Διπλότυπο"
 
-#: class-ml-gallery.php:1776
+#: class-ml-gallery.php:1815
 msgid "Gallery saved."
 msgstr "Η γκαλερί αποθηκεύτηκε."
 
-#: class-ml-gallery.php:1792
+#: class-ml-gallery.php:1831
 #. translators: %s: slideshow title
 #, php-format
 msgid ""
@@ -631,153 +1060,153 @@ msgstr ""
 "Η γκαλερί δημιουργήθηκε από την παρουσίαση διαφανειών \"%s\". Ελέγξτε τις "
 "ρυθμίσεις παρακάτω και μετά αποθηκεύστε."
 
-#: class-ml-gallery.php:1796
+#: class-ml-gallery.php:1835
 msgid "Gallery created from your slideshow. Review the settings below, then save."
 msgstr ""
 "Η γκαλερί δημιουργήθηκε από την παρουσίασή σας. Ελέγξτε τις ρυθμίσεις "
 "παρακάτω και μετά αποθηκεύστε."
 
-#: class-ml-gallery.php:1810
+#: class-ml-gallery.php:1849
 msgid "Enter gallery title"
 msgstr "Εισάγετε τον τίτλο της γκαλερί"
 
-#: class-ml-gallery.php:1811
+#: class-ml-gallery.php:1850
 msgid "Gallery title"
 msgstr "Τίτλος γκαλερί"
 
-#: class-ml-gallery.php:1814
-#: class-ml-gallery.php:5242
+#: class-ml-gallery.php:1853
+#: class-ml-gallery.php:5308
 msgid "Media"
 msgstr "Μέσα"
 
-#: class-ml-gallery.php:1824
+#: class-ml-gallery.php:1863
 msgid "Preview or arrange media"
 msgstr "Προεπισκόπηση ή οργάνωση μέσων"
 
-#: class-ml-gallery.php:1827
-#: class-ml-gallery.php:5154
+#: class-ml-gallery.php:1866
+#: class-ml-gallery.php:5220
 msgid "Preview"
 msgstr "Προεπισκόπηση"
 
-#: class-ml-gallery.php:1831
+#: class-ml-gallery.php:1870
 msgid "Arrange"
 msgstr "Διάταξη"
 
-#: class-ml-gallery.php:1838
+#: class-ml-gallery.php:1877
 msgid "Desktop width"
 msgstr "Πλάτος επιφάνειας εργασίας"
 
-#: class-ml-gallery.php:1842
+#: class-ml-gallery.php:1881
 msgid "Laptop width"
 msgstr "Πλάτος φορητού υπολογιστή"
 
-#: class-ml-gallery.php:1846
+#: class-ml-gallery.php:1885
 msgid "Tablet width"
 msgstr "Πλάτος tablet"
 
-#: class-ml-gallery.php:1850
+#: class-ml-gallery.php:1889
 msgid "Mobile width"
 msgstr "Πλάτος κινητού"
 
-#: class-ml-gallery.php:1854
+#: class-ml-gallery.php:1893
 msgid "Preview at desktop, laptop, tablet or mobile width"
 msgstr "Προεπισκόπηση σε υπολογιστή, φορητό υπολογιστή, ταμπλέτα ή κινητό"
 
-#: class-ml-gallery.php:1872
-#: class-ml-gallery.php:3944
+#: class-ml-gallery.php:1911
+#: class-ml-gallery.php:3987
 msgid "Order is randomised for each visitor."
 msgstr "Η σειρά είναι τυχαία για κάθε επισκέπτη."
 
-#: class-ml-gallery.php:1876
-#: class-ml-gallery.php:3943
+#: class-ml-gallery.php:1915
+#: class-ml-gallery.php:3986
 #. translators: %s: the selected image order, e.g. "A to Z (by filename)".
 #, php-format
 msgid "Sorted %s — switch to Drag-and-drop to reorder."
 msgstr "Ταξινομημένα %s — εναλλαγή σε Σύρσιμο και Απόθεση για αναδιάταξη."
 
-#: class-ml-gallery.php:1884
+#: class-ml-gallery.php:1923
 msgid "No images or videos added yet"
 msgstr "Δεν έχουν προστεθεί εικόνες ή βίντεο ακόμα"
 
-#: class-ml-gallery.php:1926
-#: class-ml-gallery.php:3929
+#: class-ml-gallery.php:1965
+#: class-ml-gallery.php:3972
 msgid "Remove media item"
 msgstr "Αφαίρεση στοιχείου μέσων"
 
-#: class-ml-gallery.php:1931
-#: class-ml-gallery.php:3940
+#: class-ml-gallery.php:1970
+#: class-ml-gallery.php:3983
 msgid "Edit caption"
 msgstr "Επεξεργασία λεζάντας"
 
-#: class-ml-gallery.php:1931
-#: class-ml-gallery.php:1933
-#: class-ml-gallery.php:3941
+#: class-ml-gallery.php:1970
+#: class-ml-gallery.php:1972
+#: class-ml-gallery.php:3984
 msgid "Add caption"
 msgstr "Προσθήκη λεζάντας"
 
-#: class-ml-gallery.php:1965
+#: class-ml-gallery.php:2004
 #: blocks/ml-gallery/build/index.js:1
 #: blocks/ml-gallery/src/preview.js:51
 msgid "Gallery preview"
 msgstr "Προεπισκόπηση γκαλερί"
 
-#: class-ml-gallery.php:1971
+#: class-ml-gallery.php:2010
 msgid "Add Images or Videos"
 msgstr "Προσθέστε εικόνες ή βίντεο"
 
-#: class-ml-gallery.php:1975
+#: class-ml-gallery.php:2014
 msgid "More ways to add images or videos"
 msgstr "Περισσότεροι τρόποι για να προσθέσετε εικόνες ή βίντεο"
 
-#: class-ml-gallery.php:1981
+#: class-ml-gallery.php:2020
 msgid "Upload"
 msgstr "Ανέβασμα"
 
-#: class-ml-gallery.php:1986
+#: class-ml-gallery.php:2025
 msgid "Media Library"
 msgstr "Βιβλιοθήκη Μέσων"
 
-#: class-ml-gallery.php:1991
+#: class-ml-gallery.php:2030
 msgid "Server Folder"
 msgstr "Φάκελος Διακομιστή"
 
-#: class-ml-gallery.php:1996, fuzzy
+#: class-ml-gallery.php:2035, fuzzy
 msgid "ZIP"
 msgstr "ZIP"
 
-#: class-ml-gallery.php:2001
+#: class-ml-gallery.php:2040
 msgid "Livid.com Video"
 msgstr "Βίντεο από το Livid.com"
 
-#: class-ml-gallery.php:2005
+#: class-ml-gallery.php:2044
 msgid "YouTube Video"
 msgstr "Βίντεο από το YouTube"
 
-#: class-ml-gallery.php:2006
+#: class-ml-gallery.php:2045
 msgid "Vimeo Video"
 msgstr "Βίντεο από το Vimeo"
 
-#: class-ml-gallery.php:2007
+#: class-ml-gallery.php:2047
 msgid "WooCommerce Products"
 msgstr "WooCommerce Προϊόντα"
 
-#: class-ml-gallery.php:2022
+#: class-ml-gallery.php:2062
 msgid "Where to add new media"
 msgstr "Πού να προσθέσετε νέα μέσα"
 
-#: class-ml-gallery.php:2023
+#: class-ml-gallery.php:2063
 msgid "Add new media at:"
 msgstr "Προσθέστε νέα μέσα στο:"
 
-#: class-ml-gallery.php:2027
+#: class-ml-gallery.php:2067
 msgid "Start"
 msgstr "Έναρξη"
 
-#: class-ml-gallery.php:2032
+#: class-ml-gallery.php:2072
 msgid "End"
 msgstr "Τέλος"
 
-#: class-ml-gallery.php:2039
+#: class-ml-gallery.php:2079
 msgid ""
 "The order media appear in on your site. Random reshuffles for each visitor, "
 "which page caching can defeat."
@@ -786,134 +1215,134 @@ msgstr ""
 "ανακατεύματα για κάθε επισκέπτη, τα οποία μπορεί να παρακάμψει η προσωρινή "
 "αποθήκευση σελίδας."
 
-#: class-ml-gallery.php:2039
+#: class-ml-gallery.php:2079
 msgid "Media Order:"
 msgstr "Σειρά Μέσων:"
 
-#: class-ml-gallery.php:2053
+#: class-ml-gallery.php:2093
 msgid "Layout"
 msgstr "Διάταξη"
 
-#: class-ml-gallery.php:2056
+#: class-ml-gallery.php:2096
 msgid "Gallery layout"
 msgstr "Διάταξη γκαλερί"
 
-#: class-ml-gallery.php:2058
+#: class-ml-gallery.php:2098
 msgid "Evenly sized media arranged in a fixed grid"
 msgstr "Μέσα με ίσες διαστάσεις οργανωμένα σε σταθερό πλέγμα"
 
-#: class-ml-gallery.php:2068
-#: class-ml-gallery.php:5157
+#: class-ml-gallery.php:2108
+#: class-ml-gallery.php:5223
 msgid "Grid"
 msgstr "Πλέγμα"
 
-#: class-ml-gallery.php:2072
+#: class-ml-gallery.php:2112
 msgid "Media at their natural heights, fitting together like a brick wall"
 msgstr ""
 "Μέσα στις φυσικές τους υψηλές, που ταιριάζουν μεταξύ τους όπως ένας τοίχος "
 "από τούβλα"
 
-#: class-ml-gallery.php:2082
-#: class-ml-gallery.php:5156, fuzzy
+#: class-ml-gallery.php:2122
+#: class-ml-gallery.php:5222, fuzzy
 msgid "Masonry"
 msgstr "Masonry"
 
-#: class-ml-gallery.php:2086
+#: class-ml-gallery.php:2126
 msgid "Media scaled to fill each row edge-to-edge with a consistent height"
 msgstr ""
 "Μέσα κλιμακωμένα ώστε να γεμίζουν κάθε σειρά από άκρη σε άκρη με σταθερό "
 "ύψος"
 
-#: class-ml-gallery.php:2098
-#: class-ml-gallery.php:5158
+#: class-ml-gallery.php:2138
+#: class-ml-gallery.php:5224
 msgid "Justified"
 msgstr "Δικαιολογημένο"
 
-#: class-ml-gallery.php:2102
+#: class-ml-gallery.php:2142
 msgid "Media displayed one at a time in a scrollable slideshow"
 msgstr "Μέσα που εμφανίζονται ένα τη φορά σε μια κύλιση διαφανειών"
 
-#: class-ml-gallery.php:2111
+#: class-ml-gallery.php:2151
 msgid "Carousel"
 msgstr "Καρουσέλ"
 
-#: class-ml-gallery.php:2115
+#: class-ml-gallery.php:2155
 msgid "Large main image or video with a scrollable thumbnail strip below"
 msgstr "Μεγάλη κύρια εικόνα ή βίντεο με μια κύλιση ταινία μικρογραφιών από κάτω"
 
-#: class-ml-gallery.php:2125
+#: class-ml-gallery.php:2165
 msgid "Showcase"
 msgstr "Προβολή"
 
-#: class-ml-gallery.php:2145
+#: class-ml-gallery.php:2185
 msgid "Compare two images by dragging a divider"
 msgstr "Συγκρίνετε δύο εικόνες σύροντας έναν διαχωριστή"
 
-#: class-ml-gallery.php:2151
+#: class-ml-gallery.php:2191
 msgid "Before & After"
 msgstr "Πριν & Μετά"
 
-#: class-ml-gallery.php:2153
+#: class-ml-gallery.php:2193
 msgid "The Before & After layout requires MetaSlider Gallery Pro"
 msgstr "Η διάταξη Πριν & Μετά απαιτεί MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2182
+#: class-ml-gallery.php:2222
 msgid "Desktop"
 msgstr "Υπολογιστής"
 
-#: class-ml-gallery.php:2183
+#: class-ml-gallery.php:2223
 msgid "Number of columns on desktop screens (1440px and wider)"
 msgstr "Αριθμός στηλών σε οθόνες υπολογιστών (1440px και ευρύτερες)"
 
-#: class-ml-gallery.php:2189
+#: class-ml-gallery.php:2229
 msgid "Laptop"
 msgstr "Φορητός υπολογιστής"
 
-#: class-ml-gallery.php:2190
+#: class-ml-gallery.php:2230
 msgid "Number of columns on laptops (1024px to 1439px)"
 msgstr "Αριθμός στηλών σε φορητούς υπολογιστές (1024px έως 1439px)"
 
-#: class-ml-gallery.php:2196
+#: class-ml-gallery.php:2236
 msgid "Tablet"
 msgstr "Ταμπλέτα"
 
-#: class-ml-gallery.php:2197
+#: class-ml-gallery.php:2237
 msgid "Number of columns on tablets (768px to 1023px)"
 msgstr "Αριθμός στηλών σε ταμπλέτες (768px έως 1023px)"
 
-#: class-ml-gallery.php:2203
+#: class-ml-gallery.php:2243
 msgid "Mobile"
 msgstr "Κινητό"
 
-#: class-ml-gallery.php:2204
+#: class-ml-gallery.php:2244
 msgid "Number of columns on phones (up to 767px)"
 msgstr "Αριθμός στηλών σε τηλέφωνα (έως 767px)"
 
-#: class-ml-gallery.php:2211
+#: class-ml-gallery.php:2251
 msgid "Number of columns to show at each screen size"
 msgstr "Αριθμός στηλών που θα εμφανίζονται σε κάθε μέγεθος οθόνης"
 
-#: class-ml-gallery.php:2211
+#: class-ml-gallery.php:2251
 msgid "Columns"
 msgstr "Στήλες"
 
-#: class-ml-gallery.php:2230
+#: class-ml-gallery.php:2270
 msgid "Height of the gallery media, in pixels"
 msgstr "Υψος των μέσων γκαλερί, σε πίξελ"
 
-#: class-ml-gallery.php:2231
+#: class-ml-gallery.php:2271
 msgid "Height"
 msgstr "Ύψος"
 
-#: class-ml-gallery.php:2243
+#: class-ml-gallery.php:2283
 msgid "Space between media"
 msgstr "Χώρος μεταξύ των μέσων"
 
-#: class-ml-gallery.php:2244
+#: class-ml-gallery.php:2284
 msgid "Gap"
 msgstr "Κενό"
 
-#: class-ml-gallery.php:2260
+#: class-ml-gallery.php:2300
 msgid ""
 "Show only the first batch of media, with a button that reveals more. "
 "Applies to Grid, Masonry, and Justified layouts."
@@ -922,12 +1351,12 @@ msgstr ""
 "περισσότερα. Ισχύει για τα πλέγματα, τοίχο από τούβλα και δικαιολογημένες "
 "διάταξεις."
 
-#: class-ml-gallery.php:2260
-#: class-ml-gallery.php:4541
+#: class-ml-gallery.php:2300
+#: class-ml-gallery.php:4597
 msgid "Load More"
 msgstr "Φόρτωση Περισσότερων"
 
-#: class-ml-gallery.php:2273
+#: class-ml-gallery.php:2313
 msgid ""
 "How many media items to show at first, and how many each press of the "
 "button adds"
@@ -935,71 +1364,71 @@ msgstr ""
 "Πόσα στοιχεία μέσων να δείξουν αρχικά και πόσα προσθέτει κάθε πάτημα του "
 "κουμπιού"
 
-#: class-ml-gallery.php:2273
+#: class-ml-gallery.php:2313
 msgid "Media per batch"
 msgstr "Μέσα ανά παρτίδα"
 
-#: class-ml-gallery.php:2288
+#: class-ml-gallery.php:2328
 msgid "Zoom controls require MetaSlider Gallery Pro"
 msgstr "Οι ρυθμίσεις ζουμ απαιτούν MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2289
+#: class-ml-gallery.php:2329
 msgid "Fullscreen mode requires MetaSlider Gallery Pro"
 msgstr "Η λειτουργία πλήρους οθόνης απαιτεί MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2290
+#: class-ml-gallery.php:2330
 msgid "Image rotation requires MetaSlider Gallery Pro"
 msgstr "Η περιστροφή εικόνας απαιτεί MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2291
+#: class-ml-gallery.php:2331
 msgid "Autoplay requires MetaSlider Gallery Pro"
 msgstr "Η αυτόματη αναπαραγωγή απαιτεί MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2292
+#: class-ml-gallery.php:2332
 msgid "Social sharing requires MetaSlider Gallery Pro"
 msgstr "Η κοινωνική κοινή χρήση απαιτεί MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2293
+#: class-ml-gallery.php:2333
 msgid "Pager requires MetaSlider Gallery Pro"
 msgstr "Ο Pager απαιτεί το MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2294
+#: class-ml-gallery.php:2334
 msgid "Unique Image URLs require MetaSlider Gallery Pro"
 msgstr "Τα μοναδικά URLs εικόνας απαιτούν MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2295
+#: class-ml-gallery.php:2335
 msgid "Image protection requires MetaSlider Gallery Pro"
 msgstr "Η προστασία εικόνας απαιτεί το MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2296
+#: class-ml-gallery.php:2336
 msgid "Watermarking requires MetaSlider Gallery Pro"
 msgstr "Η προσθήκη υδατογραφήματος απαιτεί MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2297
+#: class-ml-gallery.php:2337
 msgid "Photo metadata requires MetaSlider Gallery Pro"
 msgstr "Τα μεταδεδομένα φωτογραφίας απαιτούν MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2298
+#: class-ml-gallery.php:2338
 msgid "Likes require MetaSlider Gallery Pro"
 msgstr "Οι «Like» απαιτούν MetaSlider Gallery Pro"
 
-#: class-ml-gallery.php:2302
+#: class-ml-gallery.php:2342
 msgid "Show left and right navigation arrows"
 msgstr "Εμφάνιση αριστερών και δεξιών βελών πλοήγησης"
 
-#: class-ml-gallery.php:2303
+#: class-ml-gallery.php:2343
 msgid "Display the current media item number and total count"
 msgstr "Εμφάνιση του τρέχοντος αριθμού στοιχείων μέσων και του συνολικού αριθμού"
 
-#: class-ml-gallery.php:2304
+#: class-ml-gallery.php:2344
 msgid "Show a strip of thumbnails at the bottom of the gallery"
 msgstr "Δείξτε μια ταινία μικρογραφιών στο κάτω μέρος της γκαλερί"
 
-#: class-ml-gallery.php:2305
+#: class-ml-gallery.php:2345
 msgid "Show dot navigation area below each media item."
 msgstr "Δείξτε την περιοχή πλοήγησης κουκίδων κάτω από κάθε στοιχείο μέσων."
 
-#: class-ml-gallery.php:2306
+#: class-ml-gallery.php:2346
 msgid ""
 "Show a button that returns to the first media item. Handy for large "
 "galleries."
@@ -1007,7 +1436,7 @@ msgstr ""
 "Δείξτε ένα κουμπί που επιστρέφει στο πρώτο στοιχείο μέσων. Χρήσιμο για "
 "μεγάλες γκαλερί."
 
-#: class-ml-gallery.php:2307
+#: class-ml-gallery.php:2347
 msgid ""
 "Let visitors click the slide counter and type a number to jump straight to "
 "that media item."
@@ -1016,11 +1445,11 @@ msgstr ""
 "πληκτρολογήσουν έναν αριθμό για να μεταβούν κατευθείαν σε αυτό το στοιχείο "
 "μέσων."
 
-#: class-ml-gallery.php:2308
+#: class-ml-gallery.php:2348
 msgid "Show each media item's number on its thumbnail."
 msgstr "Δείξτε τον αριθμό κάθε στοιχείου μέσων στη μικρογραφία του."
 
-#: class-ml-gallery.php:2309
+#: class-ml-gallery.php:2349
 msgid ""
 "Pinch or scroll to zoom in and out of gallery images. The Zoom control will "
 "appear only if the original size is larger than the gallery size."
@@ -1029,11 +1458,11 @@ msgstr ""
 "έλεγχος ζουμ θα εμφανιστεί μόνο αν το αρχικό μέγεθος είναι μεγαλύτερο από "
 "το μέγεθος της γκαλερί."
 
-#: class-ml-gallery.php:2310
+#: class-ml-gallery.php:2350
 msgid "Expand the gallery window to fill the whole screen."
 msgstr "Επέκταση του παραθύρου της γκαλερί για να καλύψει ολόκληρη την οθόνη."
 
-#: class-ml-gallery.php:2311
+#: class-ml-gallery.php:2351
 msgid ""
 "Users can rotate images left or right, plus flip them vertically or "
 "horizontally."
@@ -1041,17 +1470,17 @@ msgstr ""
 "Οι χρήστες μπορούν να περιστρέφουν τις εικόνες αριστερά ή δεξιά, καθώς και "
 "να τις αναστρέφουν κατακόρυφα ή οριζόντια."
 
-#: class-ml-gallery.php:2312
+#: class-ml-gallery.php:2352
 msgid "Automatically advance through the media without the user clicking."
 msgstr "Προχωρήστε αυτόματα μέσα από τα μέσα χωρίς να κάνει κλικ ο χρήστης."
 
-#: class-ml-gallery.php:2313
+#: class-ml-gallery.php:2353
 msgid "Enable users to share images on Facebook, X, or Pinterest."
 msgstr ""
 "Δυνατότητα στους χρήστες να μοιράζονται εικόνες στο Facebook, X, ή "
 "Pinterest."
 
-#: class-ml-gallery.php:2314
+#: class-ml-gallery.php:2354
 msgid ""
 "Create a unique URL for each media item to enable direct linking inside a "
 "gallery."
@@ -1059,9 +1488,9 @@ msgstr ""
 "Δημιουργήστε μια μοναδική διεύθυνση URL για κάθε στοιχείο μέσων για να "
 "επιτρέψετε άμεσες συνδέσεις μέσα σε μια γκαλερί."
 
-#: class-ml-gallery.php:2315
-#: class-ml-slider-lightbox.php:4749
-#: class-ml-slider-lightbox.php:4946
+#: class-ml-gallery.php:2355
+#: class-ml-slider-lightbox.php:4751
+#: class-ml-slider-lightbox.php:4948
 msgid ""
 "Discourage casual saving by blocking right-click, drag, and long-press on "
 "gallery images."
@@ -1069,7 +1498,7 @@ msgstr ""
 "Αποθαρρύνετε την τυχαία αποθήκευση αποκλείοντας το δεξί κλικ, τη μεταφορά "
 "και την παρατεταμένη πίεση στις εικόνες της γκαλερί."
 
-#: class-ml-gallery.php:2316
+#: class-ml-gallery.php:2356
 msgid ""
 "Overlay your logo on gallery window images. This discourages casual "
 "copying; it does not prevent it."
@@ -1077,7 +1506,7 @@ msgstr ""
 "Επικαλύψτε το λογότυπό σας στις εικόνες του παραθύρου της γκαλερί. Αυτό "
 "αποθαρρύνει την τυχαία αντιγραφή, αλλά δεν την αποτρέπει."
 
-#: class-ml-gallery.php:2317
+#: class-ml-gallery.php:2357
 msgid ""
 "Show the camera settings a photo was taken with — camera, lens, aperture, "
 "shutter speed and ISO — beneath its caption."
@@ -1086,7 +1515,7 @@ msgstr ""
 "κάμερα, φακός, διάφραγμα, ταχύτητα κλείστρου και ISO — κάτω από την λεζάντα "
 "της."
 
-#: class-ml-gallery.php:2318
+#: class-ml-gallery.php:2358
 msgid ""
 "Let visitors heart images. The count is shared across every gallery using "
 "the image."
@@ -1094,35 +1523,35 @@ msgstr ""
 "Αφήστε τους επισκέπτες να «αγαπήσουν» τις εικόνες. Ο αριθμός μοιράζεται σε "
 "κάθε γκαλερί που χρησιμοποιεί την εικόνα."
 
-#: class-ml-gallery.php:2319
+#: class-ml-gallery.php:2359
 msgid "Navigate media using left and right arrow keys"
 msgstr "Πλοηγηθείτε στα μέσα χρησιμοποιώντας τα πλήκτρα βέλους αριστερά και δεξιά"
 
-#: class-ml-gallery.php:2320
+#: class-ml-gallery.php:2360
 msgid "Scroll through media using the mouse wheel"
 msgstr "Κυλήστε μέσα χρησιμοποιώντας τη ροδέλα του ποντικιού"
 
-#: class-ml-gallery.php:2321
+#: class-ml-gallery.php:2361
 msgid "Swipe up or down to close the gallery on touch devices"
 msgstr ""
 "Σύρετε προς τα επάνω ή προς τα κάτω για να κλείσετε τη γκαλερί σε συσκευές "
 "αφής"
 
-#: class-ml-gallery.php:2322
+#: class-ml-gallery.php:2362
 msgid "Cycle back to the first media item after reaching the last"
 msgstr "Επιστροφή στο πρώτο στοιχείο μέσων μετά την επίτευξη του τελευταίου"
 
-#: class-ml-gallery.php:2323
+#: class-ml-gallery.php:2363
 msgid "Show a download button for each image"
 msgstr "Εμφάνιση κουμπιού λήψης για κάθε εικόνα"
 
-#: class-ml-gallery.php:2324
+#: class-ml-gallery.php:2364
 msgid "Show a button that expands the carousel to fill the browser window."
 msgstr ""
 "Εμφάνιση ενός κουμπιού που επεκτείνει την καρουσέλ για να γεμίσει το "
 "παράθυρο του προγράμματος περιήγησης."
 
-#: class-ml-gallery.php:2325
+#: class-ml-gallery.php:2365
 msgid ""
 "Open media in a window overlay when clicked. Turn it off on Carousel or "
 "Showcase to keep the gallery on the page without the overlay."
@@ -1131,17 +1560,17 @@ msgstr ""
 "το στην Καρουσέλ ή στην Παρουσίαση για να κρατήσετε τη γκαλερί στη σελίδα "
 "χωρίς την επικαλυψη."
 
-#: class-ml-gallery.php:2326
+#: class-ml-gallery.php:2366
 msgid "Show a button over the gallery that opens the gallery window when clicked."
 msgstr ""
 "Εμφάνιση κουμπιού πάνω από τη γκαλερί που ανοίγει το παράθυρο γκαλερί όταν "
 "κάνετε κλικ."
 
-#: class-ml-gallery.php:2327
+#: class-ml-gallery.php:2367
 msgid "Show an icon on the button instead of text."
 msgstr "Εμφάνιση εικονιδίου στο κουμπί αντί για κείμενο."
 
-#: class-ml-gallery.php:2328
+#: class-ml-gallery.php:2368
 msgid ""
 "Hide the caption until the media item is hovered. Captions always show on "
 "devices without hover support."
@@ -1149,77 +1578,77 @@ msgstr ""
 "Απόκρυψη της λεζάντας μέχρι να περάσετε το ποντίκι πάνω από το μέσο. Οι "
 "λεζάντες εμφανίζονται πάντα σε συσκευές χωρίς υποστήριξη hover."
 
-#: class-ml-gallery.php:2329
+#: class-ml-gallery.php:2369
 msgid "Start playing as soon as the gallery opens on a video."
 msgstr "Ξεκινήστε την αναπαραγωγή μόλις ανοίξει η γκαλερί σε ένα βίντεο."
 
-#: class-ml-gallery.php:2330
+#: class-ml-gallery.php:2370
 msgid "Start playing each video as the visitor reaches it, not just the first one."
 msgstr ""
 "Ξεκινήστε την αναπαραγωγή κάθε βίντεο καθώς ο επισκέπτης φτάνει σε αυτό, "
 "όχι μόνο το πρώτο."
 
-#: class-ml-gallery.php:2331
+#: class-ml-gallery.php:2371
 msgid "Move to the next item and keep playing when a video finishes."
 msgstr ""
 "Μετακινηθείτε στο επόμενο στοιχείο και συνεχίστε την αναπαραγωγή όταν "
 "τελειώνει ένα βίντεο."
 
-#: class-ml-gallery.php:2332
+#: class-ml-gallery.php:2372
 msgid "Restart each video automatically when it reaches the end."
 msgstr "Επαναλάβετε αυτόματα κάθε βίντεο όταν φτάσει στο τέλος."
 
-#: class-ml-gallery.php:2333
+#: class-ml-gallery.php:2373
 msgid "Play videos without sound."
 msgstr "Παίξτε βίντεο χωρίς ήχο."
 
-#: class-ml-gallery.php:2378
+#: class-ml-gallery.php:2418
 msgid "Full (original)"
 msgstr "Πλήρες (αρχικό)"
 
-#: class-ml-gallery.php:2379
+#: class-ml-gallery.php:2419
 msgid "Custom…"
 msgstr "Προσαρμοσμένο…"
 
-#: class-ml-gallery.php:2394
+#: class-ml-gallery.php:2434
 msgid "Width and height in pixels, between 50 and 4000"
 msgstr "Πλάτος και ύψος σε pixel, μεταξύ 50 και 4000"
 
-#: class-ml-gallery.php:2394
+#: class-ml-gallery.php:2434
 msgid "Custom Size"
 msgstr "Προσαρμοσμένο Μέγεθος"
 
-#: class-ml-gallery.php:2400
+#: class-ml-gallery.php:2440
 msgid "W"
 msgstr "Π"
 
-#: class-ml-gallery.php:2401
+#: class-ml-gallery.php:2441
 msgid "Custom width"
 msgstr "Προσαρμοσμένο πλάτος"
 
-#: class-ml-gallery.php:2407
+#: class-ml-gallery.php:2447
 msgid "H"
 msgstr "Υ"
 
-#: class-ml-gallery.php:2408
+#: class-ml-gallery.php:2448
 msgid "Custom height"
 msgstr "Προσαρμοσμένο ύψος"
 
-#: class-ml-gallery.php:2412
+#: class-ml-gallery.php:2452
 msgid "Crop to fill the exact size instead of scaling to fit within it"
 msgstr ""
 "Κόψτε για να γεμίσει το ακριβές μέγεθος αντί να κλιμακωθεί για να ταιριάξει "
 "σε αυτό"
 
-#: class-ml-gallery.php:2412
+#: class-ml-gallery.php:2452
 msgid "Crop to exact size"
 msgstr "Κόψτε σε ακριβές μέγεθος"
 
-#: class-ml-gallery.php:2427
+#: class-ml-gallery.php:2467
 msgid "Show in Gallery Window"
 msgstr "Εμφάνιση στο Παράθυρο Γκαλερί"
 
-#: class-ml-gallery.php:2440
+#: class-ml-gallery.php:2480
 msgid ""
 "Choose how visitors open the gallery window: click the image, click an "
 "icon, or click a button."
@@ -1227,68 +1656,64 @@ msgstr ""
 "Επιλέξτε πώς οι επισκέπτες ανοίγουν το παράθυρο της γκαλερί: κάντε κλικ "
 "στην εικόνα, κάντε κλικ σε ένα εικονίδιο ή κάντε κλικ σε ένα κουμπί."
 
-#: class-ml-gallery.php:2440
+#: class-ml-gallery.php:2480
 msgid "Open with"
 msgstr "Άνοιγμα με"
 
-#: class-ml-gallery.php:2453
+#: class-ml-gallery.php:2493
 msgid "Text shown on the button that opens the gallery window"
 msgstr "Κείμενο που εμφανίζεται στο κουμπί που ανοίγει το παράθυρο της γκαλερί"
 
-#: class-ml-gallery.php:2453
-#: class-ml-slider-lightbox.php:3027
-msgid "Button Text"
-msgstr "Κείμενο κουμπιού"
-
-#: class-ml-gallery.php:2458
-#: class-ml-gallery.php:4522
-#: class-ml-slider-lightbox.php:1871
-#: class-ml-slider-lightbox.php:3653
-#: class-ml-slider-lightbox.php:7004
-#: class-ml-slider-lightbox.php:7027
+#: class-ml-gallery.php:2498
+#: class-ml-gallery.php:4578
+#: class-ml-slider-lightbox.php:1872
+#: class-ml-slider-lightbox.php:3655
+#: class-ml-slider-lightbox.php:7096
+#: class-ml-slider-lightbox.php:7119
 msgid "Open in Gallery"
 msgstr "Άνοιγμα στη Γκαλερί"
 
-#: class-ml-gallery.php:2463
+#: class-ml-gallery.php:2503
 msgid "Where the button or icon sits over the gallery"
 msgstr "Πού βρίσκεται το κουμπί ή το εικονίδιο πάνω από τη γκαλερί"
 
-#: class-ml-gallery.php:2463
-#: class-ml-slider-lightbox.php:3036
+#: class-ml-gallery.php:2503
+#: class-ml-slider-lightbox.php:3038
 msgid "Button Position"
 msgstr "Θέση κουμπιού"
 
-#: class-ml-gallery.php:2465
+#: class-ml-gallery.php:2505
 msgid "Top Right"
 msgstr "Επάνω Δεξιά"
 
-#: class-ml-gallery.php:2466
-#: class-ml-slider-lightbox.php:3670
-#: class-ml-slider-lightbox.php:3696
+#: class-ml-gallery.php:2506
+#: class-ml-slider-lightbox.php:3672
+#: class-ml-slider-lightbox.php:3698
 msgid "Top Left"
 msgstr "Επάνω Αριστερά"
 
-#: class-ml-gallery.php:2467
-#: class-ml-slider-lightbox.php:3671
-#: class-ml-slider-lightbox.php:3697
+#: class-ml-gallery.php:2507
+#: class-ml-slider-lightbox.php:3673
+#: class-ml-slider-lightbox.php:3699
 msgid "Bottom Right"
 msgstr "Κάτω Δεξιά"
 
-#: class-ml-gallery.php:2468
-#: class-ml-slider-lightbox.php:3672
-#: class-ml-slider-lightbox.php:3698
+#: class-ml-gallery.php:2508
+#: class-ml-slider-lightbox.php:3674
+#: class-ml-slider-lightbox.php:3700
 msgid "Bottom Left"
 msgstr "Κάτω Αριστερά"
 
-#: class-ml-gallery.php:2475
+#: class-ml-gallery.php:2515
+#: import/class-ml-gallery-import.php:382
 msgid "Images"
 msgstr "Εικόνες"
 
-#: class-ml-gallery.php:2482
+#: class-ml-gallery.php:2522
 msgid "Gallery Image Size"
 msgstr "Μέγεθος Εικόνας Γκαλερί"
 
-#: class-ml-gallery.php:2483
+#: class-ml-gallery.php:2523
 msgid ""
 "The size of the images shown in the gallery on the page. Carousel and "
 "Showcase use the Window Image Size for their main image."
@@ -1297,11 +1722,11 @@ msgstr ""
 "και το Showcase χρησιμοποιούν το Μέγεθος Εικόνας Παραθύρου για την κύρια "
 "εικόνα τους."
 
-#: class-ml-gallery.php:2492
+#: class-ml-gallery.php:2532
 msgid "Window Image Size"
 msgstr "Μέγεθος Εικόνας Παραθύρου"
 
-#: class-ml-gallery.php:2493
+#: class-ml-gallery.php:2533
 msgid ""
 "The size of the image shown when a visitor clicks to view it in full, and "
 "of the main image in the Carousel and Showcase layouts"
@@ -1309,96 +1734,96 @@ msgstr ""
 "Το μέγεθος της εικόνας που εμφανίζεται όταν ένας επισκέπτης κάνει κλικ για "
 "να την δει πλήρη, και της κύριας εικόνας στα layouts Carousel και Showcase"
 
-#: class-ml-gallery.php:2502
+#: class-ml-gallery.php:2542
 msgid "Protect images"
 msgstr "Προστασία εικόνων"
 
-#: class-ml-gallery.php:2503
+#: class-ml-gallery.php:2543
 msgid "Watermark"
 msgstr "Υδατογράφημα"
 
-#: class-ml-gallery.php:2508
+#: class-ml-gallery.php:2548
 msgid "Display"
 msgstr "Εμφάνιση"
 
-#: class-ml-gallery.php:2510
+#: class-ml-gallery.php:2550
 msgid "Animation effect when moving between media items"
 msgstr "Εφέ κινούμενης εικόνας κατά την εναλλαγή μεταξύ στοιχείων πολυμέσων"
 
-#: class-ml-gallery.php:2510
-#: class-ml-gallery.php:2646
+#: class-ml-gallery.php:2550
+#: class-ml-gallery.php:2686
 msgid "Transition"
 msgstr "Μετάβαση"
 
-#: class-ml-gallery.php:2519
-#: class-ml-slider-lightbox.php:2987
+#: class-ml-gallery.php:2559
+#: class-ml-slider-lightbox.php:2989
 msgid "Arrows"
 msgstr "Βέλη"
 
-#: class-ml-gallery.php:2521
+#: class-ml-gallery.php:2561
 msgid "Slide Counter"
 msgstr "Μετρητής διαφανειών"
 
-#: class-ml-gallery.php:2523
+#: class-ml-gallery.php:2563
 msgid "Thumbnails"
 msgstr "Μικρογραφίες"
 
-#: class-ml-gallery.php:2524
+#: class-ml-gallery.php:2564
 msgid "Number thumbnails"
 msgstr "Αριθμός μικρογραφιών"
 
-#: class-ml-gallery.php:2526
+#: class-ml-gallery.php:2566
 msgid "Pager"
 msgstr "Σελίδα"
 
-#: class-ml-gallery.php:2531
-#: class-ml-slider-lightbox.php:2674
+#: class-ml-gallery.php:2571
+#: class-ml-slider-lightbox.php:2676
 msgid "Navigation"
 msgstr "Πλοήγηση"
 
-#: class-ml-gallery.php:2532
+#: class-ml-gallery.php:2572
 msgid "Loop"
 msgstr "Επανάληψη"
 
-#: class-ml-gallery.php:2533
+#: class-ml-gallery.php:2573
 msgid "Keyboard"
 msgstr "Πληκτρολόγιο"
 
-#: class-ml-gallery.php:2534
+#: class-ml-gallery.php:2574
 msgid "Mouse wheel"
 msgstr "Ρόδα ποντικιού"
 
-#: class-ml-gallery.php:2535
+#: class-ml-gallery.php:2575
 msgid "Swipe to close"
 msgstr "Σύρετε για να κλείσετε"
 
-#: class-ml-gallery.php:2539
-#: class-ml-gallery.php:4393
-#: class-ml-slider-lightbox.php:1889
+#: class-ml-gallery.php:2579
+#: class-ml-gallery.php:4436
+#: class-ml-slider-lightbox.php:1891
 msgid "Video"
 msgstr "Βίντεο"
 
-#: class-ml-gallery.php:2540
+#: class-ml-gallery.php:2580
 msgid "Play video on open"
 msgstr "Παίξτε το βίντεο κατά το άνοιγμα"
 
-#: class-ml-gallery.php:2541
+#: class-ml-gallery.php:2581
 msgid "Play every video"
 msgstr "Παίξτε κάθε βίντεο"
 
-#: class-ml-gallery.php:2542
+#: class-ml-gallery.php:2582
 msgid "Play next when video ends"
 msgstr "Παίξτε το επόμενο όταν τελειώσει το βίντεο"
 
-#: class-ml-gallery.php:2543
+#: class-ml-gallery.php:2583
 msgid "Loop video"
 msgstr "Επαναλαμβάνετε το βίντεο"
 
-#: class-ml-gallery.php:2544
+#: class-ml-gallery.php:2584
 msgid "Mute video"
 msgstr "Σίγαση βίντεο"
 
-#: class-ml-gallery.php:2546
+#: class-ml-gallery.php:2586
 msgid ""
 "Browsers only allow videos to start on their own when they are muted, so "
 "autoplaying videos play without sound."
@@ -1406,12 +1831,12 @@ msgstr ""
 "Οι περιηγητές επιτρέπουν μόνο την αυτόματη αναπαραγωγή βίντεο όταν είναι "
 "σιωπηλά, έτσι τα βίντεο που αναπαράγονται αυτόματα παίζουν χωρίς ήχο."
 
-#: class-ml-gallery.php:2555
-#: class-ml-gallery.php:2557
+#: class-ml-gallery.php:2595
+#: class-ml-gallery.php:2597
 msgid "Captions"
 msgstr "Λεζάντες"
 
-#: class-ml-gallery.php:2557
+#: class-ml-gallery.php:2597
 msgid ""
 "Where captions appear: on gallery thumbnails, in the gallery window, or "
 "both."
@@ -1419,7 +1844,7 @@ msgstr ""
 "Πού εμφανίζονται οι λεζάντες: σε θραύσματα γκαλερί, στο παράθυρο γκαλερί ή "
 "και στα δύο."
 
-#: class-ml-gallery.php:2571
+#: class-ml-gallery.php:2611
 msgid ""
 "Where each caption's text comes from: your typed caption, or its Media "
 "Library caption or description. Empty media fields fall back to your typed "
@@ -1429,11 +1854,11 @@ msgstr ""
 "ή η λεζάντα ή περιγραφή από τη Βιβλιοθήκη Πολυμέσων. Τα κενά πεδία "
 "πολυμέσων επιστρέφουν στην πληκτρολογημένη λεζάντα σας."
 
-#: class-ml-gallery.php:2571
+#: class-ml-gallery.php:2611
 msgid "Caption Content"
 msgstr "Περιεχόμενο Λεζάντας"
 
-#: class-ml-gallery.php:2580
+#: class-ml-gallery.php:2620
 msgid ""
 "Where the caption sits on the media item. Applies to gallery captions only "
 "— not the gallery window."
@@ -1441,11 +1866,11 @@ msgstr ""
 "Πού είναι τοποθετημένη η λεζάντα στο μέσο. Ισχύει μόνο για τις λεζάντες της "
 "γκαλερί — όχι για το παράθυρο της γκαλερί."
 
-#: class-ml-gallery.php:2580
+#: class-ml-gallery.php:2620
 msgid "Position"
 msgstr "Θέση"
 
-#: class-ml-gallery.php:2589
+#: class-ml-gallery.php:2629
 msgid ""
 "How caption text lines up within the media item. Applies to gallery "
 "captions only — not the gallery window."
@@ -1453,11 +1878,11 @@ msgstr ""
 "Πώς ευθυγραμμίζεται το κείμενο της λεζάντας μέσα στο μέσο. Ισχύει μόνο για "
 "τις λεζάντες της γκαλερί — όχι για το παράθυρο της γκαλερί."
 
-#: class-ml-gallery.php:2589
+#: class-ml-gallery.php:2629
 msgid "Align"
 msgstr "Ευθυγράμμιση"
 
-#: class-ml-gallery.php:2598
+#: class-ml-gallery.php:2638
 msgid ""
 "Caption text size. Applies to both gallery thumbnails and the gallery "
 "window."
@@ -1465,11 +1890,11 @@ msgstr ""
 "Μέγεθος κειμένου λεζάντας. Ισχύει και για τα θραύσματα γκαλερί και για το "
 "παράθυρο γκαλερί."
 
-#: class-ml-gallery.php:2599
+#: class-ml-gallery.php:2639
 msgid "Text Size"
 msgstr "Μέγεθος Κειμένου"
 
-#: class-ml-gallery.php:2611
+#: class-ml-gallery.php:2651
 msgid ""
 "Caption text color. Applies to both gallery thumbnails and the gallery "
 "window."
@@ -1477,11 +1902,11 @@ msgstr ""
 "Χρώμα κειμένου λεζάντας. Ισχύει και για τα θραύσματα γκαλερί και για το "
 "παράθυρο γκαλερί."
 
-#: class-ml-gallery.php:2611
+#: class-ml-gallery.php:2651
 msgid "Text Color"
 msgstr "Χρώμα Κειμένου"
 
-#: class-ml-gallery.php:2621
+#: class-ml-gallery.php:2661
 msgid ""
 "Caption background. Applies to both gallery thumbnails and the gallery "
 "window; on thumbnails it fades to transparent for readability."
@@ -1489,13 +1914,13 @@ msgstr ""
 "Φόντο λεζάντας. Ισχύει και για τα θραύσματα γκαλερί και για το παράθυρο "
 "γκαλερί; στα θραύσματα, αυτό εξασθενεί σε διαφάνεια για αναγνωσιμότητα."
 
-#: class-ml-gallery.php:2621
-#: class-ml-gallery.php:2688
-#: class-ml-slider-lightbox.php:2952
+#: class-ml-gallery.php:2661
+#: class-ml-gallery.php:2728
+#: class-ml-slider-lightbox.php:2954
 msgid "Background Color"
 msgstr "Χρώμα φόντου"
 
-#: class-ml-gallery.php:2631
+#: class-ml-gallery.php:2671
 msgid ""
 "How solid the caption background is. Lower values let more of the media "
 "show through; 0 leaves the text on the bare media."
@@ -1503,17 +1928,17 @@ msgstr ""
 "Πόσο στέρεο είναι το φόντο της λεζάντας. Χαμηλότερες τιμές επιτρέπουν στο "
 "μέσο να φαίνεται περισσότερο; 0 αφήνει το κείμενο πάνω στο γυμνό μέσο."
 
-#: class-ml-gallery.php:2632
-#: class-ml-gallery.php:2699
-#: class-ml-slider-lightbox.php:2961
+#: class-ml-gallery.php:2672
+#: class-ml-gallery.php:2739
+#: class-ml-slider-lightbox.php:2963
 msgid "Background Opacity"
 msgstr "Αδιαφάνεια φόντου"
 
-#: class-ml-gallery.php:2643
+#: class-ml-gallery.php:2683
 msgid "Reveal on Hover"
 msgstr "Αποκάλυψη με Hover"
 
-#: class-ml-gallery.php:2646
+#: class-ml-gallery.php:2686
 msgid ""
 "How the caption animates in. Applies to the gallery window only — not to "
 "gallery thumbnail captions."
@@ -1521,550 +1946,531 @@ msgstr ""
 "Πώς εισέρχεται η λεζάντα με animation. Ισχύει μόνο για το παράθυρο γκαλερί "
 "- όχι για τις λεζάντες θραυσμάτων γκαλερί."
 
-#: class-ml-gallery.php:2655
+#: class-ml-gallery.php:2695
 msgid "Photo Metadata"
 msgstr "Μεταδεδομένα φωτογραφίας"
 
-#: class-ml-gallery.php:2662
-#: class-ml-slider-lightbox.php:3003
+#: class-ml-gallery.php:2702
+#: class-ml-slider-lightbox.php:3005
 msgid "Toolbar"
 msgstr "Γραμμή εργαλείων"
 
-#: class-ml-gallery.php:2663
-#: class-ml-slider-lightbox.php:1899
-msgid "Download"
-msgstr "Λήψη"
-
-#: class-ml-gallery.php:2665
+#: class-ml-gallery.php:2705
 msgid "Expand"
 msgstr "Επέκταση"
 
-#: class-ml-gallery.php:2668
+#: class-ml-gallery.php:2708
 msgid "Share"
 msgstr "Κοινή χρήση"
 
-#: class-ml-gallery.php:2669
-#: class-ml-slider-lightbox.php:4921
+#: class-ml-gallery.php:2709
+#: class-ml-slider-lightbox.php:4923
 msgid "Likes"
 msgstr "Μου αρέσει"
 
-#: class-ml-gallery.php:2670
+#: class-ml-gallery.php:2710
 msgid "Autoplay"
 msgstr "Αυτόματη αναπαραγωγή"
 
-#: class-ml-gallery.php:2671
+#: class-ml-gallery.php:2711
 msgid "Rotate and Flip"
 msgstr "Περιστροφή και Αναστροφή"
 
-#: class-ml-gallery.php:2672
+#: class-ml-gallery.php:2712
 msgid "Fullscreen"
 msgstr "Πλήρης οθόνη"
 
-#: class-ml-gallery.php:2678
+#: class-ml-gallery.php:2718
 msgid "Unique Image URLs"
 msgstr "Μοναδικά URLs εικόνας"
 
-#: class-ml-gallery.php:2685
-#: class-ml-slider-lightbox.php:2593
-#: class-ml-slider-lightbox.php:2664
+#: class-ml-gallery.php:2725
+#: class-ml-slider-lightbox.php:2595
+#: class-ml-slider-lightbox.php:2666
 msgid "Appearance"
 msgstr "Εμφάνιση"
 
-#: class-ml-gallery.php:2688
+#: class-ml-gallery.php:2728
 msgid "Background color of the gallery window"
 msgstr "Χρώμα φόντου του παραθύρου της γκαλερί"
 
-#: class-ml-gallery.php:2698
+#: class-ml-gallery.php:2738
 msgid "How opaque the gallery window background is (0 = transparent, 1 = solid)"
 msgstr ""
 "Πόσο αδιαφανές είναι το φόντο του παραθύρου της γκαλερί (0 = διαφανές, 1 = "
 "συμπαγές)"
 
-#: class-ml-gallery.php:2713
+#: class-ml-gallery.php:2753
 msgid "Border width in pixels around the carousel (0 = no border)"
 msgstr "Πλάτος περιγράμματος σε πίξελ γύρω από το καρουσέλ (0 = χωρίς περίγραμμα)"
 
-#: class-ml-gallery.php:2714
+#: class-ml-gallery.php:2754
 msgid "Frame Border Width"
 msgstr "Πλάτος περιγράμματος πλαισίου"
 
-#: class-ml-gallery.php:2725
+#: class-ml-gallery.php:2765
 msgid "Line style used for the carousel border"
 msgstr "Στυλ γραμμής που χρησιμοποιείται για το περίγραμμα του καρουσέλ"
 
-#: class-ml-gallery.php:2725
+#: class-ml-gallery.php:2765
 msgid "Frame Border Style"
 msgstr "Στυλ περιγράμματος πλαισίου"
 
-#: class-ml-gallery.php:2728
-#: class-ml-gallery.php:2930
+#: class-ml-gallery.php:2768
+#: class-ml-gallery.php:2970
 msgid "Solid"
 msgstr "Στερεό"
 
-#: class-ml-gallery.php:2729
-#: class-ml-gallery.php:2931
+#: class-ml-gallery.php:2769
+#: class-ml-gallery.php:2971
 msgid "Dashed"
 msgstr "Διακεκομμένο"
 
-#: class-ml-gallery.php:2730
-#: class-ml-gallery.php:2932
+#: class-ml-gallery.php:2770
+#: class-ml-gallery.php:2972
 msgid "Dotted"
 msgstr "Τελεία"
 
-#: class-ml-gallery.php:2731
-#: class-ml-gallery.php:2933
+#: class-ml-gallery.php:2771
+#: class-ml-gallery.php:2973
 msgid "Double"
 msgstr "Διπλό"
 
-#: class-ml-gallery.php:2739
+#: class-ml-gallery.php:2779
 msgid "Color of the border around the carousel"
 msgstr "Χρώμα του περιγράμματος γύρω από το καρουσέλ"
 
-#: class-ml-gallery.php:2739
+#: class-ml-gallery.php:2779
 msgid "Frame Border Color"
 msgstr "Χρώμα περιγράμματος πλαισίου"
 
-#: class-ml-gallery.php:2749
+#: class-ml-gallery.php:2789
 msgid "Color of the next and previous navigation arrows"
 msgstr "Χρώμα των βελών πλοήγησης επόμενου και προηγούμενου"
 
-#: class-ml-gallery.php:2749
+#: class-ml-gallery.php:2789
 msgid "Arrow Color"
 msgstr "Χρώμα βέλους"
 
-#: class-ml-gallery.php:2759
+#: class-ml-gallery.php:2799
 msgid "Background color behind the navigation arrows"
 msgstr "Χρώμα φόντου πίσω από τα βέλη πλοήγησης"
 
-#: class-ml-gallery.php:2759
+#: class-ml-gallery.php:2799
 msgid "Arrow Background"
 msgstr "Φόντο Βέλους"
 
-#: class-ml-gallery.php:2769
+#: class-ml-gallery.php:2809
 msgid "Color of the close (X) icon"
 msgstr "Χρώμα του εικονιδίου κλεισίματος (Χ)"
 
-#: class-ml-gallery.php:2769
+#: class-ml-gallery.php:2809
 msgid "Close Icon Color"
 msgstr "Χρώμα Εικονιδίου Κλεισίματος"
 
-#: class-ml-gallery.php:2779
+#: class-ml-gallery.php:2819
 msgid "Background color behind the close icon"
 msgstr "Χρώμα φόντου πίσω από το εικονίδιο κλεισίματος"
 
-#: class-ml-gallery.php:2779
+#: class-ml-gallery.php:2819
 msgid "Close Background"
 msgstr "Φόντο Κλεισίματος"
 
-#: class-ml-gallery.php:2789
+#: class-ml-gallery.php:2829
 msgid "Color of the toolbar icons"
 msgstr "Χρώμα των εικονιδίων της γραμμής εργαλείων"
 
-#: class-ml-gallery.php:2789
+#: class-ml-gallery.php:2829
 msgid "Toolbar Icon Color"
 msgstr "Χρώμα Εικονιδίου Γραμμής Εργαλείων"
 
-#: class-ml-gallery.php:2799
+#: class-ml-gallery.php:2839
 msgid "Background color of the toolbar"
 msgstr "Χρώμα φόντου της γραμμής εργαλείων"
 
-#: class-ml-gallery.php:2799
+#: class-ml-gallery.php:2839
 msgid "Toolbar Background"
 msgstr "Φόντο Γραμμής Εργαλείων"
 
-#: class-ml-gallery.php:2809
+#: class-ml-gallery.php:2849
 msgid "Border color of the thumbnail strip images"
 msgstr "Χρώμα περιγράμματος των εικόνων της ταινίας μικρογραφιών"
 
-#: class-ml-gallery.php:2809
-#: class-ml-slider-lightbox.php:2979
+#: class-ml-gallery.php:2849
+#: class-ml-slider-lightbox.php:2981
 msgid "Thumbnail Border Color"
 msgstr "Χρώμα Περιγράμματος Μικρογραφίας"
 
-#: class-ml-gallery.php:2819
+#: class-ml-gallery.php:2859
 msgid "Border color of the active and hovered thumbnail"
 msgstr "Χρώμα περιγράμματος της ενεργής και αιωρούμενης μικρογραφίας"
 
-#: class-ml-gallery.php:2819
+#: class-ml-gallery.php:2859
 msgid "Thumbnail Border Active and Hover"
 msgstr "Ενεργό και Hover Περιγράμματος Μικρογραφίας"
 
-#: class-ml-gallery.php:2837
+#: class-ml-gallery.php:2877
 msgid "Text color of the gallery buttons, including Load More"
 msgstr ""
 "Χρώμα κειμένου των κουμπιών της γκαλερί, συμπεριλαμβανομένου του Φόρτωσε "
 "Περισσότερα"
 
-#: class-ml-gallery.php:2837
+#: class-ml-gallery.php:2877
 msgid "Button Text Color"
 msgstr "Χρώμα Κειμένου Κουμπιού"
 
-#: class-ml-gallery.php:2841
+#: class-ml-gallery.php:2881
 msgid "Button text color on hover"
 msgstr "Χρώμα κειμένου κουμπιού όταν αιωρείται"
 
-#: class-ml-gallery.php:2841
+#: class-ml-gallery.php:2881
 msgid "Button Text Hover"
 msgstr "Κείμενο Κουμπιού Κατά την Αίωρηση"
 
-#: class-ml-gallery.php:2845
+#: class-ml-gallery.php:2885
 msgid "Background color of the gallery buttons, including Load More"
 msgstr ""
 "Χρώμα φόντου των κουμπιών της γκαλερί, συμπεριλαμβανομένου του Φόρτωσε "
 "Περισσότερα"
 
-#: class-ml-gallery.php:2845
+#: class-ml-gallery.php:2885
 msgid "Button Background"
 msgstr "Φόντο Κουμπιού"
 
-#: class-ml-gallery.php:2849
+#: class-ml-gallery.php:2889
 msgid "Button background color on hover"
 msgstr "Χρώμα φόντου του κουμπιού όταν περνάς το ποντίκι από πάνω"
 
-#: class-ml-gallery.php:2849
+#: class-ml-gallery.php:2889
 msgid "Button Background Hover"
 msgstr "Φόντο Κουμπιού σε Hover"
 
-#: class-ml-gallery.php:2856
+#: class-ml-gallery.php:2896
 msgid "Color of the icon that opens the gallery window"
 msgstr "Χρώμα του εικονιδίου που ανοίγει το παράθυρο της γκαλερί"
 
-#: class-ml-gallery.php:2856
+#: class-ml-gallery.php:2896
 msgid "Icon Color"
 msgstr "Χρώμα Εικονιδίου"
 
-#: class-ml-gallery.php:2860
+#: class-ml-gallery.php:2900
 msgid "Icon color on hover"
 msgstr "Χρώμα του εικονιδίου όταν περνάς το ποντίκι από πάνω"
 
-#: class-ml-gallery.php:2860
+#: class-ml-gallery.php:2900
 msgid "Icon Hover Color"
 msgstr "Χρώμα Εικονιδίου σε Hover"
 
-#: class-ml-gallery.php:2864
+#: class-ml-gallery.php:2904
 msgid "Background color behind the icon"
 msgstr "Χρώμα φόντου πίσω από το εικονίδιο"
 
-#: class-ml-gallery.php:2864
+#: class-ml-gallery.php:2904
 msgid "Icon Background"
 msgstr "Φόντο Εικονιδίου"
 
-#: class-ml-gallery.php:2868
+#: class-ml-gallery.php:2908
 msgid "Icon background color on hover"
 msgstr "Χρώμα φόντου του εικονιδίου όταν περνάς το ποντίκι από πάνω"
 
-#: class-ml-gallery.php:2868
+#: class-ml-gallery.php:2908
 msgid "Icon Background Hover"
 msgstr "Φόντο Εικονιδίου σε Hover"
 
-#: class-ml-gallery.php:2875
+#: class-ml-gallery.php:2915
 msgid "Color of the progress bar shown during autoplay"
 msgstr ""
 "Χρώμα της γραμμής προόδου που εμφανίζεται κατά τη διάρκεια της αυτόματης "
 "αναπαραγωγής"
 
-#: class-ml-gallery.php:2875
+#: class-ml-gallery.php:2915
 msgid "Autoplay Progress Bar"
 msgstr "Γραμμή Προόδου Αυτόματης Αναπαραγωγής"
 
-#: class-ml-gallery.php:2890
+#: class-ml-gallery.php:2930
 msgid "Media Styles"
 msgstr "Στυλ Πολυμέσων"
 
-#: class-ml-gallery.php:2894
+#: class-ml-gallery.php:2934
 msgid "Apply a filter to every media item in the gallery"
 msgstr "Εφαρμογή φίλτρου σε κάθε στοιχείο πολυμέσων στη γκαλερί"
 
-#: class-ml-gallery.php:2894
+#: class-ml-gallery.php:2934
 msgid "Filter"
 msgstr "Φίλτρο"
 
-#: class-ml-gallery.php:2903
+#: class-ml-gallery.php:2943
 msgid "Corner radius in pixels applied to every media item"
 msgstr "Ακτίνα γωνίας σε pixels που εφαρμόζεται σε κάθε στοιχείο πολυμέσων"
 
-#: class-ml-gallery.php:2904
+#: class-ml-gallery.php:2944
 msgid "Rounded Corners"
 msgstr "Στρογγυλεμένες Γωνίες"
 
-#: class-ml-gallery.php:2915
+#: class-ml-gallery.php:2955
 msgid "Media border width in pixels (0 = no border)"
 msgstr "Πλάτος περιγράμματος πολυμέσων σε pixels (0 = χωρίς περίγραμμα)"
 
-#: class-ml-gallery.php:2916
+#: class-ml-gallery.php:2956
 msgid "Border Width"
 msgstr "Πλάτος Περιγράμματος"
 
-#: class-ml-gallery.php:2927
+#: class-ml-gallery.php:2967
 msgid "Line style used for the media border"
 msgstr "Στυλ γραμμής που χρησιμοποιείται για το περίγραμμα πολυμέσων"
 
-#: class-ml-gallery.php:2927
+#: class-ml-gallery.php:2967
 msgid "Border Style"
 msgstr "Στυλ Περιγράμματος"
 
-#: class-ml-gallery.php:2941
+#: class-ml-gallery.php:2981
 msgid "Color of the media border"
 msgstr "Χρώμα του περιγράμματος πολυμέσων"
 
-#: class-ml-gallery.php:2941
+#: class-ml-gallery.php:2981
 msgid "Border Color"
 msgstr "Χρώμα Περιγράμματος"
 
-#: class-ml-gallery.php:2951
+#: class-ml-gallery.php:2991
 msgid "Drop shadow depth cast behind each media item"
 msgstr "Βάθος σκιάς που ρίχνεται πίσω από κάθε στοιχείο πολυμέσων"
 
-#: class-ml-gallery.php:2951
+#: class-ml-gallery.php:2991
 msgid "Box Shadow"
 msgstr "Σκιά Κουτιού"
 
-#: class-ml-gallery.php:2955
+#: class-ml-gallery.php:2995
 msgid "Light"
 msgstr "Ελαφρύ"
 
-#: class-ml-gallery.php:2957
+#: class-ml-gallery.php:2997
 msgid "Heavy"
 msgstr "Βαρύ"
 
-#: class-ml-gallery.php:2965
+#: class-ml-gallery.php:3005
 msgid "Media opacity as a percentage"
 msgstr "Αδιαφάνεια πολυμέσων ως ποσοστό"
 
-#: class-ml-gallery.php:2966
+#: class-ml-gallery.php:3006
 msgid "Opacity"
 msgstr "Διαφάνεια"
 
-#: class-ml-gallery.php:2977
+#: class-ml-gallery.php:3017
 msgid "Rotate every media item by a fixed angle"
 msgstr "Στροφή κάθε στοιχείου πολυμέσων κατά μια σταθερή γωνία"
 
-#: class-ml-gallery.php:2977
+#: class-ml-gallery.php:3017
 msgid "Rotate"
 msgstr "Περιστροφή"
 
-#: class-ml-gallery.php:2991
+#: class-ml-gallery.php:3031
 msgid "Mirror every media item horizontally, vertically, or both"
 msgstr "Καθρέφτης κάθε στοιχείου πολυμέσων οριζόντια, κατακόρυφα ή και τα δύο"
 
-#: class-ml-gallery.php:2991
+#: class-ml-gallery.php:3031
 msgid "Flip"
 msgstr "Αναστροφή"
 
-#: class-ml-gallery.php:2995
+#: class-ml-gallery.php:3035
 msgid "Horizontal"
 msgstr "Οριζόντια"
 
-#: class-ml-gallery.php:2996
+#: class-ml-gallery.php:3036
 msgid "Vertical"
 msgstr "Κατακόρυφα"
 
-#: class-ml-gallery.php:2997
+#: class-ml-gallery.php:3037
 msgid "Both"
 msgstr "Και τα δύο"
 
-#: class-ml-gallery.php:3005
+#: class-ml-gallery.php:3045
 msgid "Reset media styles"
 msgstr "Επαναφορά στυλ πολυμέσων"
 
-#: class-ml-gallery.php:3011
-#: class-ml-gallery.php:5241
+#: class-ml-gallery.php:3051
+#: class-ml-gallery.php:5307
 msgid "Shortcode"
 msgstr "Shortcode"
 
-#: class-ml-gallery.php:3013
-#: class-ml-gallery.php:5261
+#: class-ml-gallery.php:3053
+#: class-ml-gallery.php:5327
 msgid "Click to copy shortcode."
 msgstr "Κάντε κλικ για να αντιγράψετε το shortcode."
 
-#: class-ml-gallery.php:3031
+#: class-ml-gallery.php:3071
 msgid "Edit Caption"
 msgstr "Επεξεργασία Λεζάντας"
 
-#: class-ml-gallery.php:3033
+#: class-ml-gallery.php:3073
 msgid "Previous media item"
 msgstr "Προηγούμενο στοιχείο πολυμέσων"
 
-#: class-ml-gallery.php:3034
+#: class-ml-gallery.php:3074
 msgid "Next media item"
 msgstr "Επόμενο στοιχείο πολυμέσων"
 
-#: class-ml-gallery.php:3036
-#: class-ml-gallery.php:3096
-#: class-ml-gallery.php:3117
-#: class-ml-gallery.php:3130
-#: class-ml-gallery.php:5286
-msgid "Close"
-msgstr "Κλείσιμο"
-
-#: class-ml-gallery.php:3059
+#: class-ml-gallery.php:3099
 msgid "Caption source"
 msgstr "Πηγή λεζάντας"
 
-#: class-ml-gallery.php:3075
+#: class-ml-gallery.php:3115
 msgid "Caption"
 msgstr "Λεζάντα"
 
-#: class-ml-gallery.php:3085
+#: class-ml-gallery.php:3125
 msgid "Done"
 msgstr "Έγινε"
 
-#: class-ml-gallery.php:3095
+#: class-ml-gallery.php:3135
 msgid "Import from Server Folder"
 msgstr "Εισαγωγή από Φάκελο Διακομιστή"
 
-#: class-ml-gallery.php:3104
-#: class-ml-gallery.php:3139
-msgid "Cancel"
-msgstr "Ακύρωση"
-
-#: class-ml-gallery.php:3105
+#: class-ml-gallery.php:3145
 msgid "Import selected"
 msgstr "Εισαγωγή επιλεγμένων"
 
-#: class-ml-gallery.php:3116
+#: class-ml-gallery.php:3156
 msgid "Import from ZIP"
 msgstr "Εισαγωγή από ZIP"
 
-#: class-ml-gallery.php:3129
+#: class-ml-gallery.php:3169
 msgid "Add Livid.com Video"
 msgstr "Προσθήκη βίντεο Livid.com"
 
-#: class-ml-gallery.php:3133
+#: class-ml-gallery.php:3173
 msgid "Livid.com video link"
 msgstr "Σύνδεσμος βίντεο Livid.com"
 
-#: class-ml-gallery.php:3140
+#: class-ml-gallery.php:3180
 msgid "Add Video"
 msgstr "Προσθήκη βίντεο"
 
-#: class-ml-gallery.php:3164
+#: class-ml-gallery.php:3185
+#, fuzzy
+msgid "MetaSlider Slideshow"
+msgstr "MetaSlider Slideshows"
+
+#: class-ml-gallery.php:3186
+#, fuzzy
+msgid "MetaSlider Downloads"
+msgstr "MetaSlider Slideshows"
+
+#: class-ml-gallery.php:3207
 msgid "You do not have sufficient permissions."
 msgstr "Δεν έχετε επαρκή δικαιώματα."
 
-#: class-ml-gallery.php:3193
+#: class-ml-gallery.php:3236
 msgid "Could not update the gallery. Please try again."
 msgstr "Δεν ήταν δυνατή η ενημέρωση της γκαλερί. Παρακαλώ προσπαθήστε ξανά."
 
-#: class-ml-gallery.php:3202
+#: class-ml-gallery.php:3245
 msgid "Could not create the gallery. Please try again."
 msgstr "Δεν ήταν δυνατή η δημιουργία της γκαλερί. Παρακαλώ δοκιμάστε ξανά."
 
-#: class-ml-gallery.php:3392
+#: class-ml-gallery.php:3435
 msgid "(Copy)"
 msgstr "(Αντιγραφή)"
 
-#: class-ml-gallery.php:3398
+#: class-ml-gallery.php:3441
 msgid "Could not duplicate the gallery. Please try again."
 msgstr "Δεν ήταν δυνατή η αναπαραγωγή της γκαλερί. Παρακαλώ δοκιμάστε ξανά."
 
-#: class-ml-gallery.php:3546
-#: class-ml-gallery.php:3585
-#: class-ml-gallery.php:3644
-#: class-ml-gallery.php:3759
-#: class-ml-gallery.php:3803
-#: class-ml-gallery.php:5429
-#: class-ml-gallery.php:5580
-#: class-ml-gallery.php:5612
-msgid "Permission denied."
-msgstr "Αρνήθηκε η άδεια."
-
-#: class-ml-gallery.php:3553
-#: class-ml-gallery.php:3984
+#: class-ml-gallery.php:3596
+#: class-ml-gallery.php:4027
 msgid "That isn't a Livid.com video link."
 msgstr "Αυτό δεν είναι σύνδεσμος βίντεο Livid.com."
 
-#: class-ml-gallery.php:3563
+#: class-ml-gallery.php:3606
 msgid "That Livid.com video wasn't found, or it's private."
 msgstr "Το βίντεο Livid.com δεν βρέθηκε, ή είναι ιδιωτικό."
 
-#: class-ml-gallery.php:3566
-#: class-ml-gallery.php:3985
+#: class-ml-gallery.php:3609
+#: class-ml-gallery.php:4028
 msgid "Couldn't reach Livid.com. Please try again."
 msgstr "Δεν ήταν δυνατή η πρόσβαση στο Livid.com. Παρακαλώ δοκιμάστε ξανά."
 
-#: class-ml-gallery.php:3572
+#: class-ml-gallery.php:3615
 msgid "The video could not be added."
 msgstr "Το βίντεο δεν μπόρεσε να προστεθεί."
 
-#: class-ml-gallery.php:3591
+#: class-ml-gallery.php:3634
 msgid "That attachment is not a video."
 msgstr "Αυτή η συνημμένη δεν είναι βίντεο."
 
-#: class-ml-gallery.php:3604
+#: class-ml-gallery.php:3647
 msgid "No frame was uploaded."
 msgstr "Δεν ανέβηκε καμία καρέ."
 
-#: class-ml-gallery.php:3621
+#: class-ml-gallery.php:3664
 #. translators: %s: the video's title.
 #, php-format
 msgid "%s poster"
 msgstr "%s αφίσα"
 
-#: class-ml-gallery.php:3630
+#: class-ml-gallery.php:3673
 msgid "The frame could not be saved."
 msgstr "Η καρέ δεν μπόρεσε να αποθηκευτεί."
 
-#: class-ml-gallery.php:3651
+#: class-ml-gallery.php:3694
 msgid "Folder not found."
 msgstr "Ο φάκελος δεν βρέθηκε."
 
-#: class-ml-gallery.php:3660
+#: class-ml-gallery.php:3703
 msgid "Folder could not be read."
 msgstr "Ο φάκελος δεν μπορούσε να αναγνωστεί."
 
-#: class-ml-gallery.php:3697
+#: class-ml-gallery.php:3740
 msgid "Uploads"
 msgstr "Αναρτήσεις"
 
-#: class-ml-gallery.php:3815
+#: class-ml-gallery.php:3858
 msgid "Invalid size."
 msgstr "Μη έγκυρο μέγεθος."
 
-#: class-ml-gallery.php:3867
-#: class-ml-gallery.php:3936
+#: class-ml-gallery.php:3910
+#: class-ml-gallery.php:3979
 msgid "Shortcode copied to clipboard."
 msgstr "Το shortcode έχει αντιγραφεί στο πρόχειρο."
 
-#: class-ml-gallery.php:3927
+#: class-ml-gallery.php:3970
 msgid "Select Gallery Images or Videos"
 msgstr "Επιλέξτε εικόνες ή βίντεο από τη Γκαλερί"
 
-#: class-ml-gallery.php:3928
+#: class-ml-gallery.php:3971
 msgid "Add to Gallery"
 msgstr "Προσθήκη στη Γκαλερί"
 
-#: class-ml-gallery.php:3930
+#: class-ml-gallery.php:3973
 msgid "Media item removed."
 msgstr "Το στοιχείο πολυμέσων αφαιρέθηκε."
 
-#: class-ml-gallery.php:3931
+#: class-ml-gallery.php:3974
 msgid "Media added."
 msgstr "Το πολυμέσο προστέθηκε."
 
-#: class-ml-gallery.php:3932
+#: class-ml-gallery.php:3975
 msgid "Move earlier"
 msgstr "Μετακίνηση νωρίτερα"
 
-#: class-ml-gallery.php:3933
+#: class-ml-gallery.php:3976
 msgid "Move later"
 msgstr "Μετακίνηση αργότερα"
 
-#: class-ml-gallery.php:3935
+#: class-ml-gallery.php:3978
 #. translators: 1: new position of the media item, 2: total number of items.
 #, php-format
 msgid "Moved to position %1$d of %2$d."
 msgstr "Μετακινήθηκε στη θέση %1$d από %2$d."
 
-#: class-ml-gallery.php:3938
+#: class-ml-gallery.php:3981
 msgid "Choose Poster Image"
 msgstr "Επιλέξτε εικόνα αφίσας"
 
-#: class-ml-gallery.php:3939
+#: class-ml-gallery.php:3982
 msgid "Use as poster"
 msgstr "Χρησιμοποιήστε ως αφίσα"
 
-#: class-ml-gallery.php:3953
+#: class-ml-gallery.php:3996
 msgid ""
 "Saved to this media item in your Media Library — changes appear anywhere it "
 "is used."
@@ -2072,31 +2478,31 @@ msgstr ""
 "Αποθηκεύτηκε σε αυτό το στοιχείο πολυμέσων στη Βιβλιοθήκη Πολυμέσων σας — "
 "οι αλλαγές εμφανίζονται οπουδήποτε χρησιμοποιείται."
 
-#: class-ml-gallery.php:3954
-#: class-ml-gallery.php:5629
+#: class-ml-gallery.php:3997
+#: class-ml-gallery.php:5695
 msgid "You do not have permission to edit this media item."
 msgstr "Δεν έχετε άδεια να επεξεργαστείτε αυτό το στοιχείο πολυμέσων."
 
-#: class-ml-gallery.php:3955
-#: class-ml-gallery.php:5630
+#: class-ml-gallery.php:3998
+#: class-ml-gallery.php:5696
 msgid "This caption source is read-only."
 msgstr "Αυτή η πηγή λεζάντας είναι μόνο για ανάγνωση."
 
-#: class-ml-gallery.php:3956
+#: class-ml-gallery.php:3999
 msgid "Shown in this gallery"
 msgstr "Εμφανίζεται σε αυτή τη γκαλερί"
 
-#: class-ml-gallery.php:3962
+#: class-ml-gallery.php:4005
 #. translators: 1: images processed, 2: total images.
 #, php-format
 msgid "Preparing image sizes… %1$d/%2$d"
 msgstr "Προετοιμασία μεγεθών εικόνας… %1$d/%2$d"
 
-#: class-ml-gallery.php:3963
+#: class-ml-gallery.php:4006
 msgid "Image sizes ready."
 msgstr "Τα μεγέθη εικόνας είναι έτοιμα."
 
-#: class-ml-gallery.php:3965
+#: class-ml-gallery.php:4008
 #. translators: %d: number of images that could not be resized.
 #, php-format
 msgid ""
@@ -2106,106 +2512,107 @@ msgstr ""
 "Δεν ήταν δυνατή η αλλαγή μεγέθους %d εικόνας(-ων) — μπορεί να είναι "
 "μικρότερες από το μέγεθος που ζητήσατε."
 
-#: class-ml-gallery.php:3967
+#: class-ml-gallery.php:4010
 msgid "Loading…"
 msgstr "Φόρτωση…"
 
-#: class-ml-gallery.php:3968
+#: class-ml-gallery.php:4011
 msgid "No images in this folder."
 msgstr "Δεν υπάρχουν εικόνες σε αυτόν τον φάκελο."
 
-#: class-ml-gallery.php:3969
+#: class-ml-gallery.php:4012
 msgid "Could not load this folder."
 msgstr "Δεν ήταν δυνατή η φόρτωση αυτού του φακέλου."
 
-#: class-ml-gallery.php:3970
+#: class-ml-gallery.php:4013
+#: import/class-ml-gallery-import.php:252
 msgid "Importing…"
 msgstr "Εισαγωγή…"
 
-#: class-ml-gallery.php:3971
+#: class-ml-gallery.php:4014
 msgid "Showing the first 200 images — open a subfolder to narrow the list."
 msgstr ""
 "Εμφάνιση των πρώτων 200 εικόνων — ανοίξτε έναν υποφάκελο για να περιορίσετε "
 "τη λίστα."
 
-#: class-ml-gallery.php:3972
+#: class-ml-gallery.php:4015
 msgid "Select at least one image."
 msgstr "Επιλέξτε τουλάχιστον μία εικόνα."
 
-#: class-ml-gallery.php:3973
-#: class-ml-gallery.php:3978
+#: class-ml-gallery.php:4016
+#: class-ml-gallery.php:4021
 #, php-format
 msgid "Imported %1$d image(s); %2$d image(s) skipped."
 msgstr "Εισάγονται %1$d εικόνα(ες); %2$d εικόνα(ες) παραλείφθηκαν."
 
-#: class-ml-gallery.php:3975
+#: class-ml-gallery.php:4018
 #. translators: %d: number of images imported.
 #, php-format
 msgid "Imported %d image(s)."
 msgstr "Εισήχθησαν %d εικόνα(ες)."
 
-#: class-ml-gallery.php:3976
+#: class-ml-gallery.php:4019
 msgid "Uploading…"
 msgstr "Ανάρτηση…"
 
-#: class-ml-gallery.php:3977
+#: class-ml-gallery.php:4020
 msgid "Importing images…"
 msgstr "Εισαγωγή εικόνων…"
 
-#: class-ml-gallery.php:3979
+#: class-ml-gallery.php:4022
 msgid "Only the first 200 images (or 256 MB) were imported."
 msgstr "Μόνο οι πρώτες 200 εικόνες (ή 256 MB) εισήχθησαν."
 
-#: class-ml-gallery.php:3980
+#: class-ml-gallery.php:4023
 msgid "The ZIP could not be imported."
 msgstr "Το ZIP δεν μπορούσε να εισαχθεί."
 
-#: class-ml-gallery.php:3981
+#: class-ml-gallery.php:4024
 msgid "The upload was rejected — the ZIP may be larger than this server allows."
 msgstr ""
 "Η ανάρτηση απορρίφθηκε — το ZIP μπορεί να είναι μεγαλύτερο από αυτό που "
 "επιτρέπει αυτός ο διακομιστής."
 
-#: class-ml-gallery.php:3982
+#: class-ml-gallery.php:4025
 msgid "No images found in the ZIP."
 msgstr "Δεν βρέθηκαν εικόνες στο ZIP."
 
-#: class-ml-gallery.php:3983
+#: class-ml-gallery.php:4026
 msgid "Adding…"
 msgstr "Προσθήκη…"
 
-#: class-ml-gallery.php:4544
+#: class-ml-gallery.php:4600
 #, php-format
 msgid "%1$d more media items loaded, %2$d remaining"
 msgstr "%1$d περισσότερα στοιχεία πολυμέσων φορτώθηκαν, %2$d απομένουν"
 
-#: class-ml-gallery.php:4871
+#: class-ml-gallery.php:4937
 msgid "Drag-and-drop building"
 msgstr "Δημιουργία με μεταφορά και απόθεση"
 
-#: class-ml-gallery.php:4872
+#: class-ml-gallery.php:4938
 msgid "Responsive lightbox"
 msgstr "Ανταγωνιστική lightbox"
 
-#: class-ml-gallery.php:4873
+#: class-ml-gallery.php:4939
 msgid "Grid · Masonry · Justified"
 msgstr "Πλέγμα · Μηχανική · Δικαιολογημένη"
 
-#: class-ml-gallery.php:5124
+#: class-ml-gallery.php:5190
 msgid "Get started"
 msgstr "Ξεκινήστε"
 
-#: class-ml-gallery.php:5127
+#: class-ml-gallery.php:5193
 #. translators: line break kept between the two words for the heading layout.
 msgid "Your galleries"
 msgstr "Οι γκαλερί σας"
 
-#: class-ml-gallery.php:5127
+#: class-ml-gallery.php:5193
 #. translators: line break kept between the two words for the heading layout.
 msgid "live here."
 msgstr "ζουν εδώ."
 
-#: class-ml-gallery.php:5129
+#: class-ml-gallery.php:5195
 msgid ""
 "Build beautiful image galleries with a stunning lightbox. Grid, masonry or "
 "justified, no code required."
@@ -2213,11 +2620,11 @@ msgstr ""
 "Δημιουργήστε όμορφες γκαλερί εικόνων με μια εντυπωσιακή lightbox. Πλέγμα, "
 "μηχανική ή δικαιολογημένη, χωρίς απαίτηση κώδικα."
 
-#: class-ml-gallery.php:5131
+#: class-ml-gallery.php:5197
 msgid "Create your first gallery"
 msgstr "Δημιουργήστε την πρώτη σας γκαλερί"
 
-#: class-ml-gallery.php:5144
+#: class-ml-gallery.php:5210
 #. translators: %s: number of galleries in the trash.
 #, php-format
 msgid "View Trash (%s)"
@@ -2225,55 +2632,55 @@ msgid_plural "View Trash (%s)"
 msgstr[0] "Προβολή Κάδου (%s)"
 msgstr[1] "Προβολή Κάδου (%s)"
 
-#: class-ml-gallery.php:5155
+#: class-ml-gallery.php:5221
 msgid "Preview layout"
 msgstr "Προεπισκόπηση διάταξης"
 
-#: class-ml-gallery.php:5243
+#: class-ml-gallery.php:5309
 msgid "Usage"
 msgstr "Χρήση"
 
-#: class-ml-gallery.php:5276
+#: class-ml-gallery.php:5342
 msgid "Not found."
 msgstr "Δεν βρέθηκε."
 
-#: class-ml-gallery.php:5281
+#: class-ml-gallery.php:5347
 msgid "View Usage"
 msgstr "Προβολή Χρήσης"
 
-#: class-ml-gallery.php:5287
+#: class-ml-gallery.php:5353
 msgid "Content Using This Gallery"
 msgstr "Περιεχόμενο που χρησιμοποιεί αυτήν τη γκαλερί"
 
-#: class-ml-gallery.php:5377
+#: class-ml-gallery.php:5443
 #: blocks/ml-gallery/build/index.js:1
 #: blocks/ml-gallery/src/edit.js:25
 msgid "(no title)"
 msgstr "(χωρίς τίτλο)"
 
-#: class-ml-gallery.php:5435
-#: class-ml-gallery.php:5444
+#: class-ml-gallery.php:5501
+#: class-ml-gallery.php:5510
 msgid "Please choose a valid .zip file."
 msgstr "Παρακαλώ επιλέξτε ένα έγκυρο .zip αρχείο."
 
-#: class-ml-gallery.php:5450
+#: class-ml-gallery.php:5516
 msgid "Server cannot read ZIP files."
 msgstr "Ο διακομιστής δεν μπορεί να διαβάσει αρχεία ZIP."
 
-#: class-ml-gallery.php:5457
+#: class-ml-gallery.php:5523
 msgid "The ZIP could not be read."
 msgstr "Το ZIP δεν μπορούσε να διαβαστεί."
 
-#: class-ml-gallery.php:5491
+#: class-ml-gallery.php:5557
 msgid "Could not prepare a temporary folder."
 msgstr "Δεν ήταν δυνατή η προετοιμασία ενός προσωρινού φακέλου."
 
-#: class-ml-gallery.php:5587
-#: class-ml-gallery.php:5623
+#: class-ml-gallery.php:5653
+#: class-ml-gallery.php:5689
 msgid "Media item not found."
 msgstr "Το στοιχείο πολυμέσων δεν βρέθηκε."
 
-#: class-ml-gallery.php:5662
+#: class-ml-gallery.php:5728
 msgid "Unknown caption source."
 msgstr "Άγνωστη πηγή λεζάντας."
 
@@ -2309,7 +2716,7 @@ msgstr "Είστε έτοιμοι. Δημιουργήστε την πρώτη σ
 msgid "Dismiss this notice"
 msgstr "Απόρριψη αυτής της ειδοποίησης"
 
-#: class-ml-slider-lightbox.php:1418
+#: class-ml-slider-lightbox.php:1419
 msgid ""
 "MetaSlider Gallery requires MetaSlider and at least one other supported "
 "lightbox plugin to be installed and activated."
@@ -2317,11 +2724,11 @@ msgstr ""
 "Η γκαλερί MetaSlider απαιτεί την εγκατάσταση και ενεργοποίηση του "
 "MetaSlider και τουλάχιστον ενός άλλου υποστηριζόμενου plugin lightbox."
 
-#: class-ml-slider-lightbox.php:1423
+#: class-ml-slider-lightbox.php:1424
 msgid "More info"
 msgstr "Περισσότερες πληροφορίες"
 
-#: class-ml-slider-lightbox.php:1434
+#: class-ml-slider-lightbox.php:1435
 msgid ""
 "There is more than one lightbox plugin activated. This may cause conflicts "
 "with MetaSlider Gallery"
@@ -2329,31 +2736,31 @@ msgstr ""
 "Υπάρχουν περισσότερα από ένα ενεργοποιημένα plugins lightbox. Αυτό μπορεί "
 "να προκαλέσει συγκρούσεις με τη γκαλερί MetaSlider"
 
-#: class-ml-slider-lightbox.php:1496
+#: class-ml-slider-lightbox.php:1497
 msgid "Edit Global Settings"
 msgstr "Επεξεργασία Παγκόσμιων Ρυθμίσεων"
 
-#: class-ml-slider-lightbox.php:1508
+#: class-ml-slider-lightbox.php:1509
 msgid "Open In Gallery"
 msgstr "Άνοιγμα στη Γκαλερί"
 
-#: class-ml-slider-lightbox.php:1522
+#: class-ml-slider-lightbox.php:1523
 msgid "Show Captions"
 msgstr "Εμφάνιση Λεζαντών"
 
-#: class-ml-slider-lightbox.php:1522
+#: class-ml-slider-lightbox.php:1523
 msgid "Show captions in the gallery for each slide."
 msgstr "Εμφάνιση λεζαντών στη γκαλερί για κάθε διαφάνεια."
 
-#: class-ml-slider-lightbox.php:1523
+#: class-ml-slider-lightbox.php:1524
 msgid "Show Navigation Arrows"
 msgstr "Εμφάνιση Βελών Πλοήγησης"
 
-#: class-ml-slider-lightbox.php:1523
+#: class-ml-slider-lightbox.php:1524
 msgid "Show previous/next arrows in the gallery."
 msgstr "Εμφάνιση προηγούμενων/επόμενων βελών στη γκαλερί."
 
-#: class-ml-slider-lightbox.php:1529
+#: class-ml-slider-lightbox.php:1530
 #, php-format
 msgid ""
 "Gallery is enabled for all slideshows via the <a href=\"%s\">MetaSlider "
@@ -2362,207 +2769,207 @@ msgstr ""
 "Η γκαλερί είναι ενεργοποιημένη για όλες τις παρουσίες μέσω των <a "
 "href=\"%s\">ρυθμίσεων γκαλερί MetaSlider</a>."
 
-#: class-ml-slider-lightbox.php:1883
+#: class-ml-slider-lightbox.php:1885
 msgid "Image gallery"
 msgstr "Γκαλερί εικόνας"
 
-#: class-ml-slider-lightbox.php:1886
+#: class-ml-slider-lightbox.php:1888
 #. translators: %d: slide number.
 #, php-format
 msgid "Go to slide %d"
 msgstr "Μετάβαση στη διαφάνεια %d"
 
-#: class-ml-slider-lightbox.php:1888
+#: class-ml-slider-lightbox.php:1890
 #. translators: 1: current slide number, 2: total slides.
 #, php-format
 msgid "Slide %1$d of %2$d"
 msgstr "Διαφάνεια %1$d από %2$d"
 
-#: class-ml-slider-lightbox.php:1895
+#: class-ml-slider-lightbox.php:1897
 msgid "Close gallery"
 msgstr "Κλείσιμο γκαλερί"
 
-#: class-ml-slider-lightbox.php:1896
+#: class-ml-slider-lightbox.php:1898
 msgid "Toggle maximize"
 msgstr "Εναλλαγή μεγέθυνσης"
 
-#: class-ml-slider-lightbox.php:1897
+#: class-ml-slider-lightbox.php:1899
 msgid "Previous slide"
 msgstr "Προηγούμενη διαφάνεια"
 
-#: class-ml-slider-lightbox.php:1898
+#: class-ml-slider-lightbox.php:1900
 msgid "Next slide"
 msgstr "Επόμενη διαφάνεια"
 
-#: class-ml-slider-lightbox.php:1900
+#: class-ml-slider-lightbox.php:1902
 msgid "Play video"
 msgstr "Αναπαραγωγή βίντεο"
 
-#: class-ml-slider-lightbox.php:1901
+#: class-ml-slider-lightbox.php:1903
 msgid "Oops... Failed to load content..."
 msgstr "Ουπς... Απέτυχε η φόρτωση περιεχομένου..."
 
-#: class-ml-slider-lightbox.php:1947
-#: class-ml-slider-lightbox.php:1977
+#: class-ml-slider-lightbox.php:1949
+#: class-ml-slider-lightbox.php:1979
 msgid "Global"
 msgstr "Παγκόσμια"
 
-#: class-ml-slider-lightbox.php:1948
+#: class-ml-slider-lightbox.php:1950
 msgid "Yes"
 msgstr "Ναι"
 
-#: class-ml-slider-lightbox.php:1949
+#: class-ml-slider-lightbox.php:1951
 msgid "No"
 msgstr "Όχι"
 
-#: class-ml-slider-lightbox.php:1972
+#: class-ml-slider-lightbox.php:1974
 msgid "How Visitors Open Images"
 msgstr "Πώς οι επισκέπτες ανοίγουν εικόνες"
 
-#: class-ml-slider-lightbox.php:1975
-#: class-ml-slider-lightbox.php:4111
+#: class-ml-slider-lightbox.php:1977
+#: class-ml-slider-lightbox.php:4113
 msgid "Choose whether clicking the image, an icon, or a button opens the gallery."
 msgstr ""
 "Επιλέξτε αν το κλικ στην εικόνα, ένα εικονίδιο ή ένα κουμπί ανοίγει τη "
 "γκαλερί."
 
-#: class-ml-slider-lightbox.php:1978
+#: class-ml-slider-lightbox.php:1980
 #: class-ml-trigger-control.php:69
 msgid "Image"
 msgstr "Εικόνα"
 
-#: class-ml-slider-lightbox.php:1979
-#: class-ml-slider-lightbox.php:3815
-#: class-ml-slider-lightbox.php:3828
-#: class-ml-slider-lightbox.php:3841
-#: class-ml-slider-lightbox.php:3939
+#: class-ml-slider-lightbox.php:1981
+#: class-ml-slider-lightbox.php:3817
+#: class-ml-slider-lightbox.php:3830
+#: class-ml-slider-lightbox.php:3843
+#: class-ml-slider-lightbox.php:3941
 #: class-ml-trigger-control.php:70
 msgid "Icon"
 msgstr "Εικονίδιο"
 
-#: class-ml-slider-lightbox.php:1980
+#: class-ml-slider-lightbox.php:1982
 #: class-ml-trigger-control.php:71
 msgid "Button"
 msgstr "Κουμπί"
 
-#: class-ml-slider-lightbox.php:2247
+#: class-ml-slider-lightbox.php:2249
 msgid "MetaSlider Gallery requires MetaSlider to be installed and activated."
 msgstr ""
 "Η MetaSlider Gallery απαιτεί να είναι εγκατεστημένο και ενεργοποιημένο το "
 "MetaSlider."
 
-#: class-ml-slider-lightbox.php:2252
+#: class-ml-slider-lightbox.php:2254
 msgid "Install MetaSlider"
 msgstr "Εγκατάσταση MetaSlider"
 
-#: class-ml-slider-lightbox.php:2381
-#: class-ml-slider-lightbox.php:2534
+#: class-ml-slider-lightbox.php:2383
+#: class-ml-slider-lightbox.php:2536
 msgid "MetaSlider Gallery Pro"
 msgstr "MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:2512
+#: class-ml-slider-lightbox.php:2514
 #, php-format
 msgid "Select pages to %s..."
 msgstr "Επιλέξτε σελίδες για %s..."
 
-#: class-ml-slider-lightbox.php:2513
+#: class-ml-slider-lightbox.php:2515
 #, php-format
 msgid "Select posts to %s..."
 msgstr "Επιλέξτε αναρτήσεις για %s..."
 
-#: class-ml-slider-lightbox.php:2514
+#: class-ml-slider-lightbox.php:2516
 #, php-format
 msgid "Select post types to %s..."
 msgstr "Επιλέξτε τύπους αναρτήσεων για %s..."
 
-#: class-ml-slider-lightbox.php:2515
+#: class-ml-slider-lightbox.php:2517
 #, php-format
 msgid "Select %1$s to %2$s..."
 msgstr "Επιλέξτε %1$s για %2$s..."
 
-#: class-ml-slider-lightbox.php:2516
+#: class-ml-slider-lightbox.php:2518
 msgid "Select post types to exclude"
 msgstr "Επιλέξτε τύπους αναρτήσεων προς εξαίρεση"
 
-#: class-ml-slider-lightbox.php:2517
-#: class-ml-slider-lightbox.php:4162
-#: class-ml-slider-lightbox.php:4209
-#: class-ml-slider-lightbox.php:4331
+#: class-ml-slider-lightbox.php:2519
+#: class-ml-slider-lightbox.php:4164
+#: class-ml-slider-lightbox.php:4211
+#: class-ml-slider-lightbox.php:4333
 msgid "Include"
 msgstr "Συμπερίληψη"
 
-#: class-ml-slider-lightbox.php:2518
-#: class-ml-slider-lightbox.php:4162
-#: class-ml-slider-lightbox.php:4209
-#: class-ml-slider-lightbox.php:4331
+#: class-ml-slider-lightbox.php:2520
+#: class-ml-slider-lightbox.php:4164
+#: class-ml-slider-lightbox.php:4211
+#: class-ml-slider-lightbox.php:4333
 msgid "Exclude"
 msgstr "Εξαίρεση"
 
-#: class-ml-slider-lightbox.php:2519
-#: class-ml-slider-lightbox.php:4383
+#: class-ml-slider-lightbox.php:2521
+#: class-ml-slider-lightbox.php:4385
 msgid "Exclude by CSS selector"
 msgstr "Αποκλεισμός με CSS selector"
 
-#: class-ml-slider-lightbox.php:2521
+#: class-ml-slider-lightbox.php:2523
 #. translators: 1: field group or label, e.g. "Arrows: Icon Hover". 2: button text "Select Color".
 #, fuzzy, php-format
 msgid "%1$s: %2$s"
 msgstr "%1$s: %2$s"
 
-#: class-ml-slider-lightbox.php:2522
+#: class-ml-slider-lightbox.php:2524
 msgid "Select Color"
 msgstr "Επιλέξτε Χρώμα"
 
-#: class-ml-slider-lightbox.php:2530, fuzzy
+#: class-ml-slider-lightbox.php:2532, fuzzy
 msgid "Gallery Pro"
 msgstr "Gallery Pro"
 
-#: class-ml-slider-lightbox.php:2549
+#: class-ml-slider-lightbox.php:2551
 msgid "Global Settings"
 msgstr "Παγκόσμιες Ρυθμίσεις"
 
-#: class-ml-slider-lightbox.php:2558
+#: class-ml-slider-lightbox.php:2560
 msgid "Upgrade to MetaSlider Gallery Pro"
 msgstr "Αναβάθμιση σε MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:2559
+#: class-ml-slider-lightbox.php:2561
 msgid "Upgrade to Pro"
 msgstr "Αναβάθμιση σε Pro"
 
-#: class-ml-slider-lightbox.php:2591
+#: class-ml-slider-lightbox.php:2593
 msgid "Automatic Mode"
 msgstr "Αυτόματη Λειτουργία"
 
-#: class-ml-slider-lightbox.php:2592
+#: class-ml-slider-lightbox.php:2594
 msgid "Manual Mode"
 msgstr "Χειροκίνητη Λειτουργία"
 
-#: class-ml-slider-lightbox.php:2594
+#: class-ml-slider-lightbox.php:2596
 msgid "Behavior"
 msgstr "Συμπεριφορά"
 
-#: class-ml-slider-lightbox.php:2610
+#: class-ml-slider-lightbox.php:2612
 msgid "Settings sections"
 msgstr "Ενότητες Ρυθμίσεων"
 
-#: class-ml-slider-lightbox.php:2624
+#: class-ml-slider-lightbox.php:2626
 msgid "Settings saved successfully!"
 msgstr "Οι ρυθμίσεις αποθηκεύτηκαν με επιτυχία!"
 
-#: class-ml-slider-lightbox.php:2639
+#: class-ml-slider-lightbox.php:2641
 msgid "Where to Enable Automatically"
 msgstr "Πού να ενεργοποιήσετε αυτόματα"
 
-#: class-ml-slider-lightbox.php:2646, fuzzy
+#: class-ml-slider-lightbox.php:2648, fuzzy
 msgid "MetaSlider Slideshows"
 msgstr "MetaSlider Slideshows"
 
-#: class-ml-slider-lightbox.php:2653
-#: class-ml-slider-lightbox.php:2865
+#: class-ml-slider-lightbox.php:2655
+#: class-ml-slider-lightbox.php:2867
 msgid "Content Filtering"
 msgstr "Φιλτράρισμα περιεχομένου"
 
-#: class-ml-slider-lightbox.php:2665
+#: class-ml-slider-lightbox.php:2667
 msgid ""
 "Customize colors, opacity, and visual styling for the gallery overlay and "
 "controls."
@@ -2570,31 +2977,31 @@ msgstr ""
 "Προσαρμόστε τα χρώματα, τη διαφάνεια και το οπτικό στυλ για την επικάλυψη "
 "της γκαλερί και τους ελέγχους."
 
-#: class-ml-slider-lightbox.php:2669
-#: class-ml-slider-lightbox.php:2931
+#: class-ml-slider-lightbox.php:2671
+#: class-ml-slider-lightbox.php:2933
 msgid "Background & Overlay"
 msgstr "Φόντο & Επικάλυψη"
 
-#: class-ml-slider-lightbox.php:2679
+#: class-ml-slider-lightbox.php:2681
 msgid "\"Open in Gallery\" Button"
 msgstr "\"Άνοιγμα στη Γκαλερί\" Κουμπί"
 
-#: class-ml-slider-lightbox.php:2689
-#: class-ml-slider-lightbox.php:3049
+#: class-ml-slider-lightbox.php:2691
+#: class-ml-slider-lightbox.php:3051
 msgid "Navigation & Controls"
 msgstr "Πλοήγηση & Έλεγχοι"
 
-#: class-ml-slider-lightbox.php:2692
-#: class-ml-slider-lightbox.php:3088
+#: class-ml-slider-lightbox.php:2694
+#: class-ml-slider-lightbox.php:3090
 msgid "Search Engine Optimization"
 msgstr "Βελτιστοποίηση Μηχανών Αναζήτησης"
 
-#: class-ml-slider-lightbox.php:2695
-#: class-ml-slider-lightbox.php:3103
+#: class-ml-slider-lightbox.php:2697
+#: class-ml-slider-lightbox.php:3105
 msgid "Email Updates"
 msgstr "Ενημερώσεις μέσω email"
 
-#: class-ml-slider-lightbox.php:2701
+#: class-ml-slider-lightbox.php:2703
 msgid ""
 "<strong>Third-Party Plugin Detected:</strong> A third-party lightbox plugin "
 "is active. These settings may not apply to MetaSlider but will still work "
@@ -2605,30 +3012,30 @@ msgstr ""
 "MetaSlider αλλά θα λειτουργούν για τις επικάλυψεις περιεχομένου του "
 "WordPress."
 
-#: class-ml-slider-lightbox.php:2708
-#: class-ml-slider-lightbox.php:4680
+#: class-ml-slider-lightbox.php:2710
+#: class-ml-slider-lightbox.php:4682
 msgid "Enhanced Zoom & Controls"
 msgstr "Βελτιωμένος Ζουμ & Έλεγχοι"
 
-#: class-ml-slider-lightbox.php:2716
+#: class-ml-slider-lightbox.php:2718
 msgid "Media & Video Enhancements"
 msgstr "Μέσα & Βίντεο Βελτιώσεις"
 
-#: class-ml-slider-lightbox.php:2724
-#: class-ml-slider-lightbox.php:4708
+#: class-ml-slider-lightbox.php:2726
+#: class-ml-slider-lightbox.php:4710
 msgid "Social & Navigation"
 msgstr "Κοινωνικά & Πλοήγηση"
 
-#: class-ml-slider-lightbox.php:2732
-#: class-ml-slider-lightbox.php:4729
+#: class-ml-slider-lightbox.php:2734
+#: class-ml-slider-lightbox.php:4731
 msgid "Advanced Features"
 msgstr "Προχωρημένα Χαρακτηριστικά"
 
-#: class-ml-slider-lightbox.php:2747
+#: class-ml-slider-lightbox.php:2749
 msgid "Manual Options"
 msgstr "Μηχανισμός Ρυθμίσεων"
 
-#: class-ml-slider-lightbox.php:2748
+#: class-ml-slider-lightbox.php:2750
 msgid ""
 "Manual controls and WordPress overrides that work independently of "
 "automatic settings."
@@ -2636,45 +3043,45 @@ msgstr ""
 "Χειροκίνητοι έλεγχοι και παρακάμψεις WordPress που λειτουργούν ανεξάρτητα "
 "από τις αυτόματες ρυθμίσεις."
 
-#: class-ml-slider-lightbox.php:2938
+#: class-ml-slider-lightbox.php:2940
 msgid "Navigation Icons"
 msgstr "Εικονίδια Πλοήγησης"
 
-#: class-ml-slider-lightbox.php:2945
+#: class-ml-slider-lightbox.php:2947
 msgid "Buttons"
 msgstr "Κουμπιά"
 
-#: class-ml-slider-lightbox.php:2970
+#: class-ml-slider-lightbox.php:2972
 msgid "Autoplay Progress Bar Color"
 msgstr "Χρώμα Γραμμής Προόδου Αυτόματης Αναπαραγωγής"
 
-#: class-ml-slider-lightbox.php:2995
+#: class-ml-slider-lightbox.php:2997
 msgid "Close Button"
 msgstr "Κουμπί Κλεισίματος"
 
-#: class-ml-slider-lightbox.php:3011
+#: class-ml-slider-lightbox.php:3013
 msgid "Button Colors"
 msgstr "Χρώματα Κουμπιών"
 
-#: class-ml-slider-lightbox.php:3019
+#: class-ml-slider-lightbox.php:3021
 msgid "Icon Colors"
 msgstr "Χρώματα Εικονιδίων"
 
-#: class-ml-slider-lightbox.php:3425
+#: class-ml-slider-lightbox.php:3427
 msgid "Configure general gallery settings that apply site-wide."
 msgstr "Ρυθμίστε τις γενικές ρυθμίσεις της γκαλερί που ισχύουν σε όλο το site."
 
-#: class-ml-slider-lightbox.php:3430
+#: class-ml-slider-lightbox.php:3432
 msgid "Configure settings specific to MetaSlider Gallery functionality."
 msgstr ""
 "Ρυθμίστε τις ρυθμίσεις που αφορούν τη λειτουργικότητα της MetaSlider "
 "Gallery."
 
-#: class-ml-slider-lightbox.php:3435
+#: class-ml-slider-lightbox.php:3437
 msgid "Select where the gallery will be enabled automatically."
 msgstr "Επιλέξτε πού θα επιτρέπεται αυτόματα η γκαλερί."
 
-#: class-ml-slider-lightbox.php:3441
+#: class-ml-slider-lightbox.php:3443
 msgid ""
 "Choose how to filter content for gallery processing and specify which "
 "pages, posts, or selectors to include or exclude."
@@ -2683,33 +3090,33 @@ msgstr ""
 "και καθορίστε ποιες σελίδες, αναρτήσεις ή επιλογείς να συμπεριληφθούν ή να "
 "αποκλειστούν."
 
-#: class-ml-slider-lightbox.php:3457
+#: class-ml-slider-lightbox.php:3459
 msgid "Processing Mode"
 msgstr "Λειτουργία επεξεργασίας"
 
-#: class-ml-slider-lightbox.php:3460
+#: class-ml-slider-lightbox.php:3462
 msgid "Process all content EXCEPT the items specified below"
 msgstr ""
 "Επεξεργαστείτε όλο το περιεχόμενο ΕΚΤΟΣ από τα στοιχεία που καθορίζονται "
 "παρακάτω"
 
-#: class-ml-slider-lightbox.php:3463
+#: class-ml-slider-lightbox.php:3465
 msgid "ONLY process the items specified below"
 msgstr "ΜΟΝΟ επεξεργαστείτε τα στοιχεία που καθορίζονται παρακάτω"
 
-#: class-ml-slider-lightbox.php:3470
+#: class-ml-slider-lightbox.php:3472
 msgid "Inclusion Mode"
 msgstr "Λειτουργία συμπερίληψης"
 
-#: class-ml-slider-lightbox.php:3474
+#: class-ml-slider-lightbox.php:3476
 msgid "Exclusion Mode"
 msgstr "Λειτουργία εξαίρεσης"
 
-#: class-ml-slider-lightbox.php:3494
+#: class-ml-slider-lightbox.php:3496
 msgid "Images in post content"
 msgstr "Εικόνες στο περιεχόμενο της δημοσίευσης"
 
-#: class-ml-slider-lightbox.php:3495
+#: class-ml-slider-lightbox.php:3497
 msgid ""
 "When enabled, individual images without links and \"Enlarge to Click\" set "
 "in posts and pages will automatically open in the gallery."
@@ -2718,11 +3125,11 @@ msgstr ""
 "ρύθμιση \"Μεγέθυνση με Κλικ\" σε αναρτήσεις και σελίδες θα ανοίγουν "
 "αυτόματα στη γκαλερί."
 
-#: class-ml-slider-lightbox.php:3511
+#: class-ml-slider-lightbox.php:3513
 msgid "Images and videos in widgets and sidebars"
 msgstr "Εικόνες και βίντεο σε widgets και πλαϊνές μπάστες"
 
-#: class-ml-slider-lightbox.php:3512
+#: class-ml-slider-lightbox.php:3514
 msgid ""
 "When enabled, images and videos in widget areas will automatically open in "
 "the gallery."
@@ -2730,11 +3137,11 @@ msgstr ""
 "Όταν είναι ενεργοποιημένο, οι εικόνες και τα βίντεο στις περιοχές widget θα "
 "ανοίγουν αυτόματα στη γκαλερί."
 
-#: class-ml-slider-lightbox.php:3528
+#: class-ml-slider-lightbox.php:3530
 msgid "Gallery shortcodes and blocks"
 msgstr "Shortcodes και μπλοκ γκαλερί"
 
-#: class-ml-slider-lightbox.php:3529
+#: class-ml-slider-lightbox.php:3531
 msgid ""
 "When enabled, images in WordPress [gallery] shortcodes and Gutenberg "
 "Gallery blocks will automatically open in the gallery window."
@@ -2743,11 +3150,11 @@ msgstr ""
 "WordPress και στα μπλοκ Γκαλερί του Gutenberg θα ανοίγουν αυτόματα στο "
 "παράθυρο της γκαλερί."
 
-#: class-ml-slider-lightbox.php:3545
+#: class-ml-slider-lightbox.php:3547
 msgid "Featured images"
 msgstr "Επιλεγμένες εικόνες"
 
-#: class-ml-slider-lightbox.php:3546
+#: class-ml-slider-lightbox.php:3548
 msgid ""
 "When enabled, featured images (post thumbnails) will automatically open in "
 "the gallery when clicked."
@@ -2755,7 +3162,7 @@ msgstr ""
 "Όταν είναι ενεργοποιημένο, οι εικόνες προβολής (μικρογραφίες αναρτήσεων) θα "
 "ανοίγουν αυτόματα στη γκαλερί όταν κλικάρονται."
 
-#: class-ml-slider-lightbox.php:3555
+#: class-ml-slider-lightbox.php:3557
 msgid ""
 "Automatically open all MetaSlider slideshows in the gallery, overriding the "
 "per-slider setting."
@@ -2763,11 +3170,11 @@ msgstr ""
 "Άνοιγμα όλων των slideshow του MetaSlider αυτόματα στη γκαλερί, "
 "παρακάμπτοντας τη ρύθμιση ανά slider."
 
-#: class-ml-slider-lightbox.php:3569
+#: class-ml-slider-lightbox.php:3571
 msgid "MetaSlider slideshows"
 msgstr "Δημοσιεύσεις MetaSlider"
 
-#: class-ml-slider-lightbox.php:3570
+#: class-ml-slider-lightbox.php:3572
 msgid ""
 "When enabled, all MetaSlider slideshows will open slides in the gallery "
 "window, overriding the per-slider setting."
@@ -2775,11 +3182,11 @@ msgstr ""
 "Όταν είναι ενεργοποιημένο, όλα τα slideshow του MetaSlider θα ανοίγουν "
 "διαφάνειες στο παράθυρο της γκαλερί, παρακάμπτοντας τη ρύθμιση ανά slider."
 
-#: class-ml-slider-lightbox.php:3586
+#: class-ml-slider-lightbox.php:3588
 msgid "Videos in post content"
 msgstr "Βίντεο στο περιεχόμενο της ανάρτησης"
 
-#: class-ml-slider-lightbox.php:3587
+#: class-ml-slider-lightbox.php:3589
 msgid ""
 "When enabled, standalone video blocks (HTML5 videos, YouTube embeds, Vimeo "
 "embeds) in post/page content will automatically open in the gallery."
@@ -2788,7 +3195,7 @@ msgstr ""
 "ενσωματώσεις YouTube, ενσωματώσεις Vimeo) στο περιεχόμενο "
 "αναρτήσεων/σελίδων θα ανοίγουν αυτόματα στη γκαλερί."
 
-#: class-ml-slider-lightbox.php:3623
+#: class-ml-slider-lightbox.php:3625
 msgid ""
 "Background color for the gallery overlay. Dark colors work best for image "
 "viewing."
@@ -2796,7 +3203,7 @@ msgstr ""
 "Χρώμα φόντου για την επικάλυψη της γκαλερί. Οι σκούρες αποχρώσεις "
 "λειτουργούν καλύτερα για την προβολή εικόνας."
 
-#: class-ml-slider-lightbox.php:3628
+#: class-ml-slider-lightbox.php:3630
 msgid ""
 "Background color for \"Open in Gallery\" buttons that appear on slides, "
 "images and videos."
@@ -2804,7 +3211,7 @@ msgstr ""
 "Χρώμα φόντου για τα κουμπιά \"Άνοιγμα στη Γκαλερί\" που εμφανίζονται σε "
 "διαφάνειες, εικόνες και βίντεο."
 
-#: class-ml-slider-lightbox.php:3633
+#: class-ml-slider-lightbox.php:3635
 msgid ""
 "Text color for \"Open in Gallery\" buttons that appear on slides, images "
 "and videos."
@@ -2812,19 +3219,19 @@ msgstr ""
 "Χρώμα κειμένου για τα κουμπιά \"Άνοιγμα στη Γκαλερί\" που εμφανίζονται σε "
 "διαφάνειες, εικόνες και βίντεο."
 
-#: class-ml-slider-lightbox.php:3638
+#: class-ml-slider-lightbox.php:3640
 msgid "Background color when hovering over \"Open in Gallery\" buttons."
 msgstr ""
 "Χρώμα φόντου όταν περνάτε το ποντίκι πάνω από τα κουμπιά \"Άνοιγμα στη "
 "Γκαλερί\"."
 
-#: class-ml-slider-lightbox.php:3643
+#: class-ml-slider-lightbox.php:3645
 msgid "Text color when hovering over \"Open in Gallery\" buttons."
 msgstr ""
 "Χρώμα κειμένου όταν περνάτε το ποντίκι πάνω από τα κουμπιά \"Άνοιγμα στη "
 "Γκαλερί\"."
 
-#: class-ml-slider-lightbox.php:3656
+#: class-ml-slider-lightbox.php:3658
 msgid ""
 "Custom text for gallery buttons. This text will appear on all \"Open in "
 "Gallery\" buttons throughout the site."
@@ -2832,18 +3239,18 @@ msgstr ""
 "Προσαρμοσμένο κείμενο για τα κουμπιά γκαλερί. Αυτό το κείμενο θα "
 "εμφανίζεται σε όλα τα κουμπιά \"Άνοιγμα στη Γκαλερί\" σε όλο το site."
 
-#: class-ml-slider-lightbox.php:3669
-#: class-ml-slider-lightbox.php:3695
+#: class-ml-slider-lightbox.php:3671
+#: class-ml-slider-lightbox.php:3697
 msgid "Top Right (Default)"
 msgstr "Επάνω Δεξιά (Προκαθορισμένο)"
 
-#: class-ml-slider-lightbox.php:3682
+#: class-ml-slider-lightbox.php:3684
 msgid "Choose where to position the close button (X) in the gallery overlay."
 msgstr ""
 "Επιλέξτε πού να τοποθετήσετε το κουμπί κλεισίματος (X) στην επικάλυψη "
 "γκαλερί."
 
-#: class-ml-slider-lightbox.php:3708
+#: class-ml-slider-lightbox.php:3710
 msgid ""
 "Choose where to position \"Open in Gallery\" buttons within slides, images, "
 "galleries, and videos."
@@ -2851,11 +3258,11 @@ msgstr ""
 "Επιλέξτε πού να τοποθετήσετε τα κουμπιά \"Άνοιγμα στη Γκαλερί\" εντός των "
 "διαφανειών, εικόνων, γκαλερί και βίντεο."
 
-#: class-ml-slider-lightbox.php:3713
+#: class-ml-slider-lightbox.php:3715
 msgid "Color for previous and next navigation arrows in the gallery."
 msgstr "Χρώμα για τα βέλη πλοήγησης προηγουμένου και επόμενου στην γκαλερί."
 
-#: class-ml-slider-lightbox.php:3718
+#: class-ml-slider-lightbox.php:3720
 msgid ""
 "Arrow color when hovering. Creates visual feedback when users move their "
 "mouse over the navigation arrows."
@@ -2863,11 +3270,11 @@ msgstr ""
 "Χρώμα βέλους όταν περνάτε το ποντίκι. Δημιουργεί οπτική ανατροφοδότηση όταν "
 "οι χρήστες μετακινούν το ποντίκι τους πάνω από τα βέλη πλοήγησης."
 
-#: class-ml-slider-lightbox.php:3723
+#: class-ml-slider-lightbox.php:3725
 msgid "Color for the close button (X) in the gallery."
 msgstr "Χρώμα για το κουμπί κλεισίματος (X) στην γκαλερί."
 
-#: class-ml-slider-lightbox.php:3728
+#: class-ml-slider-lightbox.php:3730
 msgid ""
 "Close button color when hovering. Creates visual feedback when users move "
 "their mouse over the close button."
@@ -2876,7 +3283,7 @@ msgstr ""
 "ανατροφοδότηση όταν οι χρήστες μετακινούν το ποντίκι τους πάνω από το "
 "κουμπί κλεισίματος."
 
-#: class-ml-slider-lightbox.php:3733
+#: class-ml-slider-lightbox.php:3735
 msgid ""
 "Color for toolbar icons and counter text in the lightbox. Affects zoom, "
 "fullscreen icons (Pro), and image counter display."
@@ -2885,7 +3292,7 @@ msgstr ""
 "Lightbox. Επηρεάζει τα εικονίδια ζουμ, πλήρους οθόνης (Pro) και την "
 "εμφάνιση του μετρητή εικόνας."
 
-#: class-ml-slider-lightbox.php:3738
+#: class-ml-slider-lightbox.php:3740
 msgid ""
 "Toolbar icon color when hovering. Creates visual feedback when users move "
 "their mouse over toolbar icons and counter."
@@ -2894,11 +3301,11 @@ msgstr ""
 "οπτική ανατροφοδότηση όταν οι χρήστες μετακινούν το ποντίκι τους πάνω από "
 "τα εικονίδια της γραμμής εργαλείων και τον μετρητή."
 
-#: class-ml-slider-lightbox.php:3743
+#: class-ml-slider-lightbox.php:3745
 msgid "Background color for previous and next navigation arrow buttons."
 msgstr "Χρώμα φόντου για τα κουμπιά πλοήγησης προηγούμενου και επόμενου βέλους."
 
-#: class-ml-slider-lightbox.php:3748
+#: class-ml-slider-lightbox.php:3750
 msgid ""
 "Background color for arrow buttons when hovering. Creates visual feedback "
 "when users move their mouse over the arrows."
@@ -2907,11 +3314,11 @@ msgstr ""
 "οπτική ανατροφοδότηση όταν οι χρήστες μετακινούν το ποντίκι τους πάνω από "
 "τα βέλη."
 
-#: class-ml-slider-lightbox.php:3753
+#: class-ml-slider-lightbox.php:3755
 msgid "Background color for the close button (X) in the gallery."
 msgstr "Χρώμα φόντου για το κουμπί κλεισίματος (X) στην γκαλερί."
 
-#: class-ml-slider-lightbox.php:3758
+#: class-ml-slider-lightbox.php:3760
 msgid ""
 "Background color for the close button when hovering. Creates visual "
 "feedback when users move their mouse over the close button."
@@ -2920,11 +3327,11 @@ msgstr ""
 "οπτική ανατροφοδότηση όταν οι χρήστες μετακινούν το ποντίκι τους πάνω από "
 "το κουμπί κλεισίματος."
 
-#: class-ml-slider-lightbox.php:3763
+#: class-ml-slider-lightbox.php:3765
 msgid "Background color for toolbar icons in the lightbox."
 msgstr "Χρώμα φόντου για τα εικονίδια της γραμμής εργαλείων στο Lightbox."
 
-#: class-ml-slider-lightbox.php:3768
+#: class-ml-slider-lightbox.php:3770
 msgid ""
 "Background color for toolbar icons when hovering. Creates visual feedback "
 "when users move their mouse over toolbar icons."
@@ -2933,52 +3340,52 @@ msgstr ""
 "ποντίκι. Δημιουργεί οπτική ανατροφοδότηση όταν οι χρήστες μετακινούν το "
 "ποντίκι τους πάνω από τα εικονίδια της γραμμής εργαλείων."
 
-#: class-ml-slider-lightbox.php:3816
-#: class-ml-slider-lightbox.php:3829
-#: class-ml-slider-lightbox.php:3842
-#: class-ml-slider-lightbox.php:3940
-msgid "Icon Hover"
-msgstr "Εικονίδιο Όταν Περνάει το Ποντίκι"
-
-#: class-ml-slider-lightbox.php:3817
-#: class-ml-slider-lightbox.php:3830
-#: class-ml-slider-lightbox.php:3843
-#: class-ml-slider-lightbox.php:3924
-#: class-ml-slider-lightbox.php:3941
-msgid "Background"
-msgstr "Φόντο"
-
 #: class-ml-slider-lightbox.php:3818
 #: class-ml-slider-lightbox.php:3831
 #: class-ml-slider-lightbox.php:3844
-#: class-ml-slider-lightbox.php:3925
 #: class-ml-slider-lightbox.php:3942
+msgid "Icon Hover"
+msgstr "Εικονίδιο Όταν Περνάει το Ποντίκι"
+
+#: class-ml-slider-lightbox.php:3819
+#: class-ml-slider-lightbox.php:3832
+#: class-ml-slider-lightbox.php:3845
+#: class-ml-slider-lightbox.php:3926
+#: class-ml-slider-lightbox.php:3943
+msgid "Background"
+msgstr "Φόντο"
+
+#: class-ml-slider-lightbox.php:3820
+#: class-ml-slider-lightbox.php:3833
+#: class-ml-slider-lightbox.php:3846
+#: class-ml-slider-lightbox.php:3927
+#: class-ml-slider-lightbox.php:3944
 msgid "Background Hover"
 msgstr "Φόντο Όταν Περνάει το Ποντίκι"
 
-#: class-ml-slider-lightbox.php:3861
+#: class-ml-slider-lightbox.php:3863
 msgid "Set the opacity of the gallery background (0 = transparent, 1 = opaque)."
 msgstr "Ρυθμίστε την αδιαφάνεια του φόντου γκαλερί (0 = διαφανές, 1 = αδιαφανές)."
 
-#: class-ml-slider-lightbox.php:3870
+#: class-ml-slider-lightbox.php:3872
 msgid "Color of the progress bar shown during autoplay slideshows."
 msgstr ""
 "Χρώμα της γραμμής προόδου που εμφανίζεται κατά την αυτόματη αναπαραγωγή "
 "διαφανειών."
 
-#: class-ml-slider-lightbox.php:3876
+#: class-ml-slider-lightbox.php:3878
 msgid "Border"
 msgstr "Περίγραμμα"
 
-#: class-ml-slider-lightbox.php:3877
+#: class-ml-slider-lightbox.php:3879
 msgid "Border Active and Hover"
 msgstr "Ενεργό περίγραμμα και Hover"
 
-#: class-ml-slider-lightbox.php:3889
+#: class-ml-slider-lightbox.php:3891
 msgid "Show navigation arrows in gallery"
 msgstr "Εμφάνιση βελών πλοήγησης στην γκαλερί"
 
-#: class-ml-slider-lightbox.php:3890
+#: class-ml-slider-lightbox.php:3892
 msgid ""
 "Display left/right arrows for navigation. Also enables keyboard navigation "
 "(← → keys, ESC to close). This is available for slideshows and image "
@@ -2988,17 +3395,17 @@ msgstr ""
 "πλοήγηση μέσω πληκτρολογίου (← → πλήκτρα, ESC για κλείσιμο). Αυτό είναι "
 "διαθέσιμο για διαφάνειες και γκαλερί εικόνας."
 
-#: class-ml-slider-lightbox.php:3899
+#: class-ml-slider-lightbox.php:3901
 msgid "Customize the gallery background and overlay appearance."
 msgstr "Προσαρμόστε την εμφάνιση του φόντου και της επικάλυψης της γκαλερί."
 
-#: class-ml-slider-lightbox.php:3904
+#: class-ml-slider-lightbox.php:3906
 msgid "Customize navigation icons (close, previous, next arrows) for gallery."
 msgstr ""
 "Προσαρμόστε τα εικονίδια πλοήγησης (κλείσιμο, προηγούμενο, επόμενο βέλη) "
 "για την γκαλερί."
 
-#: class-ml-slider-lightbox.php:3909
+#: class-ml-slider-lightbox.php:3911
 msgid ""
 "Customize the \"Open in Gallery\" buttons that can be added to slides, "
 "images, galleries, and videos."
@@ -3006,15 +3413,15 @@ msgstr ""
 "Προσαρμόστε τα κουμπιά \"Άνοιγμα στη Γκαλερί\" που μπορούν να προστεθούν σε "
 "διαφάνειες, εικόνες, γκαλερί και βίντεο."
 
-#: class-ml-slider-lightbox.php:3922
+#: class-ml-slider-lightbox.php:3924
 msgid "Text"
 msgstr "Κείμενο"
 
-#: class-ml-slider-lightbox.php:3923
+#: class-ml-slider-lightbox.php:3925
 msgid "Text Hover"
 msgstr "Κείμενο Όταν Περνάει το Ποντίκι"
 
-#: class-ml-slider-lightbox.php:3948
+#: class-ml-slider-lightbox.php:3950
 msgid ""
 "Configure navigation and control options that apply to all MetaSlider "
 "galleries."
@@ -3022,15 +3429,15 @@ msgstr ""
 "Ρυθμίστε τις επιλογές πλοήγησης και ελέγχου που ισχύουν για όλες τις "
 "γκαλερί MetaSlider."
 
-#: class-ml-slider-lightbox.php:3953
+#: class-ml-slider-lightbox.php:3955
 msgid "Help search engines understand the images in your galleries."
 msgstr "Βοηθήστε τις μηχανές αναζήτησης να κατανοήσουν τις εικόνες στις γκαλερί σας."
 
-#: class-ml-slider-lightbox.php:3964
+#: class-ml-slider-lightbox.php:3966
 msgid "Output SEO structured data for galleries"
 msgstr "Εξαγωγή δομημένων δεδομένων SEO για γκαλερί"
 
-#: class-ml-slider-lightbox.php:3965
+#: class-ml-slider-lightbox.php:3967
 msgid ""
 "Adds Schema.org ImageGallery markup so search engines can index your "
 "gallery images. Turn this off if your SEO plugin already outputs gallery "
@@ -3040,17 +3447,17 @@ msgstr ""
 "μπορούν να ευρετηριάσουν τις εικόνες της γκαλερί σας. Απενεργοποιήστε το "
 "αυτό αν το plugin SEO σας ήδη εξάγει δομημένα δεδομένα γκαλερί."
 
-#: class-ml-slider-lightbox.php:3971
+#: class-ml-slider-lightbox.php:3973
 msgid "Hear about new features and security releases for MetaSlider Gallery."
 msgstr ""
 "Μάθετε για τις νέες δυνατότητες και τις ενημερώσεις ασφαλείας για τη "
 "Γκαλερί MetaSlider."
 
-#: class-ml-slider-lightbox.php:3984
+#: class-ml-slider-lightbox.php:3986
 msgid "Email me about updates"
 msgstr "Στείλτε μου ενημερώσεις μέσω email"
 
-#: class-ml-slider-lightbox.php:3985
+#: class-ml-slider-lightbox.php:3987
 msgid ""
 "Occasional emails about new features and security releases. Unsubscribe at "
 "any time."
@@ -3058,15 +3465,15 @@ msgstr ""
 "Σποραδικά emails για νέες δυνατότητες και ενημερώσεις ασφαλείας. Ακυρώστε "
 "την εγγραφή σας οποιαδήποτε στιγμή."
 
-#: class-ml-slider-lightbox.php:4047
+#: class-ml-slider-lightbox.php:4049
 msgid "Please enter a valid email address to receive updates."
 msgstr "Παρακαλώ εισάγετε μια έγκυρη διεύθυνση email για να λάβετε ενημερώσεις."
 
-#: class-ml-slider-lightbox.php:4071
+#: class-ml-slider-lightbox.php:4073
 msgid "You are subscribed. Check your inbox to confirm."
 msgstr "Είστε εγγεγραμμένος. Ελέγξτε το inbox σας για επιβεβαίωση."
 
-#: class-ml-slider-lightbox.php:4081
+#: class-ml-slider-lightbox.php:4083
 msgid ""
 "Your preference was saved, but we could not add your address to the mailing "
 "list. Please check it and save again."
@@ -3075,11 +3482,11 @@ msgstr ""
 "διεύθυνσή σας στη λίστα αλληλογραφίας. Παρακαλώ ελέγξτε την και αποθηκεύστε "
 "ξανά."
 
-#: class-ml-slider-lightbox.php:4096
+#: class-ml-slider-lightbox.php:4098
 msgid "Show thumbnails"
 msgstr "Εμφάνιση μικρογραφιών"
 
-#: class-ml-slider-lightbox.php:4097
+#: class-ml-slider-lightbox.php:4099
 msgid ""
 "Display thumbnail images at the bottom of the gallery for easy navigation. "
 "This is available for slideshows and image galleries."
@@ -3087,16 +3494,16 @@ msgstr ""
 "Εμφάνιση μικρογραφιών εικόνων στο κάτω μέρος της γκαλερί για εύκολη "
 "πλοήγηση. Αυτό είναι διαθέσιμο για διαφάνειες και γκαλερί εικόνων."
 
-#: class-ml-slider-lightbox.php:4110
+#: class-ml-slider-lightbox.php:4112
 #: class-ml-trigger-control.php:81
 msgid "How visitors open images"
 msgstr "Πώς οι επισκέπτες ανοίγουν εικόνες"
 
-#: class-ml-slider-lightbox.php:4133
+#: class-ml-slider-lightbox.php:4135
 msgid "Show captions"
 msgstr "Εμφάνιση λεζαντών"
 
-#: class-ml-slider-lightbox.php:4134
+#: class-ml-slider-lightbox.php:4136
 msgid ""
 "When enabled, display captions in the gallery window. This is available for "
 "slideshows, images, and image galleries."
@@ -3104,19 +3511,19 @@ msgstr ""
 "Όταν είναι ενεργοποιημένο, εμφανίζει λεζάντες στο παράθυρο της γκαλερί. "
 "Αυτό είναι διαθέσιμο για διαφάνειες, εικόνες και γκαλερί εικόνων."
 
-#: class-ml-slider-lightbox.php:4141
+#: class-ml-slider-lightbox.php:4143
 msgid "Advanced lightbox features are available through MetaSlider Gallery Pro."
 msgstr ""
 "Οι προηγμένες δυνατότητες lightbox είναι διαθέσιμες μέσω του MetaSlider "
 "Gallery Pro."
 
-#: class-ml-slider-lightbox.php:4143
+#: class-ml-slider-lightbox.php:4145
 msgid "Get a preview of the advanced features available in MetaSlider Gallery Pro."
 msgstr ""
 "Λάβετε μια προεπισκόπηση των προηγμένων χαρακτηριστικών που είναι διαθέσιμα "
 "στο MetaSlider Gallery Pro."
 
-#: class-ml-slider-lightbox.php:4146
+#: class-ml-slider-lightbox.php:4148
 msgid ""
 "These advanced LightGallery.js plugins are available in the Pro version "
 "with additional customization options."
@@ -3124,12 +3531,12 @@ msgstr ""
 "Αυτά τα προηγμένα plugins LightGallery.js είναι διαθέσιμα στην Pro έκδοση "
 "με επιπλέον επιλογές προσαρμογής."
 
-#: class-ml-slider-lightbox.php:4174
-#: class-ml-slider-lightbox.php:4175
+#: class-ml-slider-lightbox.php:4176
+#: class-ml-slider-lightbox.php:4177
 msgid "specific Pages"
 msgstr "συγκεκριμένες Σελίδες"
 
-#: class-ml-slider-lightbox.php:4177
+#: class-ml-slider-lightbox.php:4179
 msgid ""
 "Select pages where gallery should be disabled. Shows up to 100 most recent "
 "pages. Type to search."
@@ -3137,8 +3544,8 @@ msgstr ""
 "Επιλέξτε σελίδες όπου η γκαλερί θα πρέπει να απενεργοποιηθεί. Εμφανίζει έως "
 "100 πιο πρόσφατες σελίδες. Πληκτρολογήστε για αναζήτηση."
 
-#: class-ml-slider-lightbox.php:4177
-#: class-ml-slider-lightbox.php:4178
+#: class-ml-slider-lightbox.php:4179
+#: class-ml-slider-lightbox.php:4180
 msgid ""
 "Select pages where gallery should be enabled. Shows up to 100 most recent "
 "pages. Type to search."
@@ -3146,12 +3553,12 @@ msgstr ""
 "Επιλέξτε σελίδες όπου η γκαλερί θα πρέπει να ενεργοποιηθεί. Εμφανίζει έως "
 "100 πιο πρόσφατες σελίδες. Πληκτρολογήστε για αναζήτηση."
 
-#: class-ml-slider-lightbox.php:4222
-#: class-ml-slider-lightbox.php:4223
+#: class-ml-slider-lightbox.php:4224
+#: class-ml-slider-lightbox.php:4225
 msgid "specific Posts"
 msgstr "συγκεκριμένες Αναρτήσεις"
 
-#: class-ml-slider-lightbox.php:4225
+#: class-ml-slider-lightbox.php:4227
 msgid ""
 "Select posts where gallery should be disabled. Shows up to 100 most recent "
 "posts. Type to search."
@@ -3159,8 +3566,8 @@ msgstr ""
 "Επιλέξτε αναρτήσεις όπου η γκαλερί θα πρέπει να απενεργοποιηθεί. Εμφανίζει "
 "έως 100 πιο πρόσφατες αναρτήσεις. Πληκτρολογήστε για αναζήτηση."
 
-#: class-ml-slider-lightbox.php:4225
-#: class-ml-slider-lightbox.php:4226
+#: class-ml-slider-lightbox.php:4227
+#: class-ml-slider-lightbox.php:4228
 msgid ""
 "Select posts where gallery should be enabled. Shows up to 100 most recent "
 "posts. Type to search."
@@ -3168,49 +3575,49 @@ msgstr ""
 "Επιλέξτε αναρτήσεις όπου η γκαλερί θα πρέπει να ενεργοποιηθεί. Εμφανίζει "
 "έως 100 πιο πρόσφατες αναρτήσεις. Πληκτρολογήστε για αναζήτηση."
 
-#: class-ml-slider-lightbox.php:4253
+#: class-ml-slider-lightbox.php:4255
 msgid "include"
 msgstr "συμπερίληψη"
 
-#: class-ml-slider-lightbox.php:4253
+#: class-ml-slider-lightbox.php:4255
 msgid "exclude"
 msgstr "εξαίρεση"
 
-#: class-ml-slider-lightbox.php:4293
+#: class-ml-slider-lightbox.php:4295
 #, php-format
 msgid "specific %s"
 msgstr "συγκεκριμένο %s"
 
-#: class-ml-slider-lightbox.php:4294
+#: class-ml-slider-lightbox.php:4296
 #, fuzzy, php-format
 msgid "%s specific %s"
 msgstr "%s specific %s"
 
-#: class-ml-slider-lightbox.php:4296
-#: class-ml-slider-lightbox.php:4297
+#: class-ml-slider-lightbox.php:4298
+#: class-ml-slider-lightbox.php:4299
 #, php-format
 msgid "Shows up to 100 most recent %s. Type to search."
 msgstr "Εμφανίζει μέχρι 100 πιο πρόσφατα %s. Πληκτρολογήστε για αναζήτηση."
 
-#: class-ml-slider-lightbox.php:4345
-#: class-ml-slider-lightbox.php:4346
+#: class-ml-slider-lightbox.php:4347
+#: class-ml-slider-lightbox.php:4348
 msgid "specific post types"
 msgstr "συγκεκριμένοι τύποι αναρτήσεων"
 
-#: class-ml-slider-lightbox.php:4348
+#: class-ml-slider-lightbox.php:4350
 msgid "Select post types where gallery should be disabled entirely."
 msgstr ""
 "Επιλέξτε τύπους αναρτήσεων όπου η γκαλερί θα πρέπει να απενεργοποιηθεί "
 "εντελώς."
 
-#: class-ml-slider-lightbox.php:4348
-#: class-ml-slider-lightbox.php:4349
+#: class-ml-slider-lightbox.php:4350
+#: class-ml-slider-lightbox.php:4351
 msgid "Select post types where gallery should be enabled entirely."
 msgstr ""
 "Επιλέξτε τύπους αναρτήσεων όπου η γκαλερί θα πρέπει να ενεργοποιηθεί "
 "εντελώς."
 
-#: class-ml-slider-lightbox.php:4386
+#: class-ml-slider-lightbox.php:4388
 msgid ""
 "CSS selectors for elements to exclude from gallery window (one per line). "
 "Examples:<br>.no-lightbox<br>.custom-gallery img<br>#sidebar .widget-area"
@@ -3219,11 +3626,11 @@ msgstr ""
 "(ένα ανά γραμμή). Παραδείγματα:<br>.no-lightbox<br>.custom-gallery "
 "img<br>#sidebar .widget-area"
 
-#: class-ml-slider-lightbox.php:4409
+#: class-ml-slider-lightbox.php:4411
 msgid "Minimum Image Width"
 msgstr "Ελάχιστο Πλάτος Εικόνας"
 
-#: class-ml-slider-lightbox.php:4412
+#: class-ml-slider-lightbox.php:4414
 msgid ""
 "Skip images narrower than this width (in pixels). Uses the displayed width, "
 "not the actual image file size. This is helpful for excluding small icons, "
@@ -3234,11 +3641,11 @@ msgstr ""
 "εικόνας. Αυτό είναι χρήσιμο για την εξαίρεση μικρών εικονιδίων, εμβλημάτων "
 "και κουμπιών."
 
-#: class-ml-slider-lightbox.php:4435
+#: class-ml-slider-lightbox.php:4437
 msgid "Minimum Image Height"
 msgstr "Ελάχιστο Ύψος Εικόνας"
 
-#: class-ml-slider-lightbox.php:4438
+#: class-ml-slider-lightbox.php:4440
 msgid ""
 "Skip images shorter than this height (in pixels). Uses the displayed "
 "height, not the actual image file size. This is helpful for excluding small "
@@ -3249,8 +3656,8 @@ msgstr ""
 "εικόνας. Αυτό είναι χρήσιμο για την εξαίρεση μικρών εικονιδίων, εμβλημάτων "
 "και κουμπιών."
 
-#: class-ml-slider-lightbox.php:4454
-#: class-ml-slider-lightbox.php:4611
+#: class-ml-slider-lightbox.php:4456
+#: class-ml-slider-lightbox.php:4613
 msgid ""
 "Enhanced media handling and video playback features for professional "
 "galleries."
@@ -3258,16 +3665,16 @@ msgstr ""
 "Ενισχυμένη διαχείριση πολυμέσων και δυνατότητες αναπαραγωγής βίντεο για "
 "επαγγελματικές γκαλερί."
 
-#: class-ml-slider-lightbox.php:4461
+#: class-ml-slider-lightbox.php:4463
 msgid "Advanced features for professional lightbox implementations."
 msgstr "Προηγμένες δυνατότητες για επαγγελματικές υλοποιήσεις Lightbox."
 
-#: class-ml-slider-lightbox.php:4472
-#: class-ml-slider-lightbox.php:4685
+#: class-ml-slider-lightbox.php:4474
+#: class-ml-slider-lightbox.php:4687
 msgid "Enable Zoom"
 msgstr "Ενεργοποίηση Zoom"
 
-#: class-ml-slider-lightbox.php:4473
+#: class-ml-slider-lightbox.php:4475
 msgid ""
 "Double-click to zoom, zoom controls, mouse wheel zoom, and zoom-to-fit "
 "options."
@@ -3275,12 +3682,12 @@ msgstr ""
 "Διπλό κλικ για zoom, έλεγχοι zoom, zoom με τροχό ποντικιού και επιλογές "
 "zoom για προσαρμογή."
 
-#: class-ml-slider-lightbox.php:4483
-#: class-ml-slider-lightbox.php:4692
+#: class-ml-slider-lightbox.php:4485
+#: class-ml-slider-lightbox.php:4694
 msgid "Enable Fullscreen"
 msgstr "Ενεργοποίηση Πλήρους Οθόνης"
 
-#: class-ml-slider-lightbox.php:4484
+#: class-ml-slider-lightbox.php:4486
 msgid ""
 "Native HTML5 fullscreen support with keyboard shortcuts (F key) for "
 "immersive viewing."
@@ -3288,12 +3695,12 @@ msgstr ""
 "Εγγενής υποστήριξη πλήρους οθόνης HTML5 με συντομεύσεις πληκτρολογίου "
 "(κουμπί F) για καθηλωτική προβολή."
 
-#: class-ml-slider-lightbox.php:4494
-#: class-ml-slider-lightbox.php:4699
+#: class-ml-slider-lightbox.php:4496
+#: class-ml-slider-lightbox.php:4701
 msgid "Enable Rotate"
 msgstr "Ενεργοποίηση Περιστροφής"
 
-#: class-ml-slider-lightbox.php:4495
+#: class-ml-slider-lightbox.php:4497
 msgid ""
 "Rotate images clockwise/anticlockwise, flip horizontal/vertical with "
 "toolbar controls."
@@ -3301,11 +3708,11 @@ msgstr ""
 "Περιστροφή εικόνων με τη φορά των δεικτών του ρολογιού/αντίθετα, αναστροφή "
 "οριζόντια/κάθετα με ελέγχους εργαλείων."
 
-#: class-ml-slider-lightbox.php:4505
+#: class-ml-slider-lightbox.php:4507
 msgid "Enable Video"
 msgstr "Ενεργοποίηση Βίντεο"
 
-#: class-ml-slider-lightbox.php:4506
+#: class-ml-slider-lightbox.php:4508
 msgid ""
 "Enhanced video support for YouTube, Vimeo, HTML5 videos with autoplay and "
 "quality controls."
@@ -3313,13 +3720,13 @@ msgstr ""
 "Ενισχυμένη υποστήριξη βίντεο για YouTube, Vimeo, HTML5 βίντεο με αυτόματη "
 "αναπαραγωγή και ρυθμίσεις ποιότητας."
 
-#: class-ml-slider-lightbox.php:4516
-#: class-ml-slider-lightbox.php:4734
-#: class-ml-slider-lightbox.php:4889
+#: class-ml-slider-lightbox.php:4518
+#: class-ml-slider-lightbox.php:4736
+#: class-ml-slider-lightbox.php:4891
 msgid "Enable Unique Image URLs"
 msgstr "Ενεργοποίηση μοναδικών URL εικόνας"
 
-#: class-ml-slider-lightbox.php:4517
+#: class-ml-slider-lightbox.php:4519
 msgid ""
 "Unique URLs for each gallery image with browser back/forward navigation "
 "support."
@@ -3327,21 +3734,21 @@ msgstr ""
 "Μοναδικά URL για κάθε εικόνα γκαλερί με υποστήριξη πλοήγησης πίσω/μπροστά "
 "στον περιηγητή."
 
-#: class-ml-slider-lightbox.php:4527
-#: class-ml-slider-lightbox.php:4741
+#: class-ml-slider-lightbox.php:4529
+#: class-ml-slider-lightbox.php:4743
 msgid "Enable Autoplay"
 msgstr "Ενεργοποίηση αυτόματης αναπαραγωγής"
 
-#: class-ml-slider-lightbox.php:4528
+#: class-ml-slider-lightbox.php:4530
 msgid "Automatically advance through media in the gallery."
 msgstr "Αυτόματη προώθηση μέσω των μέσων στην γκαλερί."
 
-#: class-ml-slider-lightbox.php:4538
-#: class-ml-slider-lightbox.php:4713
+#: class-ml-slider-lightbox.php:4540
+#: class-ml-slider-lightbox.php:4715
 msgid "Enable Share"
 msgstr "Ενεργοποίηση κοινοποίησης"
 
-#: class-ml-slider-lightbox.php:4539
+#: class-ml-slider-lightbox.php:4541
 msgid ""
 "Social media sharing buttons for Facebook, Twitter, Pinterest, and direct "
 "URL sharing."
@@ -3349,19 +3756,19 @@ msgstr ""
 "Κουμπιά κοινοποίησης στα κοινωνικά δίκτυα για Facebook, Twitter, Pinterest "
 "και άμεση κοινοποίηση URL."
 
-#: class-ml-slider-lightbox.php:4549
-#: class-ml-slider-lightbox.php:4720
+#: class-ml-slider-lightbox.php:4551
+#: class-ml-slider-lightbox.php:4722
 msgid "Enable Pager"
 msgstr "Ενεργοποίηση σελίδας"
 
-#: class-ml-slider-lightbox.php:4550
+#: class-ml-slider-lightbox.php:4552
 msgid "Minimal pagination dots for clean navigation without thumbnail previews."
 msgstr ""
 "Ελάχιστες τελείες σελίδας για καθαρή πλοήγηση χωρίς προεπισκοπήσεις "
 "μικρογραφιών."
 
-#: class-ml-slider-lightbox.php:4606
-#: class-ml-slider-lightbox.php:4681
+#: class-ml-slider-lightbox.php:4608
+#: class-ml-slider-lightbox.php:4683
 msgid ""
 "Professional zoom and image interaction controls for enhanced user "
 "experience."
@@ -3369,24 +3776,24 @@ msgstr ""
 "Επαγγελματικοί έλεγχοι ζουμ και αλληλεπίδρασης εικόνας για βελτιωμένη "
 "εμπειρία χρήστη."
 
-#: class-ml-slider-lightbox.php:4616
-#: class-ml-slider-lightbox.php:4709
+#: class-ml-slider-lightbox.php:4618
+#: class-ml-slider-lightbox.php:4711
 msgid "Social sharing and navigation enhancements to increase engagement."
 msgstr "Βελτιώσεις κοινοποίησης και πλοήγησης για αύξηση της εμπλοκής."
 
-#: class-ml-slider-lightbox.php:4621
-#: class-ml-slider-lightbox.php:4730
+#: class-ml-slider-lightbox.php:4623
+#: class-ml-slider-lightbox.php:4732
 msgid "Advanced functionality including URL management and automation features."
 msgstr ""
 "Προηγμένη λειτουργικότητα που περιλαμβάνει διαχείριση URL και δυνατότητες "
 "αυτοματοποίησης."
 
-#: class-ml-slider-lightbox.php:4633
+#: class-ml-slider-lightbox.php:4635
 msgid "This feature is available in MetaSlider Gallery Pro"
 msgstr "Αυτή η δυνατότητα είναι διαθέσιμη στο MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:4686
-#: class-ml-slider-lightbox.php:4858
+#: class-ml-slider-lightbox.php:4688
+#: class-ml-slider-lightbox.php:4860
 msgid ""
 "Allow users to zoom in and out with double-click, mouse wheel, and zoom "
 "controls."
@@ -3394,52 +3801,52 @@ msgstr ""
 "Επιτρέψτε στους χρήστες να ζουμάρουν με διπλό κλικ, τροχό ποντικιού και "
 "ελέγχους ζουμ."
 
-#: class-ml-slider-lightbox.php:4688
+#: class-ml-slider-lightbox.php:4690
 msgid "Zoom controls are available in MetaSlider Gallery Pro"
 msgstr "Οι έλεγχοι ζουμ είναι διαθέσιμοι στο MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:4693
+#: class-ml-slider-lightbox.php:4695
 msgid "Native HTML5 fullscreen mode for immersive image viewing."
 msgstr "Εγγενής λειτουργία πλήρους οθόνης HTML5 για εντυπωσιακή προβολή εικόνας."
 
-#: class-ml-slider-lightbox.php:4695
+#: class-ml-slider-lightbox.php:4697
 msgid "Fullscreen mode is available in MetaSlider Gallery Pro"
 msgstr "Η λειτουργία πλήρους οθόνης είναι διαθέσιμη στο MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:4700
-#: class-ml-slider-lightbox.php:4874
+#: class-ml-slider-lightbox.php:4702
+#: class-ml-slider-lightbox.php:4876
 msgid "Rotate images clockwise/anticlockwise and flip horizontal/vertical."
 msgstr ""
 "Περιστροφή εικόνων δεξιόστροφα/αριστερόστροφα και αναστροφή "
 "οριζόντια/κατακόρυφα."
 
-#: class-ml-slider-lightbox.php:4702
+#: class-ml-slider-lightbox.php:4704
 msgid "Image rotation is available in MetaSlider Gallery Pro"
 msgstr "Η περιστροφή εικόνας είναι διαθέσιμη στο MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:4714
+#: class-ml-slider-lightbox.php:4716
 msgid "Built-in social media sharing for Facebook, Twitter, and Pinterest."
 msgstr ""
 "Ενσωματωμένη κοινοποίηση κοινωνικών μέσων για Facebook, Twitter και "
 "Pinterest."
 
-#: class-ml-slider-lightbox.php:4716
+#: class-ml-slider-lightbox.php:4718
 msgid "Social sharing is available in MetaSlider Gallery Pro"
 msgstr "Η κοινωνική κοινοποίηση είναι διαθέσιμη στο MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:4721
-#: class-ml-slider-lightbox.php:4906
+#: class-ml-slider-lightbox.php:4723
+#: class-ml-slider-lightbox.php:4908
 msgid "Minimal pagination dots instead of thumbnails for a cleaner interface."
 msgstr ""
 "Ελάχιστα κουκκίδες σελιδοποίησης αντί για μικρογραφίες για μια πιο καθαρή "
 "διεπαφή."
 
-#: class-ml-slider-lightbox.php:4723
+#: class-ml-slider-lightbox.php:4725
 msgid "Pager pagination is available in MetaSlider Gallery Pro"
 msgstr "Η σελιδοποίηση Pager είναι διαθέσιμη στο MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:4735
-#: class-ml-slider-lightbox.php:4890
+#: class-ml-slider-lightbox.php:4737
+#: class-ml-slider-lightbox.php:4892
 msgid ""
 "Generate unique URLs for each gallery image with browser back/forward "
 "navigation."
@@ -3447,86 +3854,86 @@ msgstr ""
 "Δημιουργήστε μοναδικά URLs για κάθε εικόνα της γκαλερί με πλοήγηση "
 "πίσω/μπροστά στον φυλλομετρητή."
 
-#: class-ml-slider-lightbox.php:4737
+#: class-ml-slider-lightbox.php:4739
 msgid "Unique Image URLs are available in MetaSlider Gallery Pro"
 msgstr "Μοναδικά URLs εικόνας είναι διαθέσιμα στο MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:4742
-#: class-ml-slider-lightbox.php:4898
+#: class-ml-slider-lightbox.php:4744
+#: class-ml-slider-lightbox.php:4900
 msgid "Automatic slideshow with timing controls and progress bar."
 msgstr "Αυτόματη παρουσίαση διαφανειών με ρυθμίσεις χρόνου και μπάρα προόδου."
 
-#: class-ml-slider-lightbox.php:4744
+#: class-ml-slider-lightbox.php:4746
 msgid "Autoplay is available in MetaSlider Gallery Pro"
 msgstr "Η αυτόματη αναπαραγωγή είναι διαθέσιμη στο MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:4748
+#: class-ml-slider-lightbox.php:4750
 msgid "Enable Image Protection"
 msgstr "Ενεργοποίηση Προστασίας Εικόνας"
 
-#: class-ml-slider-lightbox.php:4751
+#: class-ml-slider-lightbox.php:4753
 msgid "Image protection is available in MetaSlider Gallery Pro"
 msgstr "Η προστασία εικόνας είναι διαθέσιμη στο MetaSlider Gallery Pro"
 
-#: class-ml-slider-lightbox.php:4768
+#: class-ml-slider-lightbox.php:4770
 msgid "Features"
 msgstr "Χαρακτηριστικά"
 
-#: class-ml-slider-lightbox.php:4769
+#: class-ml-slider-lightbox.php:4771
 msgid "Free"
 msgstr "Δωρεάν"
 
-#: class-ml-slider-lightbox.php:4770, fuzzy
+#: class-ml-slider-lightbox.php:4772, fuzzy
 msgid "Pro"
 msgstr "Pro"
 
-#: class-ml-slider-lightbox.php:4776
-#: class-ml-slider-lightbox.php:4971
+#: class-ml-slider-lightbox.php:4778
+#: class-ml-slider-lightbox.php:4973
 msgid "Installed"
 msgstr "Εγκατεστημένο"
 
-#: class-ml-slider-lightbox.php:4779
-#: class-ml-slider-lightbox.php:4974
+#: class-ml-slider-lightbox.php:4781
+#: class-ml-slider-lightbox.php:4976
 msgid "Upgrade now"
 msgstr "Αναβάθμιση τώρα"
 
-#: class-ml-slider-lightbox.php:4785
+#: class-ml-slider-lightbox.php:4787
 msgid "Automatic lightbox for images"
 msgstr "Αυτόματο lightbox για εικόνες"
 
-#: class-ml-slider-lightbox.php:4786
+#: class-ml-slider-lightbox.php:4788
 msgid "Automatically enable lightbox for all images on your site."
 msgstr "Ενεργοποιήστε αυτόματα το lightbox για όλες τις εικόνες στον ιστότοπό σας."
 
-#: class-ml-slider-lightbox.php:4793
+#: class-ml-slider-lightbox.php:4795
 msgid "MetaSlider integration"
 msgstr "Ενσωμάτωση MetaSlider"
 
-#: class-ml-slider-lightbox.php:4794
+#: class-ml-slider-lightbox.php:4796
 msgid "Seamless integration with MetaSlider slideshows."
 msgstr "Αρμονική ενσωμάτωση με τις παρουσιάσεις διαφανειών του MetaSlider."
 
-#: class-ml-slider-lightbox.php:4801
+#: class-ml-slider-lightbox.php:4803
 msgid "WordPress gallery support"
 msgstr "Υποστήριξη γκαλερί WordPress"
 
-#: class-ml-slider-lightbox.php:4802
+#: class-ml-slider-lightbox.php:4804
 msgid "Support for WordPress native galleries and blocks."
 msgstr "Υποστήριξη για τις εγγενείς γκαλερί και μπλοκ του WordPress."
 
-#: class-ml-slider-lightbox.php:4809
+#: class-ml-slider-lightbox.php:4811
 msgid "Appearance customization"
 msgstr "Προσαρμογή εμφάνισης"
 
-#: class-ml-slider-lightbox.php:4810
+#: class-ml-slider-lightbox.php:4812
 msgid "Customize colors, opacity, and button styles."
 msgstr "Προσαρμόστε χρώματα, διαφάνεια και στυλ κουμπιών."
 
-#: class-ml-slider-lightbox.php:4817
+#: class-ml-slider-lightbox.php:4819
 msgid "Gallery builder &amp; layouts"
 msgstr "Κατασκευαστής γκαλερί &amp; διατάξεις"
 
-#: class-ml-slider-lightbox.php:4818
+#: class-ml-slider-lightbox.php:4820
 msgid ""
 "Build galleries with Grid, Masonry, Justified, Carousel, and Showcase "
 "layouts."
@@ -3534,11 +3941,11 @@ msgstr ""
 "Δημιουργήστε γκαλερί με διατάξεις Grid, Masonry, Justified, Carousel και "
 "Showcase."
 
-#: class-ml-slider-lightbox.php:4825
+#: class-ml-slider-lightbox.php:4827
 msgid "Responsive columns"
 msgstr "Ανταγωνιστικοί στήλες"
 
-#: class-ml-slider-lightbox.php:4826
+#: class-ml-slider-lightbox.php:4828
 msgid ""
 "Set the number of columns for desktop, laptop, tablet and mobile, with "
 "adjustable spacing."
@@ -3546,19 +3953,19 @@ msgstr ""
 "Ορίστε τον αριθμό των στηλών για επιτραπέζιους υπολογιστές, λάπτοπ, tablet "
 "και κινητά, με ρυθμιζόμενη απόσταση."
 
-#: class-ml-slider-lightbox.php:4833
+#: class-ml-slider-lightbox.php:4835
 msgid "Image captions"
 msgstr "Λεζάντες εικόνας"
 
-#: class-ml-slider-lightbox.php:4834
+#: class-ml-slider-lightbox.php:4836
 msgid "Show image captions in the gallery grid and the gallery window."
 msgstr "Εμφάνιση λεζαντών εικόνας στο πλέγμα γκαλερί και στο παράθυρο γκαλερί."
 
-#: class-ml-slider-lightbox.php:4841
+#: class-ml-slider-lightbox.php:4843
 msgid "Video galleries"
 msgstr "Γκαλερί βίντεο"
 
-#: class-ml-slider-lightbox.php:4842
+#: class-ml-slider-lightbox.php:4844
 msgid ""
 "Add uploaded videos and Livid.com links alongside images, with poster "
 "images and playback controls."
@@ -3566,37 +3973,37 @@ msgstr ""
 "Προσθέστε ανέβασμένα βίντεο και συνδέσμους Livid.com δίπλα σε εικόνες, με "
 "εικόνες αφίσας και ελέγχους αναπαραγωγής."
 
-#: class-ml-slider-lightbox.php:4849
+#: class-ml-slider-lightbox.php:4851
 msgid "Thumbnail navigation"
 msgstr "Πλοήγηση με μικρογραφίες"
 
-#: class-ml-slider-lightbox.php:4850
+#: class-ml-slider-lightbox.php:4852
 msgid "Display a strip of thumbnails for quick navigation between media items."
 msgstr ""
 "Εμφάνιση μιας λωρίδας μικρογραφιών για γρήγορη πλοήγηση μεταξύ των "
 "στοιχείων μέσων."
 
-#: class-ml-slider-lightbox.php:4857
+#: class-ml-slider-lightbox.php:4859
 msgid "Zoom controls"
 msgstr "Έλεγχοι ζουμ"
 
-#: class-ml-slider-lightbox.php:4865
+#: class-ml-slider-lightbox.php:4867
 msgid "Fullscreen mode"
 msgstr "Λειτουργία πλήρους οθόνης"
 
-#: class-ml-slider-lightbox.php:4866
+#: class-ml-slider-lightbox.php:4868
 msgid "Native HTML5 fullscreen for immersive image viewing."
 msgstr "Εγγενής πλήρης οθόνη HTML5 για καθηλωτική προβολή εικόνας."
 
-#: class-ml-slider-lightbox.php:4873
+#: class-ml-slider-lightbox.php:4875
 msgid "Rotate and flip images"
 msgstr "Ροή και ανατροπή εικόνων"
 
-#: class-ml-slider-lightbox.php:4881
+#: class-ml-slider-lightbox.php:4883
 msgid "Social media sharing"
 msgstr "Κοινή χρήση στα κοινωνικά δίκτυα"
 
-#: class-ml-slider-lightbox.php:4882
+#: class-ml-slider-lightbox.php:4884
 msgid ""
 "Built-in sharing for Facebook, Twitter / X, Pinterest, LinkedIn, email, or "
 "a copied link."
@@ -3604,25 +4011,25 @@ msgstr ""
 "Ενσωματωμένη κοινή χρήση για Facebook, Twitter / X, Pinterest, LinkedIn, "
 "email ή έναν αντιγραμμένο σύνδεσμο."
 
-#: class-ml-slider-lightbox.php:4897
+#: class-ml-slider-lightbox.php:4899
 msgid "Autoplay slideshow"
 msgstr "Αυτόματη παρουσίαση διαφανειών"
 
-#: class-ml-slider-lightbox.php:4905
+#: class-ml-slider-lightbox.php:4907
 msgid "Pager navigation"
 msgstr "Πλοήγηση σε σελίδες"
 
-#: class-ml-slider-lightbox.php:4913
+#: class-ml-slider-lightbox.php:4915
 msgid "Before &amp; After layout"
 msgstr "Διάταξη Πριν &amp; Μετά"
 
-#: class-ml-slider-lightbox.php:4914
+#: class-ml-slider-lightbox.php:4916
 msgid "Drag a divider to compare two images, side by side or top and bottom."
 msgstr ""
 "Σύρετε ένα διαχωριστικό για να συγκρίνετε δύο εικόνες, δίπλα-δίπλα ή "
 "πάνω-κάτω."
 
-#: class-ml-slider-lightbox.php:4922
+#: class-ml-slider-lightbox.php:4924
 msgid ""
 "Let visitors heart images, with the count shared across every gallery using "
 "that image."
@@ -3630,33 +4037,33 @@ msgstr ""
 "Αφήστε τους επισκέπτες να αγαπήσουν εικόνες, με τον αριθμό να μοιράζεται σε "
 "κάθε γκαλερί που χρησιμοποιεί αυτήν την εικόνα."
 
-#: class-ml-slider-lightbox.php:4929
+#: class-ml-slider-lightbox.php:4931
 msgid "Download sizes"
 msgstr "Μεγέθη λήψης"
 
-#: class-ml-slider-lightbox.php:4930
+#: class-ml-slider-lightbox.php:4932
 msgid "Offer visitors a choice of image sizes to download."
 msgstr "Προσφέρετε στους επισκέπτες μια επιλογή μεγεθών εικόνας για λήψη."
 
-#: class-ml-slider-lightbox.php:4937
+#: class-ml-slider-lightbox.php:4939
 msgid "Photo metadata"
 msgstr "Μεταδεδομένα φωτογραφίας"
 
-#: class-ml-slider-lightbox.php:4938
+#: class-ml-slider-lightbox.php:4940
 msgid "Show the camera settings a photo was taken with beneath its caption."
 msgstr ""
 "Δείξτε τις ρυθμίσεις της κάμερας με τις οποίες τραβήχτηκε μια φωτογραφία "
 "κάτω από τη λεζάντα της."
 
-#: class-ml-slider-lightbox.php:4945
+#: class-ml-slider-lightbox.php:4947
 msgid "Image protection"
 msgstr "Προστασία εικόνας"
 
-#: class-ml-slider-lightbox.php:4953
+#: class-ml-slider-lightbox.php:4955
 msgid "Watermarking"
 msgstr "Υδατογράφημα"
 
-#: class-ml-slider-lightbox.php:4954
+#: class-ml-slider-lightbox.php:4956
 msgid ""
 "Overlay your logo on lightbox images, with position, size and opacity "
 "controls."
@@ -3664,25 +4071,25 @@ msgstr ""
 "Επικάλυψη του λογότυπού σας σε εικόνες lightbox, με ελέγχους θέσης, "
 "μεγέθους και διαφάνειας."
 
-#: class-ml-slider-lightbox.php:4961
+#: class-ml-slider-lightbox.php:4963
 msgid "Premium support"
 msgstr "Προνομιακή υποστήριξη"
 
-#: class-ml-slider-lightbox.php:4962
+#: class-ml-slider-lightbox.php:4964
 msgid "Have your specific queries addressed directly by our experts."
 msgstr "Απευθύνετε τις συγκεκριμένες ερωτήσεις σας απευθείας στους ειδικούς μας."
 
-#: class-ml-slider-lightbox.php:6759
+#: class-ml-slider-lightbox.php:6826
 msgid "Configure how the lightbox interacts with WordPress built-in features."
 msgstr ""
 "Ρυθμίστε πώς η lightbox αλληλεπιδρά με τις ενσωματωμένες δυνατότητες του "
 "WordPress."
 
-#: class-ml-slider-lightbox.php:6774
+#: class-ml-slider-lightbox.php:6841
 msgid "Override WordPress \"Enlarge on Click\" Setting"
 msgstr "Αναίρεση ρύθμισης \"Μεγέθυνση με κλικ\" του WordPress"
 
-#: class-ml-slider-lightbox.php:6775
+#: class-ml-slider-lightbox.php:6842
 msgid ""
 "When enabled, disables WordPress built-in gallery window and uses "
 "MetaSlider Gallery for images set to \"Enlarge on Click\". When disabled, "
@@ -3694,11 +4101,11 @@ msgstr ""
 "σέβεται την ρύθμιση του WordPress και παραλείπει τις εικόνες που έχουν "
 "ρυθμιστεί σε \"Μεγέθυνση με Κλικ\"."
 
-#: class-ml-slider-lightbox.php:6791
+#: class-ml-slider-lightbox.php:6858
 msgid "Override \"Link to Image File\" Setting"
 msgstr "Αναίρεση ρύθμισης \"Σύνδεσμος σε αρχείο εικόνας\""
 
-#: class-ml-slider-lightbox.php:6792
+#: class-ml-slider-lightbox.php:6859
 msgid ""
 "When enabled, uses MetaSlider Gallery for images linked to their full-size "
 "image file (commonly set via \"Link to Image File\" in the block editor). "
@@ -3710,11 +4117,11 @@ msgstr ""
 "μπλοκ). Όταν είναι απενεργοποιημένο, σέβεται τη συμπεριφορά του αρχικού "
 "συνδέσμου."
 
-#: class-ml-slider-lightbox.php:6823
+#: class-ml-slider-lightbox.php:6890
 msgid "Exclude Post Types from Manual Processing"
 msgstr "Εξαίρεση τύπων δημοσιεύσεων από χειροκίνητη επεξεργασία"
 
-#: class-ml-slider-lightbox.php:6826
+#: class-ml-slider-lightbox.php:6893
 msgid ""
 "Select post types where Manual options should NOT work. For example, select "
 "\"Products (product)\" to disable the gallery on WooCommerce product pages "
@@ -3725,11 +4132,11 @@ msgstr ""
 "απενεργοποιήσετε τη γκαλερί στις σελίδες προϊόντων WooCommerce ενώ τη "
 "διατηρείτε ενεργή αλλού."
 
-#: class-ml-slider-lightbox.php:6850
+#: class-ml-slider-lightbox.php:6917
 msgid "How to use: WordPress \"Enlarge on Click\""
 msgstr "Πώς να χρησιμοποιήσετε: \"Μεγέθυνση με κλικ\" του WordPress"
 
-#: class-ml-slider-lightbox.php:6852
+#: class-ml-slider-lightbox.php:6919
 msgid ""
 "WordPress has a built-in \"Enlarge on Click\" feature for images. Here's "
 "how to enable it:"
@@ -3737,59 +4144,59 @@ msgstr ""
 "Το WordPress έχει μια ενσωματωμένη δυνατότητα \"Μεγέθυνση με κλικ\" για "
 "εικόνες. Ορίστε πώς να την ενεργοποιήσετε:"
 
-#: class-ml-slider-lightbox.php:6854
-#: class-ml-slider-lightbox.php:6867
+#: class-ml-slider-lightbox.php:6921
+#: class-ml-slider-lightbox.php:6934
 msgid "Select an image in the block editor."
 msgstr "Επιλέξτε μια εικόνα στον επεξεργαστή μπλοκ."
 
-#: class-ml-slider-lightbox.php:6855
-#: class-ml-slider-lightbox.php:6868
+#: class-ml-slider-lightbox.php:6922
+#: class-ml-slider-lightbox.php:6935
 msgid "In the block toolbar, click on the Link icon."
 msgstr "Στη γραμμή εργαλείων μπλοκ, κάντε κλικ στο εικονίδιο Σύνδεσμος."
 
-#: class-ml-slider-lightbox.php:6856
+#: class-ml-slider-lightbox.php:6923
 msgid "Select \"Enlarge on click\"."
 msgstr "Επιλέξτε \"Μεγέθυνση με κλικ\"."
 
-#: class-ml-slider-lightbox.php:6862
+#: class-ml-slider-lightbox.php:6929
 msgid "How to use: \"Link to Image File\""
 msgstr "Πώς να χρησιμοποιήσετε: \"Σύνδεσμος σε αρχείο εικόνας\""
 
-#: class-ml-slider-lightbox.php:6864
+#: class-ml-slider-lightbox.php:6931
 msgid "You can link images directly to their full-size media file. Here's how:"
 msgstr ""
 "Μπορείτε να συνδέσετε εικόνες απευθείας στο αρχείο πολυμέσων πλήρους "
 "μεγέθους τους. Να πώς:"
 
-#: class-ml-slider-lightbox.php:6865
+#: class-ml-slider-lightbox.php:6932
 msgid "For the Block Editor:"
 msgstr "Για τον Επεξεργαστή Μπλοκ:"
 
-#: class-ml-slider-lightbox.php:6869
+#: class-ml-slider-lightbox.php:6936
 msgid "Choose \"Link to image file\"."
 msgstr "Επιλέξτε \"Σύνδεσμος σε αρχείο εικόνας\"."
 
-#: class-ml-slider-lightbox.php:6871
+#: class-ml-slider-lightbox.php:6938
 msgid "For the Classic Editor:"
 msgstr "Για τον Κλασικό Επεξεργαστή:"
 
-#: class-ml-slider-lightbox.php:6873
+#: class-ml-slider-lightbox.php:6940
 msgid "Select an image."
 msgstr "Επιλέξτε μια εικόνα."
 
-#: class-ml-slider-lightbox.php:6874
+#: class-ml-slider-lightbox.php:6941
 msgid "In the image toolbar, click on the Edit icon."
 msgstr "Στη γραμμή εργαλείων εικόνας, κάντε κλικ στο εικονίδιο Επεξεργασία."
 
-#: class-ml-slider-lightbox.php:6875
+#: class-ml-slider-lightbox.php:6942
 msgid "Choose \"Media File\" on the \"Link To\" dropdown."
 msgstr "Επιλέξτε \"Αρχείο Πολυμέσων\" από το αναπτυσσόμενο μενού \"Σύνδεσμος σε\"."
 
-#: class-ml-slider-lightbox.php:6881
+#: class-ml-slider-lightbox.php:6948
 msgid "How to use: CSS Class Method (Advanced)"
 msgstr "Πώς να χρησιμοποιήσετε: Μέθοδος CSS Class (Προχωρημένα)"
 
-#: class-ml-slider-lightbox.php:6883
+#: class-ml-slider-lightbox.php:6950
 msgid ""
 "For developers: Add the <code>ml-lightbox-enabled</code> class to enable "
 "MetaSlider Gallery on any element containing images."
@@ -3798,33 +4205,245 @@ msgstr ""
 "για να ενεργοποιήσετε τη Γκαλερί MetaSlider σε οποιοδήποτε στοιχείο που "
 "περιέχει εικόνες."
 
-#: class-ml-slider-lightbox.php:6884
+#: class-ml-slider-lightbox.php:6951
 msgid "Method 1: Block Editor Additional CSS Classes"
 msgstr "Μέθοδος 1: Πρόσθετες Κλάσεις CSS για τον Επεξεργαστή Μπλοκ"
 
-#: class-ml-slider-lightbox.php:6886
+#: class-ml-slider-lightbox.php:6953
 msgid "Select an image or gallery block."
 msgstr "Επιλέξτε ένα μπλοκ εικόνας ή γκαλερί."
 
-#: class-ml-slider-lightbox.php:6887
+#: class-ml-slider-lightbox.php:6954
 msgid "In the block settings sidebar, scroll to \"Advanced\"."
 msgstr ""
 "Στις ρυθμίσεις του μπλοκ, μετακινηθείτε προς τα κάτω στην επιλογή "
 "\"Προχωρημένα\"."
 
-#: class-ml-slider-lightbox.php:6888
+#: class-ml-slider-lightbox.php:6955
 msgid "Add <code>ml-lightbox-enabled</code> to \"Additional CSS class(es)\"."
 msgstr "Προσθέστε <code>ml-lightbox-enabled</code> στις \"Πρόσθετες κλάσεις CSS\"."
 
-#: class-ml-slider-lightbox.php:6890
+#: class-ml-slider-lightbox.php:6957
 msgid "Method 2: HTML/Code"
 msgstr "Μέθοδος 2: HTML/Κώδικας"
 
-#: class-ml-slider-lightbox.php:6891
+#: class-ml-slider-lightbox.php:6958
 msgid "For custom HTML or theme developers, add the class directly:"
 msgstr ""
 "Για προσαρμοσμένο HTML ή προγραμματιστές θεμάτων, προσθέστε την κλάση "
 "απευθείας:"
+
+#: import/class-ml-gallery-import-source.php:87
+#. translators: %s: name of another gallery plugin, e.g. "FooGallery"
+#, php-format
+msgid "%s is not active. Activate it to import its galleries."
+msgstr "%s δεν είναι ενεργό. Ενεργοποιήστε το για να εισαγάγετε τις γκαλερί του."
+
+#: import/class-ml-gallery-import.php:186
+#, fuzzy
+msgid "Import Galleries"
+msgstr "Οι γκαλερί σας"
+
+#: import/class-ml-gallery-import.php:187
+#: import/class-ml-gallery-import.php:407
+#, fuzzy
+msgid "Import"
+msgstr "Εισαγωγή…"
+
+#: import/class-ml-gallery-import.php:253
+#: import/class-ml-gallery-import.php:402
+#, fuzzy
+msgid "Imported"
+msgstr "Εισαγωγή επιλεγμένων"
+
+#: import/class-ml-gallery-import.php:254
+#, fuzzy
+msgid "Import failed"
+msgstr "Εισαγωγή επιλεγμένων"
+
+#: import/class-ml-gallery-import.php:255
+#: import/class-ml-gallery-import.php:404
+msgid "Edit"
+msgstr "Επεξεργασία"
+
+#: import/class-ml-gallery-import.php:257
+#. translators: %s: gallery title
+#, php-format
+msgid ""
+"Congratulations! Your import is finished. \"%s\" is now a MetaSlider "
+"Gallery."
+msgstr ""
+"Συγχαρητήρια! Η εισαγωγή ολοκληρώθηκε. Το «%s» είναι πλέον μια γκαλερί "
+"MetaSlider."
+
+#: import/class-ml-gallery-import.php:258
+#, fuzzy
+msgid "Edit your new gallery"
+msgstr "Επεξεργασία Γκαλερί"
+
+#: import/class-ml-gallery-import.php:259
+#, fuzzy
+msgid "Dismiss this notice."
+msgstr "Απόρριψη αυτής της ειδοποίησης"
+
+#: import/class-ml-gallery-import.php:260
+#, fuzzy
+msgid "Import this gallery into MetaSlider Gallery?"
+msgstr "Η προστασία εικόνας είναι διαθέσιμη στο MetaSlider Gallery Pro"
+
+#: import/class-ml-gallery-import.php:305
+#, fuzzy
+msgid "Import from other gallery plugins"
+msgstr "Εισαγωγή από Φάκελο Διακομιστή"
+
+#: import/class-ml-gallery-import.php:306, fuzzy
+msgid "(Beta)"
+msgstr "(Beta)"
+
+#: import/class-ml-gallery-import.php:312
+#, fuzzy
+msgid "Galleries found on this site"
+msgstr "Δεν βρέθηκαν γκαλερί στον κάδο απορριμμάτων."
+
+#: import/class-ml-gallery-import.php:313
+msgid ""
+"Bring galleries from other gallery plugins into MetaSlider Gallery. Click "
+"Import to copy a gallery and its images into MetaSlider Gallery. The "
+"original stays untouched."
+msgstr ""
+"Μεταφέρετε γκαλερί από άλλα πρόσθετα γκαλερί στο MetaSlider. Κάντε κλικ "
+"στην επιλογή «Εισαγωγή» για να αντιγράψετε μια γκαλερί και τις εικόνες της "
+"στο MetaSlider. Η αρχική γκαλερί παραμένει ανέπαφη."
+
+#: import/class-ml-gallery-import.php:317
+#. translators: %s: list of gallery plugin names.
+#, php-format
+msgid "Supported plugins: %s."
+msgstr "Υποστηριζόμενα πρόσθετα: %s."
+
+#: import/class-ml-gallery-import.php:320
+msgid ""
+"Images already in the Media Library are reused. Images from NextGEN Gallery "
+"and Photo Gallery by 10Web are copied into the Media Library."
+msgstr ""
+"Οι εικόνες που βρίσκονται ήδη στη Βιβλιοθήκη πολυμέσων "
+"επαναχρησιμοποιούνται. Οι εικόνες από το NextGEN Gallery και το Photo "
+"Gallery by 10Web αντιγράφονται στη Βιβλιοθήκη πολυμέσων."
+
+#: import/class-ml-gallery-import.php:323
+msgid "Problem with an import?"
+msgstr "Υπάρχει πρόβλημα με την εισαγωγή;"
+
+#: import/class-ml-gallery-import.php:325
+#, fuzzy
+msgid "Contact support"
+msgstr "επικοινωνήστε με την υποστήριξη"
+
+#: import/class-ml-gallery-import.php:361
+msgid "No supported gallery plugins were detected on this site."
+msgstr "Δεν εντοπίστηκαν υποστηριζόμενα πρόσθετα γκαλερί σε αυτόν τον ιστότοπο."
+
+#: import/class-ml-gallery-import.php:383
+#, fuzzy
+msgid "Action"
+msgstr "Προσθήκη λεζάντας"
+
+#: import/class-ml-gallery-import.php:389
+#, fuzzy
+msgid "(untitled)"
+msgstr "(χωρίς τίτλο)"
+
+#: import/class-ml-gallery-import.php:477
+#, fuzzy
+msgid "Unknown import source."
+msgstr "Άγνωστη πηγή λεζάντας."
+
+#: import/class-ml-gallery-import.php:486
+msgid "This gallery is already imported."
+msgstr "Αυτή η γκαλερί έχει ήδη εισαχθεί."
+
+#: import/class-ml-gallery-import.php:511
+#, fuzzy
+msgid "No importable images were found in this gallery."
+msgstr "Δεν βρέθηκαν εικόνες στο ZIP."
+
+#: import/class-ml-gallery-import.php:599
+#, fuzzy
+msgid "No valid images to convert."
+msgstr "Δεν υπάρχουν εικόνες σε αυτόν τον φάκελο."
+
+#: import/class-ml-gallery-import.php:612
+#: assets/js/convert-block.js:73
+#, fuzzy
+msgid "Imported gallery"
+msgstr "Γκαλερί εικόνας"
+
+#: import/sources/class-ml-gallery-import-core.php:41
+#, fuzzy
+msgid "WordPress Gallery blocks"
+msgstr "Υποστήριξη γκαλερί WordPress"
+
+#: import/sources/class-ml-gallery-import-core.php:95
+#: assets/js/convert-block.js:76
+#. translators: 1: post title, 2: gallery number within the post
+#, php-format,js-format
+msgid "%1$s (Gallery %2$d)"
+msgstr "%1$s (Γκαλερί %2$d)"
+
+#: import/sources/class-ml-gallery-import-envira.php:41
+#, fuzzy
+msgid "Envira Gallery"
+msgstr "Επεξεργασία Γκαλερί"
+
+#: import/sources/class-ml-gallery-import-foogallery.php:41
+#, fuzzy
+msgid "FooGallery"
+msgstr "Γκαλερί"
+
+#: import/sources/class-ml-gallery-import-modula.php:42
+#, fuzzy
+msgid "Modula Gallery"
+msgstr "Ενημέρωση Γκαλερί"
+
+#: import/sources/class-ml-gallery-import-nextgen.php:40
+#, fuzzy
+msgid "NextGEN Gallery"
+msgstr "Νέα Γκαλερί"
+
+#: import/sources/class-ml-gallery-import-photo.php:42, fuzzy
+msgid "Photo Gallery by 10Web"
+msgstr "Photo Gallery by 10Web"
+
+#: import/sources/class-ml-gallery-import-robo.php:42
+#, fuzzy
+msgid "Robo Gallery"
+msgstr "Γκαλερί"
+
+#: assets/js/convert-block.js:91
+msgid "This gallery has no images to convert."
+msgstr "Αυτή η γκαλερί δεν έχει εικόνες για μετατροπή."
+
+#: assets/js/convert-block.js:95
+#, fuzzy
+msgid "Converting to MetaSlider Gallery…"
+msgstr "Ευχαριστούμε που χρησιμοποιείτε την Γκαλερί MetaSlider"
+
+#: assets/js/convert-block.js:115
+#, fuzzy
+msgid "Converted to MetaSlider Gallery."
+msgstr "Αναβάθμιση σε MetaSlider Gallery Pro"
+
+#: assets/js/convert-block.js:117
+#: assets/js/convert-block.js:120
+#, fuzzy
+msgid "Conversion failed."
+msgstr "Αρνήθηκε η άδεια."
+
+#: assets/js/convert-block.js:137
+#: assets/js/convert-block.js:141
+#, fuzzy
+msgid "Convert to MetaSlider Gallery"
+msgstr "MetaSlider Gallery"
 
 #: blocks/ml-gallery/build/index.js:1
 #: blocks/ml-gallery/src/preview.js:38
@@ -3856,7 +4475,7 @@ msgstr "Πλήρης Πλάτος"
 msgid "Stretch the gallery to the full viewport width."
 msgstr "Εκτείνετε τη γκαλερί στο πλήρες πλάτος της οθόνης."
 
-#: class-ml-slider-lightbox.php:1513
+#: class-ml-slider-lightbox.php:1514
 #, php-format
 msgctxt "Name of a plugin"
 msgid "All slides will open in a gallery, using %s"

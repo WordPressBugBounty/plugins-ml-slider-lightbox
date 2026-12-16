@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: MetaSlider Gallery 2.39.1\n"
+"Project-Id-Version: MetaSlider Gallery 2.40.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/project\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T16:07:33+00:00\n"
+"POT-Creation-Date: 2026-12-15T17:58:56+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ml-slider-lightbox\n"
@@ -17,8 +17,8 @@ msgstr ""
 #. Plugin Name of the plugin
 #: ml-slider-lightbox.php:4
 #: admin/views/notices/header-notice.php:8
-#: class-ml-gallery.php:1731
-#: class-ml-gallery.php:4806
+#: class-ml-gallery.php:1741
+#: class-ml-gallery.php:4862
 #: class-ml-slider-lightbox.php:113
 #: class-ml-slider-lightbox.php:131
 #: class-ml-slider-lightbox.php:156
@@ -152,7 +152,8 @@ msgstr ""
 
 #: admin/views/optin-modal.php:50
 #: admin/views/optin-modal.php:90
-#: class-ml-gallery.php:128
+#: class-ml-gallery-convert-actions.php:211
+#: class-ml-gallery.php:136
 #: class-ml-slider-lightbox.php:1425
 #: class-ml-slider-lightbox.php:1498
 #: class-ml-slider-lightbox.php:4641
@@ -204,16 +205,375 @@ msgstr ""
 msgid "Got it"
 msgstr ""
 
+#: class-ml-gallery-convert-actions.php:32
+msgid "This creates a new slideshow from the saved gallery. The gallery is not changed."
+msgstr ""
+
+#: class-ml-gallery-convert-actions.php:34
+msgid "Convert to Slideshow"
+msgstr ""
+
+#: class-ml-gallery-convert-actions.php:46
+msgid "Install MetaSlider Slideshow to turn this gallery into a slideshow."
+msgstr ""
+
+#: class-ml-gallery-convert-actions.php:47
+msgid "Activate MetaSlider Slideshow to turn this gallery into a slideshow."
+msgstr ""
+
+#: class-ml-gallery-convert-actions.php:48
+msgid "Install MetaSlider Slideshow"
+msgstr ""
+
+#: class-ml-gallery-convert-actions.php:49
+msgid "Activate MetaSlider Slideshow"
+msgstr ""
+
+#: class-ml-gallery-convert-actions.php:68
+msgid "Update MetaSlider Downloads to turn this gallery into a file download."
+msgstr ""
+
+#: class-ml-gallery-convert-actions.php:70
+msgid "Update MetaSlider Downloads"
+msgstr ""
+
+#: class-ml-gallery-convert-actions.php:78
+msgid "Your server does not support zip files, so this gallery can't be turned into a file download. Ask your host to turn on the PHP Zip extension."
+msgstr ""
+
+#: class-ml-gallery-convert-actions.php:88
+msgid "This puts the images and videos of the saved gallery in a zip file and creates a new file download for it. Items without a file, such as YouTube videos, are skipped. The gallery is not changed."
+msgstr ""
+
+#: class-ml-gallery-convert-actions.php:90
+msgid "Convert to File Download"
+msgstr ""
+
+#: class-ml-gallery-convert-actions.php:100
+msgid "Install MetaSlider Downloads to turn this gallery into a file download."
+msgstr ""
+
+#: class-ml-gallery-convert-actions.php:101
+msgid "Activate MetaSlider Downloads to turn this gallery into a file download."
+msgstr ""
+
+#: class-ml-gallery-convert-actions.php:102
+msgid "Install MetaSlider Downloads"
+msgstr ""
+
+#: class-ml-gallery-convert-actions.php:103
+msgid "Activate MetaSlider Downloads"
+msgstr ""
+
+#: class-ml-gallery-convert-actions.php:165
+msgid "Convert to..."
+msgstr ""
+
+#: class-ml-gallery-convert-actions.php:199
+#: class-ml-gallery-downloads.php:1124
+#: class-ml-gallery-downloads.php:1190
+#: class-ml-gallery.php:3076
+#: class-ml-gallery.php:3136
+#: class-ml-gallery.php:3157
+#: class-ml-gallery.php:3170
+#: class-ml-gallery.php:5352
+msgid "Close"
+msgstr ""
+
+#: class-ml-gallery-convert-actions.php:204
+msgid "Ask a site administrator to do this for you."
+msgstr ""
+
+#: class-ml-gallery-convert-actions.php:208
+#: class-ml-gallery-downloads.php:1168
+#: class-ml-gallery-downloads.php:1212
+#: class-ml-gallery.php:3144
+#: class-ml-gallery.php:3179
+msgid "Cancel"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:441
+#: class-ml-gallery.php:2703
+#: class-ml-slider-lightbox.php:1901
+msgid "Download"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:469
+#: class-ml-gallery-downloads.php:1113
+msgid "File Title"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:470
+#: class-ml-gallery-downloads.php:1111
+msgid "File ID"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:471
+msgid "File Page Link"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:472
+msgid "File Date"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:473
+msgid "Description"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:474
+msgid "File Categories"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:475
+msgid "File Tags"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:476
+msgid "File Size"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:477
+msgid "File Version"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:478
+msgid "Download Count"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:479
+msgid "Download URL"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:480
+#: class-ml-gallery.php:2493
+#: class-ml-slider-lightbox.php:3029
+msgid "Button Text"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:481
+msgid "Download Button"
+msgstr ""
+
+#. translators: %s: comma-separated category or tag names
+#: class-ml-gallery-downloads.php:677
+#, php-format
+msgid "Files: %s"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:678
+msgid "Files: all"
+msgstr ""
+
+#. translators: %d: number of files
+#: class-ml-gallery-downloads.php:683
+#, php-format
+msgid "Files: %d file"
+msgid_plural "Files: %d files"
+msgstr[0] ""
+msgstr[1] ""
+
+#: class-ml-gallery-downloads.php:882
+#: class-ml-gallery-downloads.php:921
+#: class-ml-gallery.php:3589
+#: class-ml-gallery.php:3628
+#: class-ml-gallery.php:3687
+#: class-ml-gallery.php:3802
+#: class-ml-gallery.php:3846
+#: class-ml-gallery.php:5495
+#: class-ml-gallery.php:5646
+#: class-ml-gallery.php:5678
+#: import/class-ml-gallery-import.php:468
+msgid "Permission denied."
+msgstr ""
+
+#. translators: %s: MetaSlider Downloads, the plugin name
+#: class-ml-gallery-downloads.php:888
+#, php-format
+msgid "%s is not active."
+msgstr ""
+
+#: class-ml-gallery-downloads.php:898
+msgid "No files match these settings."
+msgstr ""
+
+#: class-ml-gallery-downloads.php:906
+#: class-ml-gallery-downloads.php:1268
+msgid "Could not save these files."
+msgstr ""
+
+#. translators: %s: MetaSlider Downloads, the plugin name
+#: class-ml-gallery-downloads.php:978
+#, php-format
+msgid "Update %s"
+msgstr ""
+
+#. translators: %s: MetaSlider Downloads, the plugin name
+#: class-ml-gallery-downloads.php:989
+#, php-format
+msgid "Activate %s"
+msgstr ""
+
+#. translators: %s: MetaSlider Downloads, the plugin name
+#: class-ml-gallery-downloads.php:1001
+#, php-format
+msgid "Install %s"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:1016
+#: class-ml-gallery.php:1781
+#: import/class-ml-gallery-import.php:189
+msgid "New"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:1050
+#: class-ml-gallery-downloads.php:1269
+msgid "Configure"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:1110
+msgid "Publish Date"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:1112
+msgid "Author"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:1114
+msgid "File Slug"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:1115
+msgid "Modified Date"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:1116
+#: class-ml-gallery.php:903
+msgid "Random"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:1128
+msgid "Source files"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:1130
+msgid "Filter by categories and tags"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:1131
+msgid "Filter by files"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:1136
+msgid "Files"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:1141
+msgid "All files are included unless you pick terms below."
+msgstr ""
+
+#: class-ml-gallery-downloads.php:1148
+msgid "Order by"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:1154
+msgid "Direction"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:1155
+msgid "Descending"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:1156
+msgid "Ascending"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:1161
+msgid "Number of files"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:1169
+#: class-ml-gallery-downloads.php:1264
+msgid "Add Files"
+msgstr ""
+
+#. translators: %s: MetaSlider Downloads, the plugin name
+#: class-ml-gallery-downloads.php:1195
+#, php-format
+msgid "Add your %s files to galleries"
+msgstr ""
+
+#. translators: %s: MetaSlider Downloads, the plugin name
+#: class-ml-gallery-downloads.php:1197
+#, php-format
+msgid "%s lets you share files from your WordPress site and see how many times each file is downloaded."
+msgstr ""
+
+#. translators: %1$s, %2$s, %3$s: Dropbox, Google Drive and OneDrive, service names
+#: class-ml-gallery-downloads.php:1200
+#, php-format
+msgid "Share files from your Media Library, a link, %1$s, %2$s or %3$s"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:1201
+msgid "Count every download and see reports"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:1202
+msgid "Protect files with a password, a login or terms to accept"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:1203
+msgid "Sort files into categories and tags"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:1204
+msgid "Show files with blocks and shortcodes"
+msgstr ""
+
+#. translators: %s: MetaSlider Downloads, the plugin name
+#: class-ml-gallery-downloads.php:1208
+#, php-format
+msgid "Ask your site admin to install %s."
+msgstr ""
+
+#: class-ml-gallery-downloads.php:1265
+msgid "Update Files"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:1266
+msgid "Saving…"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:1267
+msgid "Pick at least one file."
+msgstr ""
+
+#: class-ml-gallery-downloads.php:1271
+msgid "Search files…"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:1272
+msgid "Any"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:1273
+msgid "Type 2 or more characters"
+msgstr ""
+
+#: class-ml-gallery-downloads.php:1274
+msgid "Insert file details…"
+msgstr ""
+
 #: class-ml-gallery-slideshow-convert.php:49
-#: class-ml-gallery.php:1662
+#: class-ml-gallery.php:1670
 #: class-ml-slider-lightbox.php:2572
 #: class-ml-slider-lightbox.php:2587
 msgid "You do not have sufficient permissions to access this page."
 msgstr ""
 
 #: class-ml-gallery-slideshow-convert.php:56
-#: class-ml-gallery.php:3170
-#: class-ml-gallery.php:3392
+#: class-ml-gallery.php:3203
+#: class-ml-gallery.php:3425
 msgid "Security check failed."
 msgstr ""
 
@@ -229,881 +589,878 @@ msgstr ""
 msgid "Untitled Slideshow"
 msgstr ""
 
-#: class-ml-gallery.php:124
+#: class-ml-gallery.php:132
 msgid "Some of these features are available in MetaSlider Gallery Pro"
 msgstr ""
 
 #. translators: %s: name of the feature, e.g. "YouTube Video".
-#: class-ml-gallery.php:148
+#: class-ml-gallery.php:156
 #, php-format
 msgid "%s requires MetaSlider Gallery Pro"
 msgstr ""
 
-#: class-ml-gallery.php:165
+#: class-ml-gallery.php:173
 msgid "Thumbnail"
 msgstr ""
 
-#: class-ml-gallery.php:166
-#: class-ml-gallery.php:2966
+#: class-ml-gallery.php:174
+#: class-ml-gallery.php:2996
 msgid "Medium"
 msgstr ""
 
-#: class-ml-gallery.php:167
+#: class-ml-gallery.php:175
 msgid "Medium Large"
 msgstr ""
 
-#: class-ml-gallery.php:168
+#: class-ml-gallery.php:176
 msgid "Large"
 msgstr ""
 
-#: class-ml-gallery.php:194
+#: class-ml-gallery.php:202
 msgid "Original"
 msgstr ""
 
-#: class-ml-gallery.php:200
+#: class-ml-gallery.php:208
 msgid "Offer visitors a choice of image sizes when they download. Requires MetaSlider Gallery Pro."
 msgstr ""
 
-#: class-ml-gallery.php:201
+#: class-ml-gallery.php:209
 msgid "Download Sizes"
 msgstr ""
 
-#: class-ml-gallery.php:202
+#: class-ml-gallery.php:210
 msgid "Download sizes require MetaSlider Gallery Pro"
 msgstr ""
 
-#: class-ml-gallery.php:375
-#: class-ml-gallery.php:384
-#: class-ml-gallery.php:1069
+#: class-ml-gallery.php:383
+#: class-ml-gallery.php:392
+#: class-ml-gallery.php:1077
 msgid "Fade"
 msgstr ""
 
-#: class-ml-gallery.php:376
+#: class-ml-gallery.php:384
 msgid "Slide"
 msgstr ""
 
-#: class-ml-gallery.php:377
-#: class-ml-gallery.php:2683
+#: class-ml-gallery.php:385
+#: class-ml-gallery.php:2713
 msgid "Zoom"
 msgstr ""
 
-#: class-ml-gallery.php:383
-#: class-ml-gallery.php:1061
-#: class-ml-gallery.php:2964
-#: class-ml-gallery.php:2990
-#: class-ml-gallery.php:3004
+#: class-ml-gallery.php:391
+#: class-ml-gallery.php:1069
+#: class-ml-gallery.php:2994
+#: class-ml-gallery.php:3020
+#: class-ml-gallery.php:3034
 msgid "None"
 msgstr ""
 
-#: class-ml-gallery.php:385
+#: class-ml-gallery.php:393
 msgid "Slide Up"
 msgstr ""
 
-#: class-ml-gallery.php:386
+#: class-ml-gallery.php:394
 msgid "Slide Down"
 msgstr ""
 
-#: class-ml-gallery.php:392
+#: class-ml-gallery.php:400
 msgid "Bottom"
 msgstr ""
 
-#: class-ml-gallery.php:393
+#: class-ml-gallery.php:401
 msgid "Middle"
 msgstr ""
 
-#: class-ml-gallery.php:394
+#: class-ml-gallery.php:402
 msgid "Top"
 msgstr ""
 
-#: class-ml-gallery.php:400
+#: class-ml-gallery.php:408
 msgid "Left"
 msgstr ""
 
-#: class-ml-gallery.php:401
-#: class-ml-gallery.php:2479
+#: class-ml-gallery.php:409
+#: class-ml-gallery.php:2509
 msgid "Center"
 msgstr ""
 
-#: class-ml-gallery.php:402
+#: class-ml-gallery.php:410
 msgid "Right"
 msgstr ""
 
-#: class-ml-gallery.php:416
+#: class-ml-gallery.php:424
 msgid "Hidden"
 msgstr ""
 
-#: class-ml-gallery.php:417
+#: class-ml-gallery.php:425
 msgid "Gallery + Window"
 msgstr ""
 
-#: class-ml-gallery.php:418
+#: class-ml-gallery.php:426
 msgid "Window Only"
 msgstr ""
 
-#: class-ml-gallery.php:419
+#: class-ml-gallery.php:427
 msgid "Gallery Only"
 msgstr ""
 
-#: class-ml-gallery.php:438
-#: class-ml-gallery.php:3959
+#: class-ml-gallery.php:446
+#: class-ml-gallery.php:3992
 msgid "Manual entry"
 msgstr ""
 
-#: class-ml-gallery.php:439
-#: class-ml-gallery.php:3960
+#: class-ml-gallery.php:447
+#: class-ml-gallery.php:3993
 msgid "Media caption"
 msgstr ""
 
-#: class-ml-gallery.php:440
-#: class-ml-gallery.php:3961
+#: class-ml-gallery.php:448
+#: class-ml-gallery.php:3994
 msgid "Media description"
 msgstr ""
 
-#: class-ml-gallery.php:572
+#: class-ml-gallery.php:580
 msgid "Choose poster image"
 msgstr ""
 
-#: class-ml-gallery.php:573
+#: class-ml-gallery.php:581
 msgid "Remove poster image"
 msgstr ""
 
-#: class-ml-gallery.php:578
+#: class-ml-gallery.php:586
 msgid "Poster"
 msgstr ""
 
-#: class-ml-gallery.php:890
+#: class-ml-gallery.php:898
 msgid "Drag-and-drop"
 msgstr ""
 
-#: class-ml-gallery.php:891
+#: class-ml-gallery.php:899
 msgid "Newest First"
 msgstr ""
 
-#: class-ml-gallery.php:892
+#: class-ml-gallery.php:900
 msgid "Oldest First"
 msgstr ""
 
-#: class-ml-gallery.php:893
+#: class-ml-gallery.php:901
 msgid "A to Z (by filename)"
 msgstr ""
 
-#: class-ml-gallery.php:894
+#: class-ml-gallery.php:902
 msgid "Z to A (by filename)"
 msgstr ""
 
-#: class-ml-gallery.php:895
-msgid "Random"
-msgstr ""
-
-#: class-ml-gallery.php:1062
+#: class-ml-gallery.php:1070
 msgid "Noir (B&W)"
 msgstr ""
 
-#: class-ml-gallery.php:1063
+#: class-ml-gallery.php:1071
 msgid "Silver (B&W)"
 msgstr ""
 
-#: class-ml-gallery.php:1064
+#: class-ml-gallery.php:1072
 msgid "Vintage"
 msgstr ""
 
-#: class-ml-gallery.php:1065
+#: class-ml-gallery.php:1073
 msgid "Golden Hour"
 msgstr ""
 
-#: class-ml-gallery.php:1066
+#: class-ml-gallery.php:1074
 msgid "Toaster"
 msgstr ""
 
-#: class-ml-gallery.php:1067
+#: class-ml-gallery.php:1075
 msgid "Warm"
 msgstr ""
 
-#: class-ml-gallery.php:1068
+#: class-ml-gallery.php:1076
 msgid "Cool"
 msgstr ""
 
-#: class-ml-gallery.php:1070
+#: class-ml-gallery.php:1078
 msgid "Matte"
 msgstr ""
 
-#: class-ml-gallery.php:1071
+#: class-ml-gallery.php:1079
 msgid "Pastel"
 msgstr ""
 
-#: class-ml-gallery.php:1072
+#: class-ml-gallery.php:1080
 msgid "Vivid"
 msgstr ""
 
-#: class-ml-gallery.php:1073
+#: class-ml-gallery.php:1081
 msgid "Crisp"
 msgstr ""
 
-#: class-ml-gallery.php:1074
+#: class-ml-gallery.php:1082
 msgid "Dramatic"
 msgstr ""
 
-#: class-ml-gallery.php:1075
+#: class-ml-gallery.php:1083
 msgid "Negative"
 msgstr ""
 
-#: class-ml-gallery.php:1181
-#: class-ml-gallery.php:1190
-#: class-ml-gallery.php:1741
+#: class-ml-gallery.php:1189
+#: class-ml-gallery.php:1198
+#: class-ml-gallery.php:1751
 msgid "Galleries"
 msgstr ""
 
-#: class-ml-gallery.php:1182
-#: class-ml-gallery.php:1331
-#: class-ml-gallery.php:2294
+#: class-ml-gallery.php:1190
+#: class-ml-gallery.php:1339
+#: class-ml-gallery.php:2324
 #: class-ml-slider-lightbox.php:1886
 #: class-ml-slider-lightbox.php:2533
+#: import/class-ml-gallery-import.php:381
 #: blocks/ml-gallery/build/index.js:1
 #: blocks/ml-gallery/src/edit.js:63
 msgid "Gallery"
 msgstr ""
 
-#: class-ml-gallery.php:1183
-#: class-ml-gallery.php:1184
-#: class-ml-gallery.php:1704
-#: class-ml-gallery.php:4800
+#: class-ml-gallery.php:1191
+#: class-ml-gallery.php:1192
+#: class-ml-gallery.php:1712
+#: class-ml-gallery.php:4856
 msgid "Add New Gallery"
 msgstr ""
 
-#: class-ml-gallery.php:1185
-#: class-ml-gallery.php:1598
-#: class-ml-gallery.php:1599
-#: class-ml-gallery.php:1705
+#: class-ml-gallery.php:1193
+#: class-ml-gallery.php:1606
+#: class-ml-gallery.php:1607
+#: class-ml-gallery.php:1713
 #: blocks/ml-gallery/build/index.js:1
 #: blocks/ml-gallery/src/edit.js:73
 msgid "Edit Gallery"
 msgstr ""
 
-#: class-ml-gallery.php:1186
-#: class-ml-gallery.php:1677
-#: class-ml-gallery.php:3441
+#: class-ml-gallery.php:1194
+#: class-ml-gallery.php:1685
+#: class-ml-gallery.php:3474
 msgid "New Gallery"
 msgstr ""
 
-#: class-ml-gallery.php:1187
+#: class-ml-gallery.php:1195
 msgid "Search Galleries"
 msgstr ""
 
-#: class-ml-gallery.php:1188
+#: class-ml-gallery.php:1196
+#: import/class-ml-gallery-import.php:376
 msgid "No galleries found."
 msgstr ""
 
-#: class-ml-gallery.php:1189
+#: class-ml-gallery.php:1197
 msgid "No galleries found in trash."
 msgstr ""
 
-#: class-ml-gallery.php:1338
+#: class-ml-gallery.php:1346
 msgid "All Galleries"
 msgstr ""
 
-#: class-ml-gallery.php:1345
+#: class-ml-gallery.php:1353
 msgid "Create Gallery"
 msgstr ""
 
 #. translators: %s: gallery title
-#: class-ml-gallery.php:1355
+#: class-ml-gallery.php:1363
 #, php-format
 msgid "Edit &#8220;%s&#8221;"
 msgstr ""
 
-#: class-ml-gallery.php:1386
+#: class-ml-gallery.php:1394
 msgid "Invalid gallery ID."
 msgstr ""
 
-#: class-ml-gallery.php:1473
+#: class-ml-gallery.php:1481
 #: class-ml-slider-lightbox.php:1878
 msgid "View image"
 msgstr ""
 
-#: class-ml-gallery.php:1475
-#: class-ml-gallery.php:2530
+#: class-ml-gallery.php:1483
+#: class-ml-gallery.php:2560
 #: class-ml-slider-lightbox.php:1880
 msgid "Back to start"
 msgstr ""
 
-#: class-ml-gallery.php:1476
-#: class-ml-gallery.php:2532
+#: class-ml-gallery.php:1484
+#: class-ml-gallery.php:2562
 #: class-ml-slider-lightbox.php:1881
 msgid "Jump to slide"
 msgstr ""
 
-#: class-ml-gallery.php:1670
-#: class-ml-gallery.php:3191
-#: class-ml-gallery.php:3397
-#: class-ml-gallery.php:5661
+#: class-ml-gallery.php:1678
+#: class-ml-gallery.php:3224
+#: class-ml-gallery.php:3430
+#: class-ml-gallery.php:5717
 msgid "Gallery not found."
 msgstr ""
 
-#: class-ml-gallery.php:1674
-#: class-ml-gallery.php:3194
+#: class-ml-gallery.php:1682
+#: class-ml-gallery.php:3227
 msgid "You cannot edit this gallery because it is in the Trash. Please restore it and try again."
 msgstr ""
 
-#: class-ml-gallery.php:1707
+#: class-ml-gallery.php:1715
 msgid "Save Gallery"
 msgstr ""
 
-#: class-ml-gallery.php:1708
+#: class-ml-gallery.php:1716
 msgid "Update Gallery"
 msgstr ""
 
-#: class-ml-gallery.php:1725
-#: class-ml-gallery.php:1737
+#: class-ml-gallery.php:1735
+#: class-ml-gallery.php:1747
 msgid "Back to Galleries"
 msgstr ""
 
-#: class-ml-gallery.php:1748
+#: class-ml-gallery.php:1761
+msgid "Slideshow"
+msgstr ""
+
+#: class-ml-gallery.php:1767
+msgid "File Download"
+msgstr ""
+
+#: class-ml-gallery.php:1777
 msgid "Create New Gallery"
 msgstr ""
 
-#: class-ml-gallery.php:1752
-msgid "New"
-msgstr ""
-
-#: class-ml-gallery.php:1763
+#: class-ml-gallery.php:1792
 msgid "Duplicate"
 msgstr ""
 
-#: class-ml-gallery.php:1786
+#: class-ml-gallery.php:1815
 msgid "Gallery saved."
 msgstr ""
 
 #. translators: %s: slideshow title
-#: class-ml-gallery.php:1802
+#: class-ml-gallery.php:1831
 #, php-format
 msgid "Gallery created from the slideshow \"%s\". Review the settings below, then save."
 msgstr ""
 
-#: class-ml-gallery.php:1806
+#: class-ml-gallery.php:1835
 msgid "Gallery created from your slideshow. Review the settings below, then save."
 msgstr ""
 
-#: class-ml-gallery.php:1820
+#: class-ml-gallery.php:1849
 msgid "Enter gallery title"
 msgstr ""
 
-#: class-ml-gallery.php:1821
+#: class-ml-gallery.php:1850
 msgid "Gallery title"
 msgstr ""
 
-#: class-ml-gallery.php:1824
-#: class-ml-gallery.php:5252
+#: class-ml-gallery.php:1853
+#: class-ml-gallery.php:5308
 msgid "Media"
 msgstr ""
 
-#: class-ml-gallery.php:1834
+#: class-ml-gallery.php:1863
 msgid "Preview or arrange media"
 msgstr ""
 
-#: class-ml-gallery.php:1837
-#: class-ml-gallery.php:5164
+#: class-ml-gallery.php:1866
+#: class-ml-gallery.php:5220
 msgid "Preview"
 msgstr ""
 
-#: class-ml-gallery.php:1841
+#: class-ml-gallery.php:1870
 msgid "Arrange"
 msgstr ""
 
-#: class-ml-gallery.php:1848
+#: class-ml-gallery.php:1877
 msgid "Desktop width"
 msgstr ""
 
-#: class-ml-gallery.php:1852
+#: class-ml-gallery.php:1881
 msgid "Laptop width"
 msgstr ""
 
-#: class-ml-gallery.php:1856
+#: class-ml-gallery.php:1885
 msgid "Tablet width"
 msgstr ""
 
-#: class-ml-gallery.php:1860
+#: class-ml-gallery.php:1889
 msgid "Mobile width"
 msgstr ""
 
-#: class-ml-gallery.php:1864
+#: class-ml-gallery.php:1893
 msgid "Preview at desktop, laptop, tablet or mobile width"
 msgstr ""
 
-#: class-ml-gallery.php:1882
-#: class-ml-gallery.php:3954
+#: class-ml-gallery.php:1911
+#: class-ml-gallery.php:3987
 msgid "Order is randomised for each visitor."
 msgstr ""
 
 #. translators: %s: the selected image order, e.g. "A to Z (by filename)".
-#: class-ml-gallery.php:1886
-#: class-ml-gallery.php:3953
+#: class-ml-gallery.php:1915
+#: class-ml-gallery.php:3986
 #, php-format
 msgid "Sorted %s — switch to Drag-and-drop to reorder."
 msgstr ""
 
-#: class-ml-gallery.php:1894
+#: class-ml-gallery.php:1923
 msgid "No images or videos added yet"
 msgstr ""
 
-#: class-ml-gallery.php:1936
-#: class-ml-gallery.php:3939
+#: class-ml-gallery.php:1965
+#: class-ml-gallery.php:3972
 msgid "Remove media item"
 msgstr ""
 
-#: class-ml-gallery.php:1941
-#: class-ml-gallery.php:3950
+#: class-ml-gallery.php:1970
+#: class-ml-gallery.php:3983
 msgid "Edit caption"
 msgstr ""
 
-#: class-ml-gallery.php:1941
-#: class-ml-gallery.php:1943
-#: class-ml-gallery.php:3951
+#: class-ml-gallery.php:1970
+#: class-ml-gallery.php:1972
+#: class-ml-gallery.php:3984
 msgid "Add caption"
 msgstr ""
 
-#: class-ml-gallery.php:1975
+#: class-ml-gallery.php:2004
 #: blocks/ml-gallery/build/index.js:1
 #: blocks/ml-gallery/src/preview.js:51
 msgid "Gallery preview"
 msgstr ""
 
-#: class-ml-gallery.php:1981
+#: class-ml-gallery.php:2010
 msgid "Add Images or Videos"
 msgstr ""
 
-#: class-ml-gallery.php:1985
+#: class-ml-gallery.php:2014
 msgid "More ways to add images or videos"
 msgstr ""
 
-#: class-ml-gallery.php:1991
+#: class-ml-gallery.php:2020
 msgid "Upload"
 msgstr ""
 
-#: class-ml-gallery.php:1996
+#: class-ml-gallery.php:2025
 msgid "Media Library"
 msgstr ""
 
-#: class-ml-gallery.php:2001
+#: class-ml-gallery.php:2030
 msgid "Server Folder"
 msgstr ""
 
-#: class-ml-gallery.php:2006
+#: class-ml-gallery.php:2035
 msgid "ZIP"
 msgstr ""
 
-#: class-ml-gallery.php:2011
+#: class-ml-gallery.php:2040
 msgid "Livid.com Video"
 msgstr ""
 
-#: class-ml-gallery.php:2015
+#: class-ml-gallery.php:2044
 msgid "YouTube Video"
 msgstr ""
 
-#: class-ml-gallery.php:2016
+#: class-ml-gallery.php:2045
 msgid "Vimeo Video"
 msgstr ""
 
-#: class-ml-gallery.php:2017
+#: class-ml-gallery.php:2047
 msgid "WooCommerce Products"
 msgstr ""
 
-#: class-ml-gallery.php:2032
+#: class-ml-gallery.php:2062
 msgid "Where to add new media"
 msgstr ""
 
-#: class-ml-gallery.php:2033
+#: class-ml-gallery.php:2063
 msgid "Add new media at:"
 msgstr ""
 
-#: class-ml-gallery.php:2037
+#: class-ml-gallery.php:2067
 msgid "Start"
 msgstr ""
 
-#: class-ml-gallery.php:2042
+#: class-ml-gallery.php:2072
 msgid "End"
 msgstr ""
 
-#: class-ml-gallery.php:2049
+#: class-ml-gallery.php:2079
 msgid "The order media appear in on your site. Random reshuffles for each visitor, which page caching can defeat."
 msgstr ""
 
-#: class-ml-gallery.php:2049
+#: class-ml-gallery.php:2079
 msgid "Media Order:"
 msgstr ""
 
-#: class-ml-gallery.php:2063
+#: class-ml-gallery.php:2093
 msgid "Layout"
 msgstr ""
 
-#: class-ml-gallery.php:2066
+#: class-ml-gallery.php:2096
 msgid "Gallery layout"
 msgstr ""
 
-#: class-ml-gallery.php:2068
+#: class-ml-gallery.php:2098
 msgid "Evenly sized media arranged in a fixed grid"
 msgstr ""
 
-#: class-ml-gallery.php:2078
-#: class-ml-gallery.php:5167
+#: class-ml-gallery.php:2108
+#: class-ml-gallery.php:5223
 msgid "Grid"
 msgstr ""
 
-#: class-ml-gallery.php:2082
+#: class-ml-gallery.php:2112
 msgid "Media at their natural heights, fitting together like a brick wall"
 msgstr ""
 
-#: class-ml-gallery.php:2092
-#: class-ml-gallery.php:5166
+#: class-ml-gallery.php:2122
+#: class-ml-gallery.php:5222
 msgid "Masonry"
 msgstr ""
 
-#: class-ml-gallery.php:2096
+#: class-ml-gallery.php:2126
 msgid "Media scaled to fill each row edge-to-edge with a consistent height"
 msgstr ""
 
-#: class-ml-gallery.php:2108
-#: class-ml-gallery.php:5168
+#: class-ml-gallery.php:2138
+#: class-ml-gallery.php:5224
 msgid "Justified"
 msgstr ""
 
-#: class-ml-gallery.php:2112
+#: class-ml-gallery.php:2142
 msgid "Media displayed one at a time in a scrollable slideshow"
 msgstr ""
 
-#: class-ml-gallery.php:2121
+#: class-ml-gallery.php:2151
 msgid "Carousel"
 msgstr ""
 
-#: class-ml-gallery.php:2125
+#: class-ml-gallery.php:2155
 msgid "Large main image or video with a scrollable thumbnail strip below"
 msgstr ""
 
-#: class-ml-gallery.php:2135
+#: class-ml-gallery.php:2165
 msgid "Showcase"
 msgstr ""
 
-#: class-ml-gallery.php:2155
+#: class-ml-gallery.php:2185
 msgid "Compare two images by dragging a divider"
 msgstr ""
 
-#: class-ml-gallery.php:2161
+#: class-ml-gallery.php:2191
 msgid "Before & After"
 msgstr ""
 
-#: class-ml-gallery.php:2163
+#: class-ml-gallery.php:2193
 msgid "The Before & After layout requires MetaSlider Gallery Pro"
 msgstr ""
 
-#: class-ml-gallery.php:2192
+#: class-ml-gallery.php:2222
 msgid "Desktop"
 msgstr ""
 
-#: class-ml-gallery.php:2193
+#: class-ml-gallery.php:2223
 msgid "Number of columns on desktop screens (1440px and wider)"
 msgstr ""
 
-#: class-ml-gallery.php:2199
+#: class-ml-gallery.php:2229
 msgid "Laptop"
 msgstr ""
 
-#: class-ml-gallery.php:2200
+#: class-ml-gallery.php:2230
 msgid "Number of columns on laptops (1024px to 1439px)"
 msgstr ""
 
-#: class-ml-gallery.php:2206
+#: class-ml-gallery.php:2236
 msgid "Tablet"
 msgstr ""
 
-#: class-ml-gallery.php:2207
+#: class-ml-gallery.php:2237
 msgid "Number of columns on tablets (768px to 1023px)"
 msgstr ""
 
-#: class-ml-gallery.php:2213
+#: class-ml-gallery.php:2243
 msgid "Mobile"
 msgstr ""
 
-#: class-ml-gallery.php:2214
+#: class-ml-gallery.php:2244
 msgid "Number of columns on phones (up to 767px)"
 msgstr ""
 
-#: class-ml-gallery.php:2221
+#: class-ml-gallery.php:2251
 msgid "Number of columns to show at each screen size"
 msgstr ""
 
-#: class-ml-gallery.php:2221
+#: class-ml-gallery.php:2251
 msgid "Columns"
 msgstr ""
 
-#: class-ml-gallery.php:2240
+#: class-ml-gallery.php:2270
 msgid "Height of the gallery media, in pixels"
 msgstr ""
 
-#: class-ml-gallery.php:2241
+#: class-ml-gallery.php:2271
 msgid "Height"
 msgstr ""
 
-#: class-ml-gallery.php:2253
+#: class-ml-gallery.php:2283
 msgid "Space between media"
 msgstr ""
 
-#: class-ml-gallery.php:2254
+#: class-ml-gallery.php:2284
 msgid "Gap"
 msgstr ""
 
-#: class-ml-gallery.php:2270
+#: class-ml-gallery.php:2300
 msgid "Show only the first batch of media, with a button that reveals more. Applies to Grid, Masonry, and Justified layouts."
 msgstr ""
 
-#: class-ml-gallery.php:2270
-#: class-ml-gallery.php:4551
+#: class-ml-gallery.php:2300
+#: class-ml-gallery.php:4597
 msgid "Load More"
 msgstr ""
 
-#: class-ml-gallery.php:2283
+#: class-ml-gallery.php:2313
 msgid "How many media items to show at first, and how many each press of the button adds"
 msgstr ""
 
-#: class-ml-gallery.php:2283
+#: class-ml-gallery.php:2313
 msgid "Media per batch"
 msgstr ""
 
-#: class-ml-gallery.php:2298
+#: class-ml-gallery.php:2328
 msgid "Zoom controls require MetaSlider Gallery Pro"
 msgstr ""
 
-#: class-ml-gallery.php:2299
+#: class-ml-gallery.php:2329
 msgid "Fullscreen mode requires MetaSlider Gallery Pro"
 msgstr ""
 
-#: class-ml-gallery.php:2300
+#: class-ml-gallery.php:2330
 msgid "Image rotation requires MetaSlider Gallery Pro"
 msgstr ""
 
-#: class-ml-gallery.php:2301
+#: class-ml-gallery.php:2331
 msgid "Autoplay requires MetaSlider Gallery Pro"
 msgstr ""
 
-#: class-ml-gallery.php:2302
+#: class-ml-gallery.php:2332
 msgid "Social sharing requires MetaSlider Gallery Pro"
 msgstr ""
 
-#: class-ml-gallery.php:2303
+#: class-ml-gallery.php:2333
 msgid "Pager requires MetaSlider Gallery Pro"
 msgstr ""
 
-#: class-ml-gallery.php:2304
+#: class-ml-gallery.php:2334
 msgid "Unique Image URLs require MetaSlider Gallery Pro"
 msgstr ""
 
-#: class-ml-gallery.php:2305
+#: class-ml-gallery.php:2335
 msgid "Image protection requires MetaSlider Gallery Pro"
 msgstr ""
 
-#: class-ml-gallery.php:2306
+#: class-ml-gallery.php:2336
 msgid "Watermarking requires MetaSlider Gallery Pro"
 msgstr ""
 
-#: class-ml-gallery.php:2307
+#: class-ml-gallery.php:2337
 msgid "Photo metadata requires MetaSlider Gallery Pro"
 msgstr ""
 
-#: class-ml-gallery.php:2308
+#: class-ml-gallery.php:2338
 msgid "Likes require MetaSlider Gallery Pro"
 msgstr ""
 
-#: class-ml-gallery.php:2312
+#: class-ml-gallery.php:2342
 msgid "Show left and right navigation arrows"
 msgstr ""
 
-#: class-ml-gallery.php:2313
+#: class-ml-gallery.php:2343
 msgid "Display the current media item number and total count"
 msgstr ""
 
-#: class-ml-gallery.php:2314
+#: class-ml-gallery.php:2344
 msgid "Show a strip of thumbnails at the bottom of the gallery"
 msgstr ""
 
-#: class-ml-gallery.php:2315
+#: class-ml-gallery.php:2345
 msgid "Show dot navigation area below each media item."
 msgstr ""
 
-#: class-ml-gallery.php:2316
+#: class-ml-gallery.php:2346
 msgid "Show a button that returns to the first media item. Handy for large galleries."
 msgstr ""
 
-#: class-ml-gallery.php:2317
+#: class-ml-gallery.php:2347
 msgid "Let visitors click the slide counter and type a number to jump straight to that media item."
 msgstr ""
 
-#: class-ml-gallery.php:2318
+#: class-ml-gallery.php:2348
 msgid "Show each media item's number on its thumbnail."
 msgstr ""
 
-#: class-ml-gallery.php:2319
+#: class-ml-gallery.php:2349
 msgid "Pinch or scroll to zoom in and out of gallery images. The Zoom control will appear only if the original size is larger than the gallery size."
 msgstr ""
 
-#: class-ml-gallery.php:2320
+#: class-ml-gallery.php:2350
 msgid "Expand the gallery window to fill the whole screen."
 msgstr ""
 
-#: class-ml-gallery.php:2321
+#: class-ml-gallery.php:2351
 msgid "Users can rotate images left or right, plus flip them vertically or horizontally."
 msgstr ""
 
-#: class-ml-gallery.php:2322
+#: class-ml-gallery.php:2352
 msgid "Automatically advance through the media without the user clicking."
 msgstr ""
 
-#: class-ml-gallery.php:2323
+#: class-ml-gallery.php:2353
 msgid "Enable users to share images on Facebook, X, or Pinterest."
 msgstr ""
 
-#: class-ml-gallery.php:2324
+#: class-ml-gallery.php:2354
 msgid "Create a unique URL for each media item to enable direct linking inside a gallery."
 msgstr ""
 
-#: class-ml-gallery.php:2325
+#: class-ml-gallery.php:2355
 #: class-ml-slider-lightbox.php:4751
 #: class-ml-slider-lightbox.php:4948
 msgid "Discourage casual saving by blocking right-click, drag, and long-press on gallery images."
 msgstr ""
 
-#: class-ml-gallery.php:2326
+#: class-ml-gallery.php:2356
 msgid "Overlay your logo on gallery window images. This discourages casual copying; it does not prevent it."
 msgstr ""
 
-#: class-ml-gallery.php:2327
+#: class-ml-gallery.php:2357
 msgid "Show the camera settings a photo was taken with — camera, lens, aperture, shutter speed and ISO — beneath its caption."
 msgstr ""
 
-#: class-ml-gallery.php:2328
+#: class-ml-gallery.php:2358
 msgid "Let visitors heart images. The count is shared across every gallery using the image."
 msgstr ""
 
-#: class-ml-gallery.php:2329
+#: class-ml-gallery.php:2359
 msgid "Navigate media using left and right arrow keys"
 msgstr ""
 
-#: class-ml-gallery.php:2330
+#: class-ml-gallery.php:2360
 msgid "Scroll through media using the mouse wheel"
 msgstr ""
 
-#: class-ml-gallery.php:2331
+#: class-ml-gallery.php:2361
 msgid "Swipe up or down to close the gallery on touch devices"
 msgstr ""
 
-#: class-ml-gallery.php:2332
+#: class-ml-gallery.php:2362
 msgid "Cycle back to the first media item after reaching the last"
 msgstr ""
 
-#: class-ml-gallery.php:2333
+#: class-ml-gallery.php:2363
 msgid "Show a download button for each image"
 msgstr ""
 
-#: class-ml-gallery.php:2334
+#: class-ml-gallery.php:2364
 msgid "Show a button that expands the carousel to fill the browser window."
 msgstr ""
 
-#: class-ml-gallery.php:2335
+#: class-ml-gallery.php:2365
 msgid "Open media in a window overlay when clicked. Turn it off on Carousel or Showcase to keep the gallery on the page without the overlay."
 msgstr ""
 
-#: class-ml-gallery.php:2336
+#: class-ml-gallery.php:2366
 msgid "Show a button over the gallery that opens the gallery window when clicked."
 msgstr ""
 
-#: class-ml-gallery.php:2337
+#: class-ml-gallery.php:2367
 msgid "Show an icon on the button instead of text."
 msgstr ""
 
-#: class-ml-gallery.php:2338
+#: class-ml-gallery.php:2368
 msgid "Hide the caption until the media item is hovered. Captions always show on devices without hover support."
 msgstr ""
 
-#: class-ml-gallery.php:2339
+#: class-ml-gallery.php:2369
 msgid "Start playing as soon as the gallery opens on a video."
 msgstr ""
 
-#: class-ml-gallery.php:2340
+#: class-ml-gallery.php:2370
 msgid "Start playing each video as the visitor reaches it, not just the first one."
 msgstr ""
 
-#: class-ml-gallery.php:2341
+#: class-ml-gallery.php:2371
 msgid "Move to the next item and keep playing when a video finishes."
 msgstr ""
 
-#: class-ml-gallery.php:2342
+#: class-ml-gallery.php:2372
 msgid "Restart each video automatically when it reaches the end."
 msgstr ""
 
-#: class-ml-gallery.php:2343
+#: class-ml-gallery.php:2373
 msgid "Play videos without sound."
 msgstr ""
 
-#: class-ml-gallery.php:2388
+#: class-ml-gallery.php:2418
 msgid "Full (original)"
 msgstr ""
 
-#: class-ml-gallery.php:2389
+#: class-ml-gallery.php:2419
 msgid "Custom…"
 msgstr ""
 
-#: class-ml-gallery.php:2404
+#: class-ml-gallery.php:2434
 msgid "Width and height in pixels, between 50 and 4000"
 msgstr ""
 
-#: class-ml-gallery.php:2404
+#: class-ml-gallery.php:2434
 msgid "Custom Size"
 msgstr ""
 
-#: class-ml-gallery.php:2410
+#: class-ml-gallery.php:2440
 msgid "W"
 msgstr ""
 
-#: class-ml-gallery.php:2411
+#: class-ml-gallery.php:2441
 msgid "Custom width"
 msgstr ""
 
-#: class-ml-gallery.php:2417
+#: class-ml-gallery.php:2447
 msgid "H"
 msgstr ""
 
-#: class-ml-gallery.php:2418
+#: class-ml-gallery.php:2448
 msgid "Custom height"
 msgstr ""
 
-#: class-ml-gallery.php:2422
+#: class-ml-gallery.php:2452
 msgid "Crop to fill the exact size instead of scaling to fit within it"
 msgstr ""
 
-#: class-ml-gallery.php:2422
+#: class-ml-gallery.php:2452
 msgid "Crop to exact size"
 msgstr ""
 
-#: class-ml-gallery.php:2437
+#: class-ml-gallery.php:2467
 msgid "Show in Gallery Window"
 msgstr ""
 
-#: class-ml-gallery.php:2450
+#: class-ml-gallery.php:2480
 msgid "Choose how visitors open the gallery window: click the image, click an icon, or click a button."
 msgstr ""
 
-#: class-ml-gallery.php:2450
+#: class-ml-gallery.php:2480
 msgid "Open with"
 msgstr ""
 
-#: class-ml-gallery.php:2463
+#: class-ml-gallery.php:2493
 msgid "Text shown on the button that opens the gallery window"
 msgstr ""
 
-#: class-ml-gallery.php:2463
-#: class-ml-slider-lightbox.php:3029
-msgid "Button Text"
-msgstr ""
-
-#: class-ml-gallery.php:2468
-#: class-ml-gallery.php:4532
+#: class-ml-gallery.php:2498
+#: class-ml-gallery.php:4578
 #: class-ml-slider-lightbox.php:1872
 #: class-ml-slider-lightbox.php:3655
 #: class-ml-slider-lightbox.php:7096
@@ -1111,956 +1468,937 @@ msgstr ""
 msgid "Open in Gallery"
 msgstr ""
 
-#: class-ml-gallery.php:2473
+#: class-ml-gallery.php:2503
 msgid "Where the button or icon sits over the gallery"
 msgstr ""
 
-#: class-ml-gallery.php:2473
+#: class-ml-gallery.php:2503
 #: class-ml-slider-lightbox.php:3038
 msgid "Button Position"
 msgstr ""
 
-#: class-ml-gallery.php:2475
+#: class-ml-gallery.php:2505
 msgid "Top Right"
 msgstr ""
 
-#: class-ml-gallery.php:2476
+#: class-ml-gallery.php:2506
 #: class-ml-slider-lightbox.php:3672
 #: class-ml-slider-lightbox.php:3698
 msgid "Top Left"
 msgstr ""
 
-#: class-ml-gallery.php:2477
+#: class-ml-gallery.php:2507
 #: class-ml-slider-lightbox.php:3673
 #: class-ml-slider-lightbox.php:3699
 msgid "Bottom Right"
 msgstr ""
 
-#: class-ml-gallery.php:2478
+#: class-ml-gallery.php:2508
 #: class-ml-slider-lightbox.php:3674
 #: class-ml-slider-lightbox.php:3700
 msgid "Bottom Left"
 msgstr ""
 
-#: class-ml-gallery.php:2485
+#: class-ml-gallery.php:2515
+#: import/class-ml-gallery-import.php:382
 msgid "Images"
 msgstr ""
 
-#: class-ml-gallery.php:2492
+#: class-ml-gallery.php:2522
 msgid "Gallery Image Size"
 msgstr ""
 
-#: class-ml-gallery.php:2493
+#: class-ml-gallery.php:2523
 msgid "The size of the images shown in the gallery on the page. Carousel and Showcase use the Window Image Size for their main image."
 msgstr ""
 
-#: class-ml-gallery.php:2502
+#: class-ml-gallery.php:2532
 msgid "Window Image Size"
 msgstr ""
 
-#: class-ml-gallery.php:2503
+#: class-ml-gallery.php:2533
 msgid "The size of the image shown when a visitor clicks to view it in full, and of the main image in the Carousel and Showcase layouts"
 msgstr ""
 
-#: class-ml-gallery.php:2512
+#: class-ml-gallery.php:2542
 msgid "Protect images"
 msgstr ""
 
-#: class-ml-gallery.php:2513
+#: class-ml-gallery.php:2543
 msgid "Watermark"
 msgstr ""
 
-#: class-ml-gallery.php:2518
+#: class-ml-gallery.php:2548
 msgid "Display"
 msgstr ""
 
-#: class-ml-gallery.php:2520
+#: class-ml-gallery.php:2550
 msgid "Animation effect when moving between media items"
 msgstr ""
 
-#: class-ml-gallery.php:2520
-#: class-ml-gallery.php:2656
+#: class-ml-gallery.php:2550
+#: class-ml-gallery.php:2686
 msgid "Transition"
 msgstr ""
 
-#: class-ml-gallery.php:2529
+#: class-ml-gallery.php:2559
 #: class-ml-slider-lightbox.php:2989
 msgid "Arrows"
 msgstr ""
 
-#: class-ml-gallery.php:2531
+#: class-ml-gallery.php:2561
 msgid "Slide Counter"
 msgstr ""
 
-#: class-ml-gallery.php:2533
+#: class-ml-gallery.php:2563
 msgid "Thumbnails"
 msgstr ""
 
-#: class-ml-gallery.php:2534
+#: class-ml-gallery.php:2564
 msgid "Number thumbnails"
 msgstr ""
 
-#: class-ml-gallery.php:2536
+#: class-ml-gallery.php:2566
 msgid "Pager"
 msgstr ""
 
-#: class-ml-gallery.php:2541
+#: class-ml-gallery.php:2571
 #: class-ml-slider-lightbox.php:2676
 msgid "Navigation"
 msgstr ""
 
-#: class-ml-gallery.php:2542
+#: class-ml-gallery.php:2572
 msgid "Loop"
 msgstr ""
 
-#: class-ml-gallery.php:2543
+#: class-ml-gallery.php:2573
 msgid "Keyboard"
 msgstr ""
 
-#: class-ml-gallery.php:2544
+#: class-ml-gallery.php:2574
 msgid "Mouse wheel"
 msgstr ""
 
-#: class-ml-gallery.php:2545
+#: class-ml-gallery.php:2575
 msgid "Swipe to close"
 msgstr ""
 
-#: class-ml-gallery.php:2549
-#: class-ml-gallery.php:4403
+#: class-ml-gallery.php:2579
+#: class-ml-gallery.php:4436
 #: class-ml-slider-lightbox.php:1891
 msgid "Video"
 msgstr ""
 
-#: class-ml-gallery.php:2550
+#: class-ml-gallery.php:2580
 msgid "Play video on open"
 msgstr ""
 
-#: class-ml-gallery.php:2551
+#: class-ml-gallery.php:2581
 msgid "Play every video"
 msgstr ""
 
-#: class-ml-gallery.php:2552
+#: class-ml-gallery.php:2582
 msgid "Play next when video ends"
 msgstr ""
 
-#: class-ml-gallery.php:2553
+#: class-ml-gallery.php:2583
 msgid "Loop video"
 msgstr ""
 
-#: class-ml-gallery.php:2554
+#: class-ml-gallery.php:2584
 msgid "Mute video"
 msgstr ""
 
-#: class-ml-gallery.php:2556
+#: class-ml-gallery.php:2586
 msgid "Browsers only allow videos to start on their own when they are muted, so autoplaying videos play without sound."
 msgstr ""
 
-#: class-ml-gallery.php:2565
-#: class-ml-gallery.php:2567
+#: class-ml-gallery.php:2595
+#: class-ml-gallery.php:2597
 msgid "Captions"
 msgstr ""
 
-#: class-ml-gallery.php:2567
+#: class-ml-gallery.php:2597
 msgid "Where captions appear: on gallery thumbnails, in the gallery window, or both."
 msgstr ""
 
-#: class-ml-gallery.php:2581
+#: class-ml-gallery.php:2611
 msgid "Where each caption's text comes from: your typed caption, or its Media Library caption or description. Empty media fields fall back to your typed caption."
 msgstr ""
 
-#: class-ml-gallery.php:2581
+#: class-ml-gallery.php:2611
 msgid "Caption Content"
 msgstr ""
 
-#: class-ml-gallery.php:2590
+#: class-ml-gallery.php:2620
 msgid "Where the caption sits on the media item. Applies to gallery captions only — not the gallery window."
 msgstr ""
 
-#: class-ml-gallery.php:2590
+#: class-ml-gallery.php:2620
 msgid "Position"
 msgstr ""
 
-#: class-ml-gallery.php:2599
+#: class-ml-gallery.php:2629
 msgid "How caption text lines up within the media item. Applies to gallery captions only — not the gallery window."
 msgstr ""
 
-#: class-ml-gallery.php:2599
+#: class-ml-gallery.php:2629
 msgid "Align"
 msgstr ""
 
-#: class-ml-gallery.php:2608
+#: class-ml-gallery.php:2638
 msgid "Caption text size. Applies to both gallery thumbnails and the gallery window."
 msgstr ""
 
-#: class-ml-gallery.php:2609
+#: class-ml-gallery.php:2639
 msgid "Text Size"
 msgstr ""
 
-#: class-ml-gallery.php:2621
+#: class-ml-gallery.php:2651
 msgid "Caption text color. Applies to both gallery thumbnails and the gallery window."
 msgstr ""
 
-#: class-ml-gallery.php:2621
+#: class-ml-gallery.php:2651
 msgid "Text Color"
 msgstr ""
 
-#: class-ml-gallery.php:2631
+#: class-ml-gallery.php:2661
 msgid "Caption background. Applies to both gallery thumbnails and the gallery window; on thumbnails it fades to transparent for readability."
 msgstr ""
 
-#: class-ml-gallery.php:2631
-#: class-ml-gallery.php:2698
+#: class-ml-gallery.php:2661
+#: class-ml-gallery.php:2728
 #: class-ml-slider-lightbox.php:2954
 msgid "Background Color"
 msgstr ""
 
-#: class-ml-gallery.php:2641
+#: class-ml-gallery.php:2671
 msgid "How solid the caption background is. Lower values let more of the media show through; 0 leaves the text on the bare media."
 msgstr ""
 
-#: class-ml-gallery.php:2642
-#: class-ml-gallery.php:2709
+#: class-ml-gallery.php:2672
+#: class-ml-gallery.php:2739
 #: class-ml-slider-lightbox.php:2963
 msgid "Background Opacity"
 msgstr ""
 
-#: class-ml-gallery.php:2653
+#: class-ml-gallery.php:2683
 msgid "Reveal on Hover"
 msgstr ""
 
-#: class-ml-gallery.php:2656
+#: class-ml-gallery.php:2686
 msgid "How the caption animates in. Applies to the gallery window only — not to gallery thumbnail captions."
 msgstr ""
 
-#: class-ml-gallery.php:2665
+#: class-ml-gallery.php:2695
 msgid "Photo Metadata"
 msgstr ""
 
-#: class-ml-gallery.php:2672
+#: class-ml-gallery.php:2702
 #: class-ml-slider-lightbox.php:3005
 msgid "Toolbar"
 msgstr ""
 
-#: class-ml-gallery.php:2673
-#: class-ml-slider-lightbox.php:1901
-msgid "Download"
-msgstr ""
-
-#: class-ml-gallery.php:2675
+#: class-ml-gallery.php:2705
 msgid "Expand"
 msgstr ""
 
-#: class-ml-gallery.php:2678
+#: class-ml-gallery.php:2708
 msgid "Share"
 msgstr ""
 
-#: class-ml-gallery.php:2679
+#: class-ml-gallery.php:2709
 #: class-ml-slider-lightbox.php:4923
 msgid "Likes"
 msgstr ""
 
-#: class-ml-gallery.php:2680
+#: class-ml-gallery.php:2710
 msgid "Autoplay"
 msgstr ""
 
-#: class-ml-gallery.php:2681
+#: class-ml-gallery.php:2711
 msgid "Rotate and Flip"
 msgstr ""
 
-#: class-ml-gallery.php:2682
+#: class-ml-gallery.php:2712
 msgid "Fullscreen"
 msgstr ""
 
-#: class-ml-gallery.php:2688
+#: class-ml-gallery.php:2718
 msgid "Unique Image URLs"
 msgstr ""
 
-#: class-ml-gallery.php:2695
+#: class-ml-gallery.php:2725
 #: class-ml-slider-lightbox.php:2595
 #: class-ml-slider-lightbox.php:2666
 msgid "Appearance"
 msgstr ""
 
-#: class-ml-gallery.php:2698
+#: class-ml-gallery.php:2728
 msgid "Background color of the gallery window"
 msgstr ""
 
-#: class-ml-gallery.php:2708
+#: class-ml-gallery.php:2738
 msgid "How opaque the gallery window background is (0 = transparent, 1 = solid)"
 msgstr ""
 
-#: class-ml-gallery.php:2723
+#: class-ml-gallery.php:2753
 msgid "Border width in pixels around the carousel (0 = no border)"
 msgstr ""
 
-#: class-ml-gallery.php:2724
+#: class-ml-gallery.php:2754
 msgid "Frame Border Width"
 msgstr ""
 
-#: class-ml-gallery.php:2735
+#: class-ml-gallery.php:2765
 msgid "Line style used for the carousel border"
 msgstr ""
 
-#: class-ml-gallery.php:2735
+#: class-ml-gallery.php:2765
 msgid "Frame Border Style"
 msgstr ""
 
-#: class-ml-gallery.php:2738
-#: class-ml-gallery.php:2940
+#: class-ml-gallery.php:2768
+#: class-ml-gallery.php:2970
 msgid "Solid"
 msgstr ""
 
-#: class-ml-gallery.php:2739
-#: class-ml-gallery.php:2941
+#: class-ml-gallery.php:2769
+#: class-ml-gallery.php:2971
 msgid "Dashed"
 msgstr ""
 
-#: class-ml-gallery.php:2740
-#: class-ml-gallery.php:2942
+#: class-ml-gallery.php:2770
+#: class-ml-gallery.php:2972
 msgid "Dotted"
 msgstr ""
 
-#: class-ml-gallery.php:2741
-#: class-ml-gallery.php:2943
+#: class-ml-gallery.php:2771
+#: class-ml-gallery.php:2973
 msgid "Double"
 msgstr ""
 
-#: class-ml-gallery.php:2749
+#: class-ml-gallery.php:2779
 msgid "Color of the border around the carousel"
 msgstr ""
 
-#: class-ml-gallery.php:2749
+#: class-ml-gallery.php:2779
 msgid "Frame Border Color"
 msgstr ""
 
-#: class-ml-gallery.php:2759
+#: class-ml-gallery.php:2789
 msgid "Color of the next and previous navigation arrows"
 msgstr ""
 
-#: class-ml-gallery.php:2759
+#: class-ml-gallery.php:2789
 msgid "Arrow Color"
 msgstr ""
 
-#: class-ml-gallery.php:2769
+#: class-ml-gallery.php:2799
 msgid "Background color behind the navigation arrows"
 msgstr ""
 
-#: class-ml-gallery.php:2769
+#: class-ml-gallery.php:2799
 msgid "Arrow Background"
 msgstr ""
 
-#: class-ml-gallery.php:2779
+#: class-ml-gallery.php:2809
 msgid "Color of the close (X) icon"
 msgstr ""
 
-#: class-ml-gallery.php:2779
+#: class-ml-gallery.php:2809
 msgid "Close Icon Color"
 msgstr ""
 
-#: class-ml-gallery.php:2789
+#: class-ml-gallery.php:2819
 msgid "Background color behind the close icon"
 msgstr ""
 
-#: class-ml-gallery.php:2789
+#: class-ml-gallery.php:2819
 msgid "Close Background"
 msgstr ""
 
-#: class-ml-gallery.php:2799
+#: class-ml-gallery.php:2829
 msgid "Color of the toolbar icons"
 msgstr ""
 
-#: class-ml-gallery.php:2799
+#: class-ml-gallery.php:2829
 msgid "Toolbar Icon Color"
 msgstr ""
 
-#: class-ml-gallery.php:2809
+#: class-ml-gallery.php:2839
 msgid "Background color of the toolbar"
 msgstr ""
 
-#: class-ml-gallery.php:2809
+#: class-ml-gallery.php:2839
 msgid "Toolbar Background"
 msgstr ""
 
-#: class-ml-gallery.php:2819
+#: class-ml-gallery.php:2849
 msgid "Border color of the thumbnail strip images"
 msgstr ""
 
-#: class-ml-gallery.php:2819
+#: class-ml-gallery.php:2849
 #: class-ml-slider-lightbox.php:2981
 msgid "Thumbnail Border Color"
 msgstr ""
 
-#: class-ml-gallery.php:2829
+#: class-ml-gallery.php:2859
 msgid "Border color of the active and hovered thumbnail"
 msgstr ""
 
-#: class-ml-gallery.php:2829
+#: class-ml-gallery.php:2859
 msgid "Thumbnail Border Active and Hover"
 msgstr ""
 
-#: class-ml-gallery.php:2847
+#: class-ml-gallery.php:2877
 msgid "Text color of the gallery buttons, including Load More"
 msgstr ""
 
-#: class-ml-gallery.php:2847
+#: class-ml-gallery.php:2877
 msgid "Button Text Color"
 msgstr ""
 
-#: class-ml-gallery.php:2851
+#: class-ml-gallery.php:2881
 msgid "Button text color on hover"
 msgstr ""
 
-#: class-ml-gallery.php:2851
+#: class-ml-gallery.php:2881
 msgid "Button Text Hover"
 msgstr ""
 
-#: class-ml-gallery.php:2855
+#: class-ml-gallery.php:2885
 msgid "Background color of the gallery buttons, including Load More"
 msgstr ""
 
-#: class-ml-gallery.php:2855
+#: class-ml-gallery.php:2885
 msgid "Button Background"
 msgstr ""
 
-#: class-ml-gallery.php:2859
+#: class-ml-gallery.php:2889
 msgid "Button background color on hover"
 msgstr ""
 
-#: class-ml-gallery.php:2859
+#: class-ml-gallery.php:2889
 msgid "Button Background Hover"
 msgstr ""
 
-#: class-ml-gallery.php:2866
+#: class-ml-gallery.php:2896
 msgid "Color of the icon that opens the gallery window"
 msgstr ""
 
-#: class-ml-gallery.php:2866
+#: class-ml-gallery.php:2896
 msgid "Icon Color"
 msgstr ""
 
-#: class-ml-gallery.php:2870
+#: class-ml-gallery.php:2900
 msgid "Icon color on hover"
 msgstr ""
 
-#: class-ml-gallery.php:2870
+#: class-ml-gallery.php:2900
 msgid "Icon Hover Color"
 msgstr ""
 
-#: class-ml-gallery.php:2874
+#: class-ml-gallery.php:2904
 msgid "Background color behind the icon"
 msgstr ""
 
-#: class-ml-gallery.php:2874
+#: class-ml-gallery.php:2904
 msgid "Icon Background"
 msgstr ""
 
-#: class-ml-gallery.php:2878
+#: class-ml-gallery.php:2908
 msgid "Icon background color on hover"
 msgstr ""
 
-#: class-ml-gallery.php:2878
+#: class-ml-gallery.php:2908
 msgid "Icon Background Hover"
 msgstr ""
 
-#: class-ml-gallery.php:2885
+#: class-ml-gallery.php:2915
 msgid "Color of the progress bar shown during autoplay"
 msgstr ""
 
-#: class-ml-gallery.php:2885
+#: class-ml-gallery.php:2915
 msgid "Autoplay Progress Bar"
 msgstr ""
 
-#: class-ml-gallery.php:2900
+#: class-ml-gallery.php:2930
 msgid "Media Styles"
 msgstr ""
 
-#: class-ml-gallery.php:2904
+#: class-ml-gallery.php:2934
 msgid "Apply a filter to every media item in the gallery"
 msgstr ""
 
-#: class-ml-gallery.php:2904
+#: class-ml-gallery.php:2934
 msgid "Filter"
 msgstr ""
 
-#: class-ml-gallery.php:2913
+#: class-ml-gallery.php:2943
 msgid "Corner radius in pixels applied to every media item"
 msgstr ""
 
-#: class-ml-gallery.php:2914
+#: class-ml-gallery.php:2944
 msgid "Rounded Corners"
 msgstr ""
 
-#: class-ml-gallery.php:2925
+#: class-ml-gallery.php:2955
 msgid "Media border width in pixels (0 = no border)"
 msgstr ""
 
-#: class-ml-gallery.php:2926
+#: class-ml-gallery.php:2956
 msgid "Border Width"
 msgstr ""
 
-#: class-ml-gallery.php:2937
+#: class-ml-gallery.php:2967
 msgid "Line style used for the media border"
 msgstr ""
 
-#: class-ml-gallery.php:2937
+#: class-ml-gallery.php:2967
 msgid "Border Style"
 msgstr ""
 
-#: class-ml-gallery.php:2951
+#: class-ml-gallery.php:2981
 msgid "Color of the media border"
 msgstr ""
 
-#: class-ml-gallery.php:2951
+#: class-ml-gallery.php:2981
 msgid "Border Color"
 msgstr ""
 
-#: class-ml-gallery.php:2961
+#: class-ml-gallery.php:2991
 msgid "Drop shadow depth cast behind each media item"
 msgstr ""
 
-#: class-ml-gallery.php:2961
+#: class-ml-gallery.php:2991
 msgid "Box Shadow"
 msgstr ""
 
-#: class-ml-gallery.php:2965
+#: class-ml-gallery.php:2995
 msgid "Light"
 msgstr ""
 
-#: class-ml-gallery.php:2967
+#: class-ml-gallery.php:2997
 msgid "Heavy"
 msgstr ""
 
-#: class-ml-gallery.php:2975
+#: class-ml-gallery.php:3005
 msgid "Media opacity as a percentage"
 msgstr ""
 
-#: class-ml-gallery.php:2976
+#: class-ml-gallery.php:3006
 msgid "Opacity"
 msgstr ""
 
-#: class-ml-gallery.php:2987
+#: class-ml-gallery.php:3017
 msgid "Rotate every media item by a fixed angle"
 msgstr ""
 
-#: class-ml-gallery.php:2987
+#: class-ml-gallery.php:3017
 msgid "Rotate"
 msgstr ""
 
-#: class-ml-gallery.php:3001
+#: class-ml-gallery.php:3031
 msgid "Mirror every media item horizontally, vertically, or both"
 msgstr ""
 
-#: class-ml-gallery.php:3001
+#: class-ml-gallery.php:3031
 msgid "Flip"
 msgstr ""
 
-#: class-ml-gallery.php:3005
+#: class-ml-gallery.php:3035
 msgid "Horizontal"
 msgstr ""
 
-#: class-ml-gallery.php:3006
+#: class-ml-gallery.php:3036
 msgid "Vertical"
 msgstr ""
 
-#: class-ml-gallery.php:3007
+#: class-ml-gallery.php:3037
 msgid "Both"
 msgstr ""
 
-#: class-ml-gallery.php:3015
+#: class-ml-gallery.php:3045
 msgid "Reset media styles"
 msgstr ""
 
-#: class-ml-gallery.php:3021
-#: class-ml-gallery.php:5251
+#: class-ml-gallery.php:3051
+#: class-ml-gallery.php:5307
 msgid "Shortcode"
 msgstr ""
 
-#: class-ml-gallery.php:3023
-#: class-ml-gallery.php:5271
+#: class-ml-gallery.php:3053
+#: class-ml-gallery.php:5327
 msgid "Click to copy shortcode."
 msgstr ""
 
-#: class-ml-gallery.php:3041
+#: class-ml-gallery.php:3071
 msgid "Edit Caption"
 msgstr ""
 
-#: class-ml-gallery.php:3043
+#: class-ml-gallery.php:3073
 msgid "Previous media item"
 msgstr ""
 
-#: class-ml-gallery.php:3044
+#: class-ml-gallery.php:3074
 msgid "Next media item"
 msgstr ""
 
-#: class-ml-gallery.php:3046
-#: class-ml-gallery.php:3106
-#: class-ml-gallery.php:3127
-#: class-ml-gallery.php:3140
-#: class-ml-gallery.php:5296
-msgid "Close"
-msgstr ""
-
-#: class-ml-gallery.php:3069
+#: class-ml-gallery.php:3099
 msgid "Caption source"
 msgstr ""
 
-#: class-ml-gallery.php:3085
+#: class-ml-gallery.php:3115
 msgid "Caption"
 msgstr ""
 
-#: class-ml-gallery.php:3095
+#: class-ml-gallery.php:3125
 msgid "Done"
 msgstr ""
 
-#: class-ml-gallery.php:3105
+#: class-ml-gallery.php:3135
 msgid "Import from Server Folder"
 msgstr ""
 
-#: class-ml-gallery.php:3114
-#: class-ml-gallery.php:3149
-msgid "Cancel"
-msgstr ""
-
-#: class-ml-gallery.php:3115
+#: class-ml-gallery.php:3145
 msgid "Import selected"
 msgstr ""
 
-#: class-ml-gallery.php:3126
+#: class-ml-gallery.php:3156
 msgid "Import from ZIP"
 msgstr ""
 
-#: class-ml-gallery.php:3139
+#: class-ml-gallery.php:3169
 msgid "Add Livid.com Video"
 msgstr ""
 
-#: class-ml-gallery.php:3143
+#: class-ml-gallery.php:3173
 msgid "Livid.com video link"
 msgstr ""
 
-#: class-ml-gallery.php:3150
+#: class-ml-gallery.php:3180
 msgid "Add Video"
 msgstr ""
 
-#: class-ml-gallery.php:3174
+#: class-ml-gallery.php:3185
+msgid "MetaSlider Slideshow"
+msgstr ""
+
+#: class-ml-gallery.php:3186
+msgid "MetaSlider Downloads"
+msgstr ""
+
+#: class-ml-gallery.php:3207
 msgid "You do not have sufficient permissions."
 msgstr ""
 
-#: class-ml-gallery.php:3203
+#: class-ml-gallery.php:3236
 msgid "Could not update the gallery. Please try again."
 msgstr ""
 
-#: class-ml-gallery.php:3212
+#: class-ml-gallery.php:3245
 msgid "Could not create the gallery. Please try again."
 msgstr ""
 
-#: class-ml-gallery.php:3402
+#: class-ml-gallery.php:3435
 msgid "(Copy)"
 msgstr ""
 
-#: class-ml-gallery.php:3408
+#: class-ml-gallery.php:3441
 msgid "Could not duplicate the gallery. Please try again."
 msgstr ""
 
-#: class-ml-gallery.php:3556
-#: class-ml-gallery.php:3595
-#: class-ml-gallery.php:3654
-#: class-ml-gallery.php:3769
-#: class-ml-gallery.php:3813
-#: class-ml-gallery.php:5439
-#: class-ml-gallery.php:5590
-#: class-ml-gallery.php:5622
-msgid "Permission denied."
-msgstr ""
-
-#: class-ml-gallery.php:3563
-#: class-ml-gallery.php:3994
+#: class-ml-gallery.php:3596
+#: class-ml-gallery.php:4027
 msgid "That isn't a Livid.com video link."
 msgstr ""
 
-#: class-ml-gallery.php:3573
+#: class-ml-gallery.php:3606
 msgid "That Livid.com video wasn't found, or it's private."
 msgstr ""
 
-#: class-ml-gallery.php:3576
-#: class-ml-gallery.php:3995
+#: class-ml-gallery.php:3609
+#: class-ml-gallery.php:4028
 msgid "Couldn't reach Livid.com. Please try again."
 msgstr ""
 
-#: class-ml-gallery.php:3582
+#: class-ml-gallery.php:3615
 msgid "The video could not be added."
 msgstr ""
 
-#: class-ml-gallery.php:3601
+#: class-ml-gallery.php:3634
 msgid "That attachment is not a video."
 msgstr ""
 
-#: class-ml-gallery.php:3614
+#: class-ml-gallery.php:3647
 msgid "No frame was uploaded."
 msgstr ""
 
 #. translators: %s: the video's title.
-#: class-ml-gallery.php:3631
+#: class-ml-gallery.php:3664
 #, php-format
 msgid "%s poster"
 msgstr ""
 
-#: class-ml-gallery.php:3640
+#: class-ml-gallery.php:3673
 msgid "The frame could not be saved."
 msgstr ""
 
-#: class-ml-gallery.php:3661
+#: class-ml-gallery.php:3694
 msgid "Folder not found."
 msgstr ""
 
-#: class-ml-gallery.php:3670
+#: class-ml-gallery.php:3703
 msgid "Folder could not be read."
 msgstr ""
 
-#: class-ml-gallery.php:3707
+#: class-ml-gallery.php:3740
 msgid "Uploads"
 msgstr ""
 
-#: class-ml-gallery.php:3825
+#: class-ml-gallery.php:3858
 msgid "Invalid size."
 msgstr ""
 
-#: class-ml-gallery.php:3877
-#: class-ml-gallery.php:3946
+#: class-ml-gallery.php:3910
+#: class-ml-gallery.php:3979
 msgid "Shortcode copied to clipboard."
 msgstr ""
 
-#: class-ml-gallery.php:3937
+#: class-ml-gallery.php:3970
 msgid "Select Gallery Images or Videos"
 msgstr ""
 
-#: class-ml-gallery.php:3938
+#: class-ml-gallery.php:3971
 msgid "Add to Gallery"
 msgstr ""
 
-#: class-ml-gallery.php:3940
+#: class-ml-gallery.php:3973
 msgid "Media item removed."
 msgstr ""
 
-#: class-ml-gallery.php:3941
+#: class-ml-gallery.php:3974
 msgid "Media added."
 msgstr ""
 
-#: class-ml-gallery.php:3942
+#: class-ml-gallery.php:3975
 msgid "Move earlier"
 msgstr ""
 
-#: class-ml-gallery.php:3943
+#: class-ml-gallery.php:3976
 msgid "Move later"
 msgstr ""
 
 #. translators: 1: new position of the media item, 2: total number of items.
-#: class-ml-gallery.php:3945
+#: class-ml-gallery.php:3978
 #, php-format
 msgid "Moved to position %1$d of %2$d."
 msgstr ""
 
-#: class-ml-gallery.php:3948
+#: class-ml-gallery.php:3981
 msgid "Choose Poster Image"
 msgstr ""
 
-#: class-ml-gallery.php:3949
+#: class-ml-gallery.php:3982
 msgid "Use as poster"
 msgstr ""
 
-#: class-ml-gallery.php:3963
+#: class-ml-gallery.php:3996
 msgid "Saved to this media item in your Media Library — changes appear anywhere it is used."
 msgstr ""
 
-#: class-ml-gallery.php:3964
-#: class-ml-gallery.php:5639
+#: class-ml-gallery.php:3997
+#: class-ml-gallery.php:5695
 msgid "You do not have permission to edit this media item."
 msgstr ""
 
-#: class-ml-gallery.php:3965
-#: class-ml-gallery.php:5640
+#: class-ml-gallery.php:3998
+#: class-ml-gallery.php:5696
 msgid "This caption source is read-only."
 msgstr ""
 
-#: class-ml-gallery.php:3966
+#: class-ml-gallery.php:3999
 msgid "Shown in this gallery"
 msgstr ""
 
 #. translators: 1: images processed, 2: total images.
-#: class-ml-gallery.php:3972
+#: class-ml-gallery.php:4005
 #, php-format
 msgid "Preparing image sizes… %1$d/%2$d"
 msgstr ""
 
-#: class-ml-gallery.php:3973
+#: class-ml-gallery.php:4006
 msgid "Image sizes ready."
 msgstr ""
 
 #. translators: %d: number of images that could not be resized.
-#: class-ml-gallery.php:3975
+#: class-ml-gallery.php:4008
 #, php-format
 msgid "Could not resize %d image(s) — they may be smaller than the size you asked for."
 msgstr ""
 
-#: class-ml-gallery.php:3977
+#: class-ml-gallery.php:4010
 msgid "Loading…"
 msgstr ""
 
-#: class-ml-gallery.php:3978
+#: class-ml-gallery.php:4011
 msgid "No images in this folder."
 msgstr ""
 
-#: class-ml-gallery.php:3979
+#: class-ml-gallery.php:4012
 msgid "Could not load this folder."
 msgstr ""
 
-#: class-ml-gallery.php:3980
+#: class-ml-gallery.php:4013
+#: import/class-ml-gallery-import.php:252
 msgid "Importing…"
 msgstr ""
 
-#: class-ml-gallery.php:3981
+#: class-ml-gallery.php:4014
 msgid "Showing the first 200 images — open a subfolder to narrow the list."
 msgstr ""
 
-#: class-ml-gallery.php:3982
+#: class-ml-gallery.php:4015
 msgid "Select at least one image."
 msgstr ""
 
-#: class-ml-gallery.php:3983
-#: class-ml-gallery.php:3988
+#: class-ml-gallery.php:4016
+#: class-ml-gallery.php:4021
 #, php-format
 msgid "Imported %1$d image(s); %2$d image(s) skipped."
 msgstr ""
 
 #. translators: %d: number of images imported.
-#: class-ml-gallery.php:3985
+#: class-ml-gallery.php:4018
 #, php-format
 msgid "Imported %d image(s)."
 msgstr ""
 
-#: class-ml-gallery.php:3986
+#: class-ml-gallery.php:4019
 msgid "Uploading…"
 msgstr ""
 
-#: class-ml-gallery.php:3987
+#: class-ml-gallery.php:4020
 msgid "Importing images…"
 msgstr ""
 
-#: class-ml-gallery.php:3989
+#: class-ml-gallery.php:4022
 msgid "Only the first 200 images (or 256 MB) were imported."
 msgstr ""
 
-#: class-ml-gallery.php:3990
+#: class-ml-gallery.php:4023
 msgid "The ZIP could not be imported."
 msgstr ""
 
-#: class-ml-gallery.php:3991
+#: class-ml-gallery.php:4024
 msgid "The upload was rejected — the ZIP may be larger than this server allows."
 msgstr ""
 
-#: class-ml-gallery.php:3992
+#: class-ml-gallery.php:4025
 msgid "No images found in the ZIP."
 msgstr ""
 
-#: class-ml-gallery.php:3993
+#: class-ml-gallery.php:4026
 msgid "Adding…"
 msgstr ""
 
-#: class-ml-gallery.php:4554
+#: class-ml-gallery.php:4600
 #, php-format
 msgid "%1$d more media items loaded, %2$d remaining"
 msgstr ""
 
-#: class-ml-gallery.php:4881
+#: class-ml-gallery.php:4937
 msgid "Drag-and-drop building"
 msgstr ""
 
-#: class-ml-gallery.php:4882
+#: class-ml-gallery.php:4938
 msgid "Responsive lightbox"
 msgstr ""
 
-#: class-ml-gallery.php:4883
+#: class-ml-gallery.php:4939
 msgid "Grid · Masonry · Justified"
 msgstr ""
 
-#: class-ml-gallery.php:5134
+#: class-ml-gallery.php:5190
 msgid "Get started"
 msgstr ""
 
 #. translators: line break kept between the two words for the heading layout.
-#: class-ml-gallery.php:5137
+#: class-ml-gallery.php:5193
 msgid "Your galleries"
 msgstr ""
 
 #. translators: line break kept between the two words for the heading layout.
-#: class-ml-gallery.php:5137
+#: class-ml-gallery.php:5193
 msgid "live here."
 msgstr ""
 
-#: class-ml-gallery.php:5139
+#: class-ml-gallery.php:5195
 msgid "Build beautiful image galleries with a stunning lightbox. Grid, masonry or justified, no code required."
 msgstr ""
 
-#: class-ml-gallery.php:5141
+#: class-ml-gallery.php:5197
 msgid "Create your first gallery"
 msgstr ""
 
 #. translators: %s: number of galleries in the trash.
-#: class-ml-gallery.php:5154
+#: class-ml-gallery.php:5210
 #, php-format
 msgid "View Trash (%s)"
 msgid_plural "View Trash (%s)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: class-ml-gallery.php:5165
+#: class-ml-gallery.php:5221
 msgid "Preview layout"
 msgstr ""
 
-#: class-ml-gallery.php:5253
+#: class-ml-gallery.php:5309
 msgid "Usage"
 msgstr ""
 
-#: class-ml-gallery.php:5286
+#: class-ml-gallery.php:5342
 msgid "Not found."
 msgstr ""
 
-#: class-ml-gallery.php:5291
+#: class-ml-gallery.php:5347
 msgid "View Usage"
 msgstr ""
 
-#: class-ml-gallery.php:5297
+#: class-ml-gallery.php:5353
 msgid "Content Using This Gallery"
 msgstr ""
 
-#: class-ml-gallery.php:5387
+#: class-ml-gallery.php:5443
 #: blocks/ml-gallery/build/index.js:1
 #: blocks/ml-gallery/src/edit.js:25
 msgid "(no title)"
 msgstr ""
 
-#: class-ml-gallery.php:5445
-#: class-ml-gallery.php:5454
+#: class-ml-gallery.php:5501
+#: class-ml-gallery.php:5510
 msgid "Please choose a valid .zip file."
 msgstr ""
 
-#: class-ml-gallery.php:5460
+#: class-ml-gallery.php:5516
 msgid "Server cannot read ZIP files."
 msgstr ""
 
-#: class-ml-gallery.php:5467
+#: class-ml-gallery.php:5523
 msgid "The ZIP could not be read."
 msgstr ""
 
-#: class-ml-gallery.php:5501
+#: class-ml-gallery.php:5557
 msgid "Could not prepare a temporary folder."
 msgstr ""
 
-#: class-ml-gallery.php:5597
-#: class-ml-gallery.php:5633
+#: class-ml-gallery.php:5653
+#: class-ml-gallery.php:5689
 msgid "Media item not found."
 msgstr ""
 
-#: class-ml-gallery.php:5672
+#: class-ml-gallery.php:5728
 msgid "Unknown caption source."
 msgstr ""
 
@@ -3276,6 +3614,177 @@ msgstr ""
 
 #: class-ml-slider-lightbox.php:6958
 msgid "For custom HTML or theme developers, add the class directly:"
+msgstr ""
+
+#. translators: %s: name of another gallery plugin, e.g. "FooGallery"
+#: import/class-ml-gallery-import-source.php:87
+#, php-format
+msgid "%s is not active. Activate it to import its galleries."
+msgstr ""
+
+#: import/class-ml-gallery-import.php:186
+msgid "Import Galleries"
+msgstr ""
+
+#: import/class-ml-gallery-import.php:187
+#: import/class-ml-gallery-import.php:407
+msgid "Import"
+msgstr ""
+
+#: import/class-ml-gallery-import.php:253
+#: import/class-ml-gallery-import.php:402
+msgid "Imported"
+msgstr ""
+
+#: import/class-ml-gallery-import.php:254
+msgid "Import failed"
+msgstr ""
+
+#: import/class-ml-gallery-import.php:255
+#: import/class-ml-gallery-import.php:404
+msgid "Edit"
+msgstr ""
+
+#. translators: %s: gallery title
+#: import/class-ml-gallery-import.php:257
+#, php-format
+msgid "Congratulations! Your import is finished. \"%s\" is now a MetaSlider Gallery."
+msgstr ""
+
+#: import/class-ml-gallery-import.php:258
+msgid "Edit your new gallery"
+msgstr ""
+
+#: import/class-ml-gallery-import.php:259
+msgid "Dismiss this notice."
+msgstr ""
+
+#: import/class-ml-gallery-import.php:260
+msgid "Import this gallery into MetaSlider Gallery?"
+msgstr ""
+
+#: import/class-ml-gallery-import.php:305
+msgid "Import from other gallery plugins"
+msgstr ""
+
+#: import/class-ml-gallery-import.php:306
+msgid "(Beta)"
+msgstr ""
+
+#: import/class-ml-gallery-import.php:312
+msgid "Galleries found on this site"
+msgstr ""
+
+#: import/class-ml-gallery-import.php:313
+msgid "Bring galleries from other gallery plugins into MetaSlider Gallery. Click Import to copy a gallery and its images into MetaSlider Gallery. The original stays untouched."
+msgstr ""
+
+#. translators: %s: list of gallery plugin names.
+#: import/class-ml-gallery-import.php:317
+#, php-format
+msgid "Supported plugins: %s."
+msgstr ""
+
+#: import/class-ml-gallery-import.php:320
+msgid "Images already in the Media Library are reused. Images from NextGEN Gallery and Photo Gallery by 10Web are copied into the Media Library."
+msgstr ""
+
+#: import/class-ml-gallery-import.php:323
+msgid "Problem with an import?"
+msgstr ""
+
+#: import/class-ml-gallery-import.php:325
+msgid "Contact support"
+msgstr ""
+
+#: import/class-ml-gallery-import.php:361
+msgid "No supported gallery plugins were detected on this site."
+msgstr ""
+
+#: import/class-ml-gallery-import.php:383
+msgid "Action"
+msgstr ""
+
+#: import/class-ml-gallery-import.php:389
+msgid "(untitled)"
+msgstr ""
+
+#: import/class-ml-gallery-import.php:477
+msgid "Unknown import source."
+msgstr ""
+
+#: import/class-ml-gallery-import.php:486
+msgid "This gallery is already imported."
+msgstr ""
+
+#: import/class-ml-gallery-import.php:511
+msgid "No importable images were found in this gallery."
+msgstr ""
+
+#: import/class-ml-gallery-import.php:599
+msgid "No valid images to convert."
+msgstr ""
+
+#: import/class-ml-gallery-import.php:612
+#: assets/js/convert-block.js:73
+msgid "Imported gallery"
+msgstr ""
+
+#: import/sources/class-ml-gallery-import-core.php:41
+msgid "WordPress Gallery blocks"
+msgstr ""
+
+#. translators: 1: post title, 2: gallery number within the post
+#: import/sources/class-ml-gallery-import-core.php:95
+#: assets/js/convert-block.js:76
+#, php-format,js-format
+msgid "%1$s (Gallery %2$d)"
+msgstr ""
+
+#: import/sources/class-ml-gallery-import-envira.php:41
+msgid "Envira Gallery"
+msgstr ""
+
+#: import/sources/class-ml-gallery-import-foogallery.php:41
+msgid "FooGallery"
+msgstr ""
+
+#: import/sources/class-ml-gallery-import-modula.php:42
+msgid "Modula Gallery"
+msgstr ""
+
+#: import/sources/class-ml-gallery-import-nextgen.php:40
+msgid "NextGEN Gallery"
+msgstr ""
+
+#: import/sources/class-ml-gallery-import-photo.php:42
+msgid "Photo Gallery by 10Web"
+msgstr ""
+
+#: import/sources/class-ml-gallery-import-robo.php:42
+msgid "Robo Gallery"
+msgstr ""
+
+#: assets/js/convert-block.js:91
+msgid "This gallery has no images to convert."
+msgstr ""
+
+#: assets/js/convert-block.js:95
+msgid "Converting to MetaSlider Gallery…"
+msgstr ""
+
+#: assets/js/convert-block.js:115
+msgid "Converted to MetaSlider Gallery."
+msgstr ""
+
+#: assets/js/convert-block.js:117
+#: assets/js/convert-block.js:120
+msgid "Conversion failed."
+msgstr ""
+
+#: assets/js/convert-block.js:137
+#: assets/js/convert-block.js:141
+msgid "Convert to MetaSlider Gallery"
 msgstr ""
 
 #: blocks/ml-gallery/build/index.js:1

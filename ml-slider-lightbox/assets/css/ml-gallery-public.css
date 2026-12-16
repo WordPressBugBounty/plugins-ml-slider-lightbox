@@ -614,3 +614,52 @@
 	white-space: nowrap !important;
 	border: 0 !important;
 }
+
+/* MetaSlider Downloads button in a lightbox caption: the same button as the WooCommerce Add to Cart one,
+   whatever the theme does to links. Colours come from the shortcode's CSS variables. */
+.lg-sub-html .ml-dl-button {
+    display: inline-block !important;
+    float: none !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 8px 0 0 !important;
+    padding: 8px 14px !important;
+    border: 0 !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+    background: var(--ml-dl-bg, #dd6923) !important;
+    color: var(--ml-dl-color, #ffffff) !important;
+    font-family: inherit !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    font-style: normal !important;
+    line-height: 1.4 !important;
+    letter-spacing: normal !important;
+    text-align: center !important;
+    text-decoration: none !important;
+    text-transform: none !important;
+    text-shadow: none !important;
+    vertical-align: middle;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lg-sub-html .ml-dl-button:hover,
+.lg-sub-html .ml-dl-button:focus,
+.lg-sub-html .ml-dl-button:active {
+    background: var(--ml-dl-bg-hover, #c45a1a) !important;
+    color: var(--ml-dl-color-hover, #ffffff) !important;
+    text-decoration: none !important;
+}
+
+.lg-sub-html .ml-dl-button:focus-visible {
+    outline: 2px solid currentColor !important;
+    outline-offset: 2px !important;
+}
+
+.lg-sub-html .ml-dl-button::before,
+.lg-sub-html .ml-dl-button::after {
+    content: none !important;
+    display: none !important;
+}

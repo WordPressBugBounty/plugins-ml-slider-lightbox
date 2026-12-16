@@ -82,7 +82,15 @@ class MetaSliderLightboxGallery {
         add_filter( 'ml_gallery_setting_icon', array( $this, 'settingIconFilter' ), 10, 2 );
 
         require_once plugin_dir_path( __FILE__ ) . 'class-ml-gallery-slideshow-convert.php';
+        require_once plugin_dir_path( __FILE__ ) . 'class-ml-gallery-convert-actions.php';
         new MetaSliderLightboxSlideshowConverter( $this );
+
+        require_once plugin_dir_path( __FILE__ ) . 'class-ml-gallery-downloads.php';
+        GalleryDownloads::registerHooks();
+
+        // Import galleries from other gallery plugins.
+        require_once plugin_dir_path( __FILE__ ) . 'import/class-ml-gallery-import.php';
+        new ML_Gallery_Import( $this );
     }
 
     /**
@@ -1713,6 +1721,8 @@ array( 'full', 'custom' ) );
 
             <?php do_action( 'metaslider_lightbox_admin_notices' ); ?>
 
+            <?php $slideshow_convert = $is_new ? null : MetaSliderLightboxConvertActions::slideshow( $gallery_id ); ?>
+            <?php $downloads_convert = $is_new ? null : MetaSliderLightboxConvertActions::downloads( $gallery_id ); ?>
             <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
                 <?php wp_nonce_field( 'ml_save_gallery', 'ml_gallery_nonce' ); ?>
                 <input type="hidden" name="action"     value="ml_save_gallery">
@@ -1742,6 +1752,25 @@ array( 'full', 'custom' ) );
                             </a>
 
                             <span class="ml-gallery-toolbar-sep"></span>
+
+                            <?php
+                            MetaSliderLightboxConvertActions::renderMenu(
+                                array(
+                                    array(
+                                        'state'    => $slideshow_convert,
+                                        'label'    => __( 'Slideshow', 'ml-slider-lightbox' ),
+                                        'modal_id' => 'ml-convert-slideshow-modal',
+                                        'icon'     => '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4h10a1 1 0 011 1v11a1 1 0 01-1 1H7a1 1 0 01-1-1V5a1 1 0 011-1zM3 7v7m18-7v7M9 21h.01M12 21h.01M15 21h.01" /></svg>',
+                                    ),
+                                    array(
+                                        'state'    => $downloads_convert,
+                                        'label'    => __( 'File Download', 'ml-slider-lightbox' ),
+                                        'modal_id' => 'ml-convert-downloads-modal',
+                                        'icon'     => '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>',
+                                    ),
+                                )
+                            );
+                            ?>
 
                             <a href="<?php echo esc_url( admin_url( 'post-new.php?post_type=ml_gallery' ) ); ?>"
                                class="ml-gallery-toolbar-btn ml-tipsy-bottom"
@@ -2014,6 +2043,7 @@ array( 'full', 'custom' ) );
                                     <?php if ( ! $this->is_pro ) : ?>
                                         <?php $this->renderProMenuItemPromo( __( 'YouTube Video', 'ml-slider-lightbox' ) ); ?>
                                         <?php $this->renderProMenuItemPromo( __( 'Vimeo Video', 'ml-slider-lightbox' ) ); ?>
+                                        <?php GalleryDownloads::renderMenuItem(); ?>
                                         <?php $this->renderProMenuItemPromo( __( 'WooCommerce Products', 'ml-slider-lightbox' ) ); ?>
                                     <?php else : ?>
                                         <?php
@@ -3151,6 +3181,9 @@ array( 'full', 'custom' ) );
                         </div>
                     </div>
                 </div>
+
+                <?php MetaSliderLightboxConvertActions::renderModal( $slideshow_convert, 'ml-convert-slideshow-modal', __( 'MetaSlider Slideshow', 'ml-slider-lightbox' ) ); ?>
+                <?php MetaSliderLightboxConvertActions::renderModal( $downloads_convert, 'ml-convert-downloads-modal', __( 'MetaSlider Downloads', 'ml-slider-lightbox' ) ); ?>
 
             </form>
         </div>
@@ -4469,20 +4502,27 @@ array( 'full', 'custom' ) );
                 );
                 $full_url  = wp_get_attachment_image_url( $image_id, $lightbox_size );
                 $thumb_url = wp_get_attachment_image_url( $image_id, 'medium' );
-                $alt     = (string) get_post_meta( $image_id, '_wp_attachment_image_alt', true );
+                // A MetaSlider Downloads item brings its own alt text, captions and download link.
+                $alt     = isset( $gallery_item['alt'] ) ? (string) $gallery_item['alt'] : (string) get_post_meta( $image_id, '_wp_attachment_image_alt', true );
                 $img_attr = array( 'alt' => $alt );
                 $serve_full = ( 'full' === $gallery_size );
                 if ( '' !== $img_sizes_attr && ! $serve_full ) {
                     $img_attr['sizes'] = $img_sizes_attr;
                 }
-                $manual  = isset( $gallery_captions[ $image_id ] ) ? (string) $gallery_captions[ $image_id ] : '';
-                $caption = $this->resolveItemCaption( $image_id, $manual, $lg['caption_source'] ?? 'manual' );
+                if ( isset( $gallery_item['caption_html'] ) ) {
+                    $caption      = (string) $gallery_item['caption_html'];
+                    $tile_caption = (string) ( $gallery_item['thumb_caption'] ?? '' );
+                } else {
+                    $manual       = isset( $gallery_captions[ $image_id ] ) ? (string) $gallery_captions[ $image_id ] : '';
+                    $caption      = $this->resolveItemCaption( $image_id, $manual, $lg['caption_source'] ?? 'manual' );
+                    $tile_caption = $caption;
+                }
 
                 // Alt fallback so the tile link is never nameless (WCAG 1.1.1 / 2.4.4 / 4.1.2).
                 // A caption shown on the tile already names the link, so the image stays
                 // decorative then; otherwise use the caption text, then the attachment title.
                 if ( '' === trim( $alt ) ) {
-                    $caption_text = trim( wp_strip_all_tags( (string) $caption ) );
+                    $caption_text = trim( wp_strip_all_tags( (string) $tile_caption ) );
                     if ( '' === $caption_text ) {
                         $img_attr['alt'] = trim( wp_strip_all_tags( (string) get_the_title( $image_id ) ) );
                     } elseif ( ! $show_thumb_caption ) {
@@ -4495,18 +4535,24 @@ array( 'full', 'custom' ) );
                 }
 
                 $item_hidden   = $load_more && $emitted >= $load_more_batch;
-                $caption_addon = $this->thumbCaptionAddon( $image_id, $gallery_id, $caption, $lg );
+                $caption_addon = $this->thumbCaptionAddon( $image_id, $gallery_id, $tile_caption, $lg );
                 ++$emitted;
 
-                $schema_items[] = array(
-                    'id'      => $image_id,
-                    'caption' => $caption,
-                );
+                // A file without its own image shows the Downloads logo, which isn't an image of that file.
+                if ( ! GalleryDownloads::isHandle( $image_id ) ) {
+                    $schema_items[] = array(
+                        'id'      => $image_id,
+                        'caption' => $tile_caption,
+                    );
+                }
                 ?>
                 <a href="<?php echo esc_url( $full_url ); ?>"
                    <?php if ( $item_hidden ) : ?>class="ml-item-hidden"<?php endif; ?>
                    data-src="<?php echo esc_url( $full_url ); ?>"
                    data-thumb="<?php echo esc_url( $thumb_url ? $thumb_url : $full_url ); ?>"
+                   <?php if ( isset( $gallery_item['download_url'] ) ) : ?>
+                   data-download-url="<?php echo '' !== $gallery_item['download_url'] ? esc_url( $gallery_item['download_url'] ) : 'false'; ?>"
+                   <?php endif; ?>
                    <?php if ( $caption && $emit_sub_html ) : ?>
                    data-sub-html="<?php echo esc_attr( $caption ); ?>"
                    <?php endif; ?>
@@ -4522,8 +4568,8 @@ array( 'full', 'custom' ) );
                     echo wp_get_attachment_image( $image_id, $gallery_size, false, $img_attr ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                     remove_filter( 'wp_get_attachment_image_attributes', array( $this, 'removeResponsiveImageAttributes' ) );
                     ?>
-                    <?php if ( $caption || '' !== $caption_addon ) : ?>
-                        <span class="ml-gallery-caption"><?php echo wp_kses( $caption, $this->thumbCaptionAllowedTags() ); ?><?php echo $caption_addon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+                    <?php if ( $tile_caption || '' !== $caption_addon ) : ?>
+                        <span class="ml-gallery-caption"><?php echo wp_kses( $tile_caption, $this->thumbCaptionAllowedTags() ); ?><?php echo $caption_addon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
                     <?php endif; ?>
                 </a>
             <?php endforeach; ?>
@@ -4792,6 +4838,16 @@ array( 'full', 'custom' ) );
         if ( ! $screen || 'edit-ml_gallery' !== $screen->id ) {
             return;
         }
+        $this->renderHeader();
+    }
+
+    /**
+     * Render the toolbar-style header with the MetaSlider Gallery logo.
+     *
+     * @since 2.40.0
+     * @return void
+     */
+    public function renderHeader() {
         ?>
         <div class="ml-gallery-header">
             <div class="ml-gallery-header-inner">
